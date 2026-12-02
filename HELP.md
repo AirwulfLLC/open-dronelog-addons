@@ -3232,7 +3232,7 @@ If the picked customer was encrypted with another password, the bar instead read
 ## Buying, activating and renewing an add-on license, and updating add-ons
 
 
-The Thermal Analysis Studio, the Photogrammetry add-on and the 360 Panorama Studio each run on a license: a subscription per add-on, which you can cancel at any time. Thermal and Photogrammetry cost $7.99 a month or $75 a year each; the 360 Panorama Studio costs $4.99 a month or $50 a year (in this version its Buy buttons still read $7.99 and $75; the purchase page shows the real price before you pay). The add-on itself is free to download and install; the license switches its functions on.
+The Thermal Analysis Studio, the Photogrammetry add-on and the 360 Panorama Studio each run on a license: a subscription per add-on, which you can cancel at any time. Each add-on costs $4.99 a month or $40 a year (in this version the Buy buttons still read $7.99 and $75; the purchase page shows the real price before you pay). The add-on itself is free to download and install; the license switches its functions on.
 
 <a id="addon-license-before-you-start"></a>
 
@@ -3353,7 +3353,7 @@ Your licenses stay on the computer, so a reinstall later finds them.
 
 ### Example: one office PC online, one field laptop offline
 
-A roofing inspector buys a yearly Thermal Analysis Studio license for $75 and copies the key from the thank-you page.
+A roofing inspector buys a yearly Thermal Analysis Studio license for $40 and copies the key from the thank-you page.
 
 - *Office PC:* runs `OpenDroneLog-Thermal-Addon_<version>_x64-setup.exe` and pastes the key on the License key page. At the next start the row reads `Licensed until <date>`, a year ahead plus three days. The PC refreshes daily, so the renewal next year needs nothing.
 - *Field laptop, never online:* on the office PC the inspector downloads the `.lic` file from the license-file page, carries it over on a USB stick and clicks **Import license file…**. The file covers 90 days. About 85 days later a bar reads `This computer could not refresh the Thermal Analysis Studio license file; …`, so they download a fresh file and import it again.
