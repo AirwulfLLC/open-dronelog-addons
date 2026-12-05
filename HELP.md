@@ -4,7 +4,7 @@ This file collects every help guide built into the Open DroneLog add-ons (the **
 
 New to the add-ons? Install them first with the step-by-step guide in the [README](README.md), then start with [Thermal Studio: getting started](#thermal-start), [Photogrammetry: getting started](#photo-start) or [360 Panorama Studio: getting started](#panorama-start).
 
-> **Version:** written for add-ons 1.1.1 on Open DroneLog 3.4.0.
+> **Version:** written for add-ons 1.1.3 on Open DroneLog 3.4.0.
 
 > **About this text:** these guides are copied word for word from the in-app help of the Airwulf build of Open DroneLog. Only what a single file needs is changed: headings sit one level lower, links between guides point inside this file, and every section has an anchor. The Airwulf build is based on [Open DroneLog](https://github.com/arpanghosh8453/open-dronelog) by Arpan Ghosh, which is licensed under the [GNU Affero General Public License v3.0](https://github.com/arpanghosh8453/open-dronelog/blob/main/LICENSE) (AGPL-3.0), and this help text is distributed under the same license.
 
@@ -131,7 +131,7 @@ Each row names a feature, where you find it, and the walkthrough that explains i
 2. Pick one or more files and confirm. While they are imported the button reads `Importing 3 of 10…`. Accepted: pictures `.jpg`, `.jpeg`, `.png`; videos `.mp4`, `.mov`, `.avi`; Metashape exports `.tif`, `.tiff`, `.pdf`, `.xml`, `.csv`, `.las`, `.laz`, `.ply`, `.obj`, `.kml`, `.kmz`.
 3. Or drag files from your file manager onto the studio. The overlay reads "Drop thermal photos/videos or Metashape exports to import". Dropped `.csv` files are skipped, so flight logs dropped by mistake are not filed as pictures.
 4. Wait for the list. The first new file is selected and its temperatures load (**Processing…** shows in the top bar).
-5. Check the subtitle under the name. R-JPEGs are recognised from their content, whoever made them: the row reads, for example, `FLIR R-JPEG 640×480` or `DJI R-JPEG 640×512`. A plain photo reads `Image`, a video `Video`.
+5. Check the subtitle under the name. R-JPEGs are recognised from their content, whoever made them: the row reads, for example, `FLIR R-JPEG 640×480` or `DJI R-JPEG 640×512`. A plain photo reads `Photo` or `Geo photo`, a video `Video`; every type is listed in [File types](#photo-start-file-types).
 6. For an Autel 640T `.tif` or a temperature `.csv` exported from FLIR Thermal Studio or the Autel IR tool, click **🌡 Radiometric file…** instead. The dialog "Import radiometric data" accepts `.tif`, `.tiff`, `.csv`, `.txt`, `.jpg` and `.jpeg`, and files them as temperatures. Through the normal import a `.tif` or `.csv` is filed as temperatures only when it clearly is one (an ungeoreferenced single-band TIFF of at most 2048 px a side holding tenths of a kelvin or °C values, or a numeric matrix of at least 64×48 values in °C); anything else becomes a Metashape export.
 7. Read any red bar under the top bar. Each file that could not be imported has a line there, for example `This file was already imported as "…"`. Close it with **✕**.
 
@@ -146,7 +146,7 @@ A video plays in the viewer. To work on one moment, pause it and click **Capture
 1. Click a row to select it. The viewer and the **Analysis** panel load that picture; the row's **✏️** and **🗑** buttons stay visible on the selected row (on other rows they appear on hover).
 2. Find pictures by name: type part of a name into the search box (`Search by name`) under the `Assets (N)` header. The list keeps the rows whose name contains the text, whatever the case.
 3. Click **Filters** for more criteria. Each one you set narrows the list further:
-  - the type chips, one per type in the library with its count, for example `JPG (12)`, `GeoTIFF (2)` or a Metashape kind such as `Orthomosaic (GeoTIFF) (1)`; click several to show any of them, click a chip again to drop it;
+  - the type chips, one per type in the library with its count, for example `Thermal image (12)`, `Geo photo (2)` or `Orthomosaic (1)`; click several to show any of them, click a chip again to drop it;
   - **Size (MB)**: a `min`, a `max` or both; a picture whose file cannot be found has no size and is hidden while a size is set;
   - **Captured**: a from date and, under it, a to date, both days included; a picture without a capture time counts by the day it was imported, and one with neither is hidden while a date is set;
   - **Camera** and **Dimensions**: pick one of the cameras or picture sizes in the library, for example `FLIR SC660 (3)` or `640 × 480 (3)`; `Any` drops the criterion. Each list is there only when the library has such values.
@@ -401,6 +401,24 @@ An analysis boundary is an outline drawn on a thermal picture around the item or
 10. To remove one, click **Select** (↖), click the outline and press Delete, or drag the **Erase** tool (⌫) across its line (it only catches the outline, not the inside of the shape). The whole outline goes.
 11. Click **↩ Undo** to remove the last annotation you drew, boundary or not. It does not bring back an outline you erased. With no boundary left, the numbers are those of the whole picture again.
 
+<a id="thermal-boundary-calculate-the-area"></a>
+
+### Calculate the area
+
+1. With an outline on the picture, look under the boundary line at the top of **Temperature Statistics** for **Calculate area**. Each outline has its own box.
+2. Tick the box of the outline to measure. The area appears beside it, for example `A1: 224 m² ± 3 m²`, and on the picture. Nothing has to be drawn again.
+3. If it reads `no scale`, open **🧭 Scale** and give the picture a scale (see [Giving a picture a scale](#measure-scale)).
+4. Use it like any other area: it counts in the picture total, has its row in **🧭 Scale** (name, height, volume), takes materials in **🧮 Material Takeoff** (a roof pitch too) and goes into reports.
+
+- The area follows its boundary: move the boundary and the figure changes with it. It cannot be dragged by itself. It is drawn dashed and without a tint, so the temperatures stay readable.
+- Untick the box to remove the area. When it has a name, a height, a volume or take-offs, the program asks first. The boundary stays.
+- Remove the boundary and its area goes too. An area with a name, a height, a volume or take-offs stays as an ordinary area, so no priced work is lost. When you apply an AI change that removes a boundary, its area always stays.
+- It is the plan area inside the outline, not the pixel count of the boundary line. Outlines that overlap count once for the temperatures but twice in the picture total.
+
+<a id="thermal-boundary-small-shapes-and-new-calculations"></a>
+
+### Small shapes and new calculations
+
 A shape that is too small is dropped when you finish it: a rectangle less than 1 pixel wide or high, or a circle with a radius under 2 pixels. A polygon is dropped only when it has fewer than three distinct corners or no area at all; a thin hand-drawn sliver is kept. Nothing is stored and the picture is unchanged.
 
 Drawing, moving or erasing a boundary clears the detected anomalies and retires the AI narrative, which then reads `The analysis changed; write the narrative again.` Run **Detect anomalies** and write the narrative again afterwards.
@@ -476,6 +494,7 @@ A FLIR picture is 640 × 480 pixels, 307,200 in all. The temperatures below are 
 ### Tips and common mistakes
 
 - Draw the outline a little inside the item's edge: a pixel counts when its centre is inside, so the edge pixels that blend with the background stay out of the numbers.
+- To measure a roof you have already outlined, tick **Calculate area** instead of drawing it again with **⬠ Area**.
 - A boundary is stored with the picture's annotations and stays when you reselect the picture. Remove it to analyse the whole picture again.
 - The share in the boundary line is of the whole picture; the share in `Pixels in range` is of the working area's pixels that hold a value. They are different denominators.
 - You cannot exclude a hole from an outline. To leave a window out of a wall, draw outlines around the wall pieces instead.
@@ -552,6 +571,8 @@ A FLIR picture is 640 × 480 pixels, 307,200 in all. The temperatures below are 
 4. For an own key, click **Get a key** to open the provider's key page in your browser, create a key there and copy it.
 5. Paste it into the box (the placeholder shows the key's shape: `sk-ant-...`, `sk-...` or `AIza...`) and click **Save API Key**. The toast reads "AI analysis API key saved" and the status reads "API key configured".
 6. To replace a key, paste the new one and click **Update API Key**. To remove it, click the **Personal** badge (it turns into **Remove** on hover).
+
+A key you type in the **Chat** tab under **Connection** is filled in here too, under the provider its address belongs to: OpenAI, Claude (`api.anthropic.com`) or Gemini (`generativelanguage.googleapis.com`). Other addresses, such as OpenRouter or a local model, stay with **Chat connection**. The status then reads "API key configured (the same key as Chat → Connection)", and a new key typed there later replaces it while it is still the Chat key. To give the add-ons a key of their own, paste a different one here: Chat never replaces it. Removing the Chat connection keeps the key here; from then on it is no longer the Chat key, so a key typed in Chat later does not replace it. A profile where no provider was ever picked and that holds no own key switches to the filled-in provider.
 
 Keys are kept per profile and per provider: switching the provider keeps each key, and another profile needs its own. The same choice powers the `✨ AI draft` checkboxes in the report builders. A profile where no provider was ever picked uses the Chat connection as soon as it has one, unless it already has an own key: then it keeps that key until you pick **Chat connection**. Once a provider is ready, the AI usage bar appears under the studios and shows what each customer's AI runs cost; see [AI usage](#ai-usage).
 
@@ -1031,12 +1052,13 @@ The import accepts JPG, JPEG, PNG, MP4, MOV, AVI, TIF, TIFF, PDF, XML, LAS, LAZ,
 | File | Listed as | Shown as |
 |---|---|---|
 | Orthomosaic GeoTIFF | `Orthomosaic (GeoTIFF)` | A picture, previewed at up to 4096 px |
-| GeoTIFF with one numeric band, named with the word DEM, DSM, DTM, elev, elevation, height or heights | `Elevation model (DEM, GeoTIFF)` | A picture, previewed at full size; it pairs with an orthomosaic it overlaps |
+| GeoTIFF with one numeric band, named as an elevation model (the word DEM, DSM, DTM, elev, elevation, height or heights, a public DEM product such as SRTM or NASADEM, or a tile such as n38w123), or ticked **Elevation model** on its row | `Elevation model (DEM, GeoTIFF)` | A picture, previewed at full size; it pairs with an orthomosaic it overlaps |
 | GeoTIFF with 4 or more bands (not an RGBA image: no declared alpha band, not a plain 4-band 8-bit file) | `Multispectral Orthomosaic` | A picture, as an RGB composite |
 | Processing report PDF | `Processing Report (PDF)` | A document card |
 | Camera file XML | `Camera Calibration (XML)` | A document card |
 | Camera reference CSV | `Camera Reference (CSV)` | A document card |
-| LAS, LAZ, PLY, OBJ | `Point Cloud` | A document card |
+| LAS, LAZ, PLY without faces | `Point Cloud` | A document card |
+| OBJ, PLY with faces | `3D Model (OBJ/PLY)` | A document card |
 | KML, KMZ | `Map Overlay (KML/KMZ)` | A document card |
 
 <a id="photo-start-the-library"></a>
@@ -1046,10 +1068,10 @@ The import accepts JPG, JPEG, PNG, MP4, MOV, AVI, TIF, TIFF, PDF, XML, LAS, LAZ,
 The library lists everything you imported, with its count in the header (`Library (N)`). The kind tabs sit under the title and wrap onto a second row when the panel is narrow; the search box and **Filters** are below them.
 
 1. Click **All**, **Photos**, **Wide**, **Zoom**, **Videos** or **Metashape** to show one kind. **Wide** and **Zoom** are the photos whose file name, as imported, ends in `_W` (or `_V`) and `_Z`, the way a DJI camera names its wide and zoom pictures.
-2. Read the rows. The icon says what it is: 📷 photo, 🎬 video, 🗺️ Metashape image, 📄 Metashape document. The line below reads `Photo`, `Video` or the Metashape kind, then the capture date and, for a photo, its orientation (for example `Roof, nadir` or `Untagged`). A queued item shows `In report`, or `In report ×N` when it is queued more than once.
+2. Read the rows. The icon says what it is: 📷 photo, 🎬 video, 🗺️ Metashape image, 📄 Metashape document. The line below reads the type (see [File types](#photo-start-file-types)), for example `Photo`, `Geo photo`, `Video` or `Orthomosaic (GeoTIFF)`, then the capture date and, for a photo, its orientation (for example `Roof, nadir` or `Untagged`). A queued item shows `In report`, or `In report ×N` when it is queued more than once.
 3. Find items by name: type part of a name into the search box (`Search by name`). The list keeps the rows whose name contains the text, whatever the case.
 4. Click **Filters** for more criteria. Each one you set narrows the list further, inside the kind tab you chose:
-  - the type chips, one per type in the tab with its count, for example `JPG (340)`, `MP4 (12)` or a Metashape kind such as `Point Cloud (1)`; click several to show any of them, click a chip again to drop it;
+  - the type chips, one per type in the tab with its count, for example `Geo photo (340)`, `Video (12)` or `Point cloud (1)`; click several to show any of them, click a chip again to drop it;
   - **Size (MB)**: a `min`, a `max` or both; an item whose file cannot be found has no size and is hidden while a size is set;
   - **Captured**: a from date and, under it, a to date, both days included; an item without a capture time counts by the day it was imported, and one with neither is hidden while a date is set;
   - **Camera** and **Dimensions**: pick one of the cameras or picture sizes in the tab, for example `FC6310 (340)` or `5472 × 3648 (340)`; `Any` drops the criterion. Each list is there only when the tab has such values.
@@ -1068,6 +1090,32 @@ The Metashape files are shared with the Thermal Studio: an orthomosaic imported 
 If the library cannot be read, a line under the top bar reads `The library could not be read:` followed by the reason, and the list may be empty or out of date. Click **Retry** on that line to read it again. Nothing in the library is changed by a failed read.
 
 To hand a survey over as files, use the buttons in the top bar after **📂 Import folder…**: **🗺 Export orthomosaic…** writes the selected orthomosaic as a JPG with its world file and a presentation copy, **📐 Export linework…** writes the measurements of the selected picture as DXF, GeoJSON or ODL XML (also in the Thermal Studio), and **🧾 Volume ticket…** prints a numbered document for one measured volume. See [Orthomosaic export, linework files and volume tickets](#mapping-deliverables).
+
+<a id="photo-start-file-types"></a>
+
+### File types
+
+Every file gets one type when it is imported, from its content and its data, not only its name. The type is a chip under **Filters**; the line under the name says the same, sometimes in more detail (for example `Orthomosaic (GeoTIFF)`, or `DJI R-JPEG 640×512` in the Thermal Studio).
+
+| Type | What it is |
+|---|---|
+| `Thermal image` | A radiometric picture: DJI or FLIR R-JPEG, radiometric TIFF or temperature CSV. Every pixel has a temperature. |
+| `Photo` | A picture without a GPS position. |
+| `Geo photo` | A picture with a GPS position. |
+| `Panorama` | A picture at least twice as wide as it is high, or a finished 360. |
+| `Video` | An MP4, MOV or AVI video. |
+| `Orthomosaic` | A georeferenced GeoTIFF map from Metashape. |
+| `Elevation model` | A one-band GeoTIFF of heights (DEM or DSM). |
+| `Multispectral` | A GeoTIFF with four or more bands, for vegetation indices. |
+| `Vegetation index` | An index picture computed from a multispectral orthomosaic. |
+| `Point cloud` | LAS, LAZ, or a PLY without faces. |
+| `3D model` | OBJ, or a PLY with faces. |
+| `Map overlay` | KML or KMZ. |
+| `Processing report` | A Metashape PDF report. |
+| `Camera calibration` | A Metashape cameras XML file. |
+| `Camera reference` | A Metashape camera reference CSV. |
+
+A radiometric picture belongs to the Thermal Studio. When you import a radiometric JPEG in the Photogrammetry tab or the 360 studio and the Thermal add-on is installed, switched on and licensed, it goes to the Thermal Studio instead, measured. In the Photogrammetry tab its wide, zoom and visual twins of the same capture (`_W`, `_Z`, `_V` in the same folder and import) go with it and are paired with it; a twin imported later on its own stays in the Photogrammetry tab, so import it in the Thermal Studio. A short notice says so, for example `Moved to the Thermal tab (automatic routing): DJI_0001_T.JPG`. Otherwise it stays where you imported it, as a plain picture. A radiometric TIFF or temperature CSV always goes to the Thermal library.
 
 <a id="photo-start-the-report-queue"></a>
 
@@ -1091,7 +1139,7 @@ You flew a warehouse roof and processed it in Metashape.
 
 ### Tips and common mistakes
 
-- Name the DEM so it pairs: a one-band GeoTIFF that overlaps the orthomosaic in the same coordinate system pairs automatically only when it has one numeric band and its name has the word DEM, DSM, DTM, elev, elevation, height or heights.
+- Name the DEM so it pairs: a one-band GeoTIFF that overlaps the orthomosaic in the same coordinate system pairs automatically only when it has one numeric band and its name says it is an elevation model (the word DEM, DSM, DTM, elev, elevation, height or heights, a public DEM product or a tile such as n38w123). With another name, select it and tick **Elevation model** on its row.
 - Documents cannot be figures. **+ Add to report** skips a ticked document, and with a document selected **+ Add to report** is greyed out (tooltip `Documents cannot be report figures — photos, videos and orthomosaics can`).
 - Deleting a Metashape file here deletes it from the Thermal Studio too. There is no undo, for **Delete selected…** either: check `Showing N of M` before you tick **Select all**.
 - Rename before you export: the name, not the file name on disk, is printed in the report.
@@ -1318,7 +1366,18 @@ Numbers run in capture order, separately for each name: `North_Elevation_01`, `N
 2. The app looks three folder levels deep for jpg, jpeg, png, mp4, mov and avi files and asks, for example, `Import 427 files? 300 wide, 60 zoom, 60 thermal, 7 videos.` Deeper folders are reported as skipped, dotted names ignored, TIFF files left to the single-file import.
 3. Confirm. **+ Import photos / videos** reads `Importing 57 of 427…`, and at the end a notice says `Imported N, skipped K already in the library, E failed.`
 
-Each studio files the pictures in its own library. A folder with more than 5,000 pictures and videos is refused: `The folder holds more than 5,000 files; import a subfolder.`
+A folder with more than 5,000 pictures and videos is refused: `The folder holds more than 5,000 files; import a subfolder.`
+
+The app reads each photo's time, position, heading and size first and sends the files to the studio they belong in, whichever studio you import from; the question then adds a line such as `They go by what they hold: 300 to Photogrammetry, 26 to 360 Pano, 60 stay in Thermal.` and the notice has one line per studio. A mixed folder shows up, with the same subfolders, in every studio that received files.
+
+- **360 Pano** gets a capture set: 6 or more shots from one spot (within 8 m, at most a minute apart) whose heading turns through at least 180° in steps of at most 60°. The twins of one shot count once; thermal pictures are never part of a set. It also gets photos in a folder named `PANORAMA` inside the imported folder (where DJI drones save pano shots), finished 360 pictures (2:1, or marked as 360 in the file), and every folder with a `.sfm` camera file: its photos and subfolders go there with the camera file, from any studio. A folder that holds several captures, each with its own camera file, sends them all; each camera file places the photos of its own folder.
+- From the **Thermal** studio, thermal pictures (named `_T` or `_R`, carrying DJI or FLIR temperature data, or with a thermal camera's small frame of at most 1280 × 1024 and no wider than 4:3) stay in Thermal with their twins: DJI `_W`, `_V`, `_Z` pictures of the same name, and visual pictures taken within 2 seconds in the same folder. Visual files go to **Photogrammetry** (DJI `_W`, `_V`, `_Z` files, and photos larger than a thermal frame); a file that cannot be told stays in Thermal.
+- From the **360** studio, photos that form no set and videos go to **Photogrammetry**.
+- In the Photogrammetry and 360 studios, a photo with no time, or a set with a heading or a position missing, stays in the studio you import from. A studio whose add-on is not installed and licensed receives nothing; its files stay too (videos in the 360 studio are then ignored). Radiometric pictures still go to Thermal, as for every import, and the question counts them there. Without 360 Pano, a `.sfm` camera file is not imported.
+
+The library keeps the folders: the folder you picked is a 📁 row with its subfolders under it, and each picture sits in the folder it came from. Click a folder row to collapse it or open it again; the number at its right counts the pictures in it and below it (in the 360 studio, the sets). The 🗑 at the end of a folder row deletes the folder and everything in it from the library after the usual question (only the rows the filters show; the files on your card or disk are not touched). **Select all** and **Delete** reach only the rows you can see, so a collapsed folder is left alone. Pictures imported one by one stay in the list below the folders.
+
+You can also drop folders on the studio window: the app looks for the same file types as **📂 Import folder…**, asks the same question for all of them together (with the same 5,000-file limit), and imports files dropped with them as single pictures. A picture that is already in the library and has no folder yet is put in the folder when you import that folder again; one that already has a folder keeps it. A picture already in the wrong studio is not moved: delete its folder with 🗑 and import the folder again.
 
 In the Photogrammetry library the **Wide** and **Zoom** chips filter by the file name's ending (`_W` or `_V` wide, `_Z` zoom); **Photos** shows every photo. Each card shows a badge such as `North elevation`, `Roof slope, east side`, `Roof, nadir` or `Untagged`, from the file's own tags (not your corrections); the Thermal library shows it on every picture except radiometric ones.
 
@@ -1589,14 +1648,14 @@ Each row names a feature, where you find it, and the walkthrough that explains i
 - Use the desktop app. The library keeps the photos in your local profile, so the tab is not available in the web version.
 - Install the add-on: open **Settings** (the gear at the top of the sidebar) and click **Open Add-ons**. Click **Download installer…** for the 360 Panorama Studio, run the installer, then click **↻ Refresh**. The 360 Pano tab appears in the sidebar.
 - The add-on needs a license. Until it has one, the tab shows a lock panel instead of the studio. See [Buying, activating and renewing an add-on license](#addon-license).
-- Have the photos of a 360 capture at hand: the jpg or png files the drone took while it hovered in one place and turned. The studio needs the camera angles the drone writes into each photo. DJI photos have them.
+- Have the photos of a 360 capture at hand: the jpg or png files the drone took while it hovered in one place and turned. The studio needs the camera angles the drone writes into each photo. DJI photos have them. Photos without them can come with a camera file instead (see "Photos with a camera file" below).
 
 <a id="panorama-start-steps"></a>
 
 ### Steps
 
 1. Open the 360 Pano tab. The top bar shows the 🌐 360 Panorama Studio title. The library is on the left, the photo or the 360 in the middle and the Stitch panel on the right.
-2. Click **+ Import photos** and pick the photos. Or drag them onto the window: the overlay reads `Drop jpg or png photos to import`.
+2. Click **+ Import photos** and pick the photos. Or drag them onto the window: the overlay reads `Drop jpg or png photos to import, with their .sfm camera file`.
 3. Wait while the button reads `Importing 3 of 24…`. The photos appear in the library, grouped into sets, and the first new photo opens. A line at the top reads `Imported 24, skipped 0 already in the library, 0 failed.`
 4. Click a photo in the library. It opens in the middle with the mark-up toolbar above it.
 5. Draw on it if you want to point something out (see "Mark up a photo" below). What you draw is saved with the photo.
@@ -1604,9 +1663,23 @@ Each row names a feature, where you find it, and the walkthrough that explains i
 
 To import a whole camera folder, click **📂 Import folder…** and pick the folder. The studio looks at the photos (jpg, jpeg and png) and the videos in the folder and in its subfolders, up to three levels deep, and asks `Import 120 files? …` first. Only the photos are imported. When it is done, a line reads `Imported 100, skipped 2 already in the library, 0 failed.` and, when the folder held videos, `18 other files ignored.` under it. The count is for videos only: other kinds of files are not looked at and not counted. A folder with more than 5,000 files is refused: pick a subfolder instead.
 
-The studio imports jpg and png photos only. A file of another type that you pick or drop is refused with a line such as `DJI_0001.MP4: the 360 studio imports jpg and png photos`.
+The studio imports jpg and png photos and one .sfm camera file. A file of another type that you pick or drop is refused with a line such as `DJI_0001.MP4: the 360 studio imports jpg and png photos and a .sfm camera file`.
 
 A photo that is already in the program's library cannot be imported again. This includes a photo you imported into the Thermal or Photogrammetry tab: it stays there and does not show in the 360 Pano tab. The line after the import counts such photos, for example `Imported 22, skipped 2 already in the library, 0 failed.`
+
+<a id="panorama-start-photos-with-a-camera-file"></a>
+
+### Photos with a camera file
+
+Photos from a camera rig or from other software often carry no camera angles. A camera file can give them: a `.sfm` file that lists, for each photo, where the camera pointed and its focal length. The studio reads two kinds: the plain-text kind that starts with the number of photos (for example `cameras.sfm`), and the `.sfm` file of Meshroom (AliceVision).
+
+1. Pick or drop the photos and their `.sfm` file together, in one go. **📂 Import folder…** picks up a `.sfm` file in the folder too.
+2. The line after the import says what the file placed, for example `Camera file cameras.sfm: 56 of 56 photos placed.` A photo the file does not name is listed after `not in it:`.
+3. Open a photo of the set. The Stitch panel reads `Camera angles: from the camera file (north unknown)`. Stitch as usual.
+
+A camera file does not say where north is. The 360 is centred on the first photo, and its exported JPEG does not claim a compass direction. Up and down are worked out from how the cameras turned, so the file must hold photos taken in more than one direction around.
+
+Photos already in the library: drop them again together with the `.sfm` file. They are counted as skipped, and the camera file still reaches them. A folder may hold several captures, each in its own subfolder with its own `.sfm` file: each camera file places only the photos of its folder and the folders below it. A camera file kept away from its photos (Meshroom keeps it in its cache) works only when you pick or drop that file itself together with the photos: it then places the photos that are in no camera file's folder, except photos whose name appears twice in the import. Two `.sfm` files in one folder, or two picked together, are refused, because each describes its own world; the photos of that folder are imported without camera angles. For the same reason, photos placed by one camera file are never stitched with photos placed by another one, or with photos that carry their own angles.
 
 <a id="panorama-start-the-library"></a>
 
@@ -1624,6 +1697,8 @@ The library has two tabs: `Photos (N)` lists the photos, grouped into sets, and 
 8. To delete several photos, tick their checkboxes in the `Photos (N)` tab, or tick **Select all**. Then click **Delete selected…** and confirm. The question says how many of them are photos of a finished 360, for example `Delete 3 photos from the library? Their files and mark-ups are removed. 1 is a source of a finished 360: its mark-ups from it will disappear.`
 9. To delete a 360, click **🗑 Delete** on its row in the `360s (N)` tab and confirm. The 360 file is removed; its photos stay.
 
+A radiometric picture you import here moves to the Thermal tab when the Thermal add-on is installed, switched on and licensed; a short notice names it (see [File types](#photo-start-file-types)).
+
 A set is the photos of one hover. The studio sorts the photos by capture time. A new set starts when a photo was taken more than 60 seconds after the one before it, or more than 8 metres from the first photo of the set. You do not make sets yourself.
 
 Nothing can be deleted while an import or a stitch is running. The line then reads `Nothing was deleted: an import or a stitch is running.`
@@ -1633,7 +1708,7 @@ Nothing can be deleted while an import or a stitch is running. The line then rea
 ### Mark up a photo
 
 1. Open a photo. The toolbar shows the tools **Select**, **Zoom**, **Arrow**, **Line**, **Curve**, **Circle**, **Box**, **Draw**, **Text**, **Outline** and **Erase**.
-2. Pick a colour from the swatches, and press **Dashed** if you want dashed lines.
+2. Pick a colour from the swatches, and press **Dashed** if you want dashed lines. Choose **Text** `Small`, `Medium` or `Large` to size the text of every mark-up: on the photo, on the 360 and in its exports.
 3. Draw. **Outline** draws a closed shape: click the corners, then click the first corner, double-click or press Enter to finish. Backspace removes the last corner.
 4. Read the counter at the right end of the toolbar, for example `3 annotations · saved with the photo and shown on the 360`.
 5. Press **↩ Undo** to remove the last mark-up, or **✕ Clear** to remove them all (the app asks `Remove all annotations on this photo?` first).
@@ -1708,7 +1783,7 @@ The Stitch panel on the right of the 360 Pano tab joins the photos of one set in
 
 - The photos of a 360 capture are imported. See [360 Panorama Studio: getting started](#panorama-start).
 - Open a photo of the set you want to stitch, or a 360 made from that set. Without one, the panel reads `Select a photo to stitch its set.`
-- Each photo must carry the camera angles the drone writes into it (where the camera pointed). DJI photos have them.
+- Each photo must carry the camera angles the drone writes into it (where the camera pointed). DJI photos have them. Photos without them can get them from a camera file imported with them: see [Photos with a camera file](#panorama-start-photos-with-a-camera-file).
 
 <a id="panorama-stitch-steps"></a>
 
@@ -1740,6 +1815,8 @@ The first usable photo of the set, by capture time, gives the 360 its name and i
 | `different size` | The photo has another picture size than most photos of the set. |
 | `different focal length` | The photo was taken with another lens or zoom than the others. |
 | `unreadable picture` | The file could not be read. |
+| `not in the camera file` | Other photos of the set were placed by a camera file and this one was not. |
+| `from another camera file` | The photo was placed by a different camera file than the first photo of the set. |
 
 Such a photo stays in the library. The other photos are stitched without it.
 
@@ -1770,12 +1847,12 @@ When you open a photo of another set while a stitch runs, the panel reads `A sti
 Under `Last stitch` the panel shows three lines and any warnings, for example:
 
 - `41.3 s, match error 0.8 px`: how long the stitch took, and how far apart, on average in pixels, the same points of two overlapping photos still lie after the stitch. A smaller number means the photos fit together better.
-- `24 photos matched, 0 unmatched`: a photo is matched when the studio found the same details in it and a neighbouring photo. An unmatched photo is placed by its camera angles alone, so it fits less well.
+- `24 photos matched, 0 unmatched`: a photo is matched when the studio found the same details in it and a neighbouring photo, and so tied it to the rest of the set. An unmatched photo is placed by its camera angles, turned the same way as the matched photos next to it, so it fits less well.
 - `Covers 78.4 % of the sphere`: the share of the sphere that photos cover, before any fill.
 
 | Warning | What it means | What to do |
 |---|---|---|
-| `3 photo(s) could not be matched to a neighbour and are placed by their recorded camera angles.` | Those photos share too little detail with their neighbours, for example plain sky or water. | Look at the seams around them in the 360. Leave a badly placed photo out and stitch again. |
+| `3 photo(s) could not be matched to the rest of the set: they are placed by their recorded camera angles, turned like the matched photos next to them.` | Those photos share too little detail with their neighbours, for example plain sky or water. A few sky photos that match only each other count here too. | Look at the seams around them in the 360. Leave a badly placed photo out and stitch again. |
 | `No overlapping photos could be matched: every photo is placed by its recorded camera angles alone.` | No pair of photos could be matched. | Look at the seams in the 360. Switch on **Photo outlines** to see where each photo lies. |
 | `2 photo(s) cannot be used.` | Photos of the table above were not used. | See the table above. |
 
@@ -1798,14 +1875,14 @@ You stitch the 26 photos of a hover at 60 m, taken with a 24 mm-equivalent camer
 ### Tips and common mistakes
 
 - The sky above the top row of photos is not a photograph. With **Fill uncovered sky** it is a smooth extension of the colours nearby.
-- Seams can show where the drone drifted between photos, most of all on objects close to the drone. Moving objects (cars, people, animals, clouds) and plain areas such as water or clear sky can also show seams.
+- Seams can show where the drone drifted between photos, most of all on objects close to the drone. On a tripod, the studio allows for a lens that sits a little off the point the head turns about, so the ground lines up across seams; a pole or a person close to the camera can still show a seam. Moving objects (cars, people, animals, clouds) and plain areas such as water or clear sky can also show seams.
 - A bigger **Output size** needs more memory. If the stitch stops with `There is not enough memory for a canvas this wide; choose a smaller size.`, pick a smaller size.
 - Do not switch to another profile while a stitch runs. The stitch then ends with `Nothing was stored: the profile was switched while the 360 was stitched.`
 - You can switch to another tab while a stitch runs; it goes on.
 
 > **Under the hood**
 >
-> The studio starts from each photo's recorded gimbal angles, finds the same details in overlapping photos, and then adjusts every photo's direction, the focal length and the lens distortion so that matching points meet. The match error is the root mean square of what remains, in photo pixels. Photos are blended across their overlaps so that brightness steps fade out. The sizes offered depend on the focal length: a size is offered when its width is at most 1.1 times the photos' resolution all the way around (4096 is always offered). A 360 is made from 2 to 200 photos of one size and one focal length (within 1 %).
+> The studio starts from each photo's recorded gimbal angles, finds the same details in overlapping photos, and then adjusts every photo's direction, how far the lens sat from the point the camera turned about (worked out from the ground in the photos), the focal length and the lens distortion so that matching points meet. The match error is the root mean square of what remains, in photo pixels. Photos are blended across their overlaps so that brightness steps fade out. The sizes offered depend on the focal length: a size is offered when its width is at most 1.1 times the photos' resolution all the way around (4096 is always offered). A 360 is made from 2 to 200 photos of one size and one focal length (within 1 %).
 
 <a id="panorama-stitch-see-also"></a>
 
@@ -1961,7 +2038,7 @@ The viewer in the Thermal Studio and in the Photogrammetry tab shows the picture
 
 ### Before you start
 
-- The Thermal, Photogrammetry or 360 Panorama Studio add-on is installed, and its tab is open (the 360 studio's tab is **360 Pano**). The 360 studio offers only the drawing tools, colours, **┄ Dashed**, **↩ Undo** and **✕ Clear**: no measuring tools and no **📝 Note**. See [360 Panorama Studio](#panorama-start-mark-up-a-photo).
+- The Thermal, Photogrammetry or 360 Panorama Studio add-on is installed, and its tab is open (the 360 studio's tab is **360 Pano**). The 360 studio offers only the drawing tools, colours, **┄ Dashed**, **Text** size, **↩ Undo** and **✕ Clear**: no measuring tools and no **📝 Note**. See [360 Panorama Studio](#panorama-start-mark-up-a-photo).
 - At least one photo, radiometric picture, orthomosaic or video is in the library. See [Thermal Studio: getting started](#thermal-start) or [Photogrammetry: getting started](#photo-start).
 - Click the picture in the library. The toolbar, the viewer and an info strip appear.
 
@@ -1990,7 +2067,8 @@ In the Thermal Studio, on a radiometric picture, a red **+** marks the hottest p
    - **⌫ Erase**: drag over annotations. Shapes and labels under the eraser are removed whole; freehand strokes are cut where it passes.
 2. Pick a colour from the swatches next to the tools before you draw. The rainbow swatch (tooltip **Custom color…**) opens the system colour dialog; colours you pick there are kept as extra swatches.
 3. Press **┄ Dashed** to make new lines, arrows, curves and freehand strokes dashed. Press it again to go back to solid strokes. Colour and dash apply to what you draw next, not to what is already there.
-4. Press **↩ Undo** to take back the last annotation, or **✕ Clear** to remove them all (the app asks first).
+4. Choose **Text** `Small`, `Medium` or `Large` next to **┄ Dashed** to make every label and text on the picture smaller or larger: on screen, in exported pictures and in reports. Unlike colour and dash it changes what is already there too, and the marks themselves keep their size. Each add-on keeps its own choice; `Medium` is the usual size.
+5. Press **↩ Undo** to take back the last annotation, or **✕ Clear** to remove them all (the app asks first).
 
 In the Thermal Studio the toolbar also has **⬤ Node** and **⌁ Link**, which build a heat-flow network on the picture. The eraser removes nodes and links too. See [Heat flow network: nodes, conductors, solving](#thermal-network).
 
@@ -2226,6 +2304,8 @@ Once a picture has a scale, three tools measure on it: **📏 Measure** for dist
    - Circle: click the centre, then a point on the rim, or drag from the centre.
 3. Read the label: the plan area with its ±, for example `A1: 4.00 m² ± 0.05 m²`. From one hectare (or one acre) it reads in ha or ac.
 
+> On a thermal picture an analysis boundary can give its area without drawing it again: see [Calculate the area](#thermal-boundary-calculate-the-area).
+
 <a id="measure-tools-the-scale-window-rows"></a>
 
 ### The Scale window rows
@@ -2241,7 +2321,7 @@ Press **🧭 Scale**: a window opens over the picture (see [Giving a picture a s
 
 Below the areas a note reads `Plan area on the reference plane. …` An area is always seen from straight above; materials with a roof pitch multiply it by √(1 + (x/12)²) in the **🧮 Material Takeoff** window (see [Material take-offs](#materials-takeoff)). Volumes are covered in [Elevation models](#measure-elevation).
 
-Under the note the picture total adds up the areas that have a value, for example `Picture total: 1 area 4.00 m² ± 0.05 m²`. Solids and elevation-model volumes follow as groups of their own, and `(1 without a value)` or `(1 still being read)` says what is not yet in the sum. Areas that overlap are counted twice. The same line shows under the picture and in the **🧮 Material Takeoff** window, and it changes when you finish an area. Under the picture it appears when the first area gets a value, so the picture shifts by one line (and back when the last one goes).
+At the top of the window the picture total adds up the areas that have a value, for example `Picture total: 1 area 4.00 m² ± 0.05 m²`. Solids and elevation-model volumes follow as groups of their own, and `(1 without a value)` or `(1 still being read)` says what is not yet in the sum. Areas that overlap are counted twice. The same line shows on the picture, under the zoom buttons, and in the **🧮 Material Takeoff** window, and it changes when you finish an area. On the picture it appears when the first area gets a value and lets every click through.
 
 <a id="measure-tools-example-a-flat-roof-survey-picture"></a>
 
@@ -2428,7 +2508,7 @@ A Metashape elevation model (DEM or DSM) adds the third dimension to an orthomos
 
 - A georeferenced orthomosaic GeoTIFF from Metashape is in the library, in any coordinate system (WGS 84 / UTM or latitude/longitude for positions in degrees). See [Positions, ground control points and georeferenced orthomosaics](#measure-geo).
 - The matching elevation model is exported from Metashape as a one-band GeoTIFF in the same coordinate system, covering the same ground.
-- Its file name contains `DEM`, `DSM`, `DTM`, `elev`, `elevation`, `height` or `heights` as a word, for example `site_DSM.tif`. Otherwise it is not paired automatically (you can still pick it).
+- Its file name says it is an elevation model: `DEM`, `DSM`, `DTM`, `elev`, `elevation`, `height` or `heights` as a word (for example `site_DSM.tif`), the name of a public elevation product (`HGT`, `NASADEM`, `GDEM`, `COP30`, `COP90`, `USGS`, `3DEP`, `1arc`, `3arc`, a word starting with `SRTM` or `ASTGTM`) or a one-degree tile such as `n38w123`. Otherwise tick **Elevation model** on its row in the library (step 2), or pick it in the Scale window.
 - A solid volume needs only a picture with a scale (see [Giving a picture a scale](#measure-scale)) and the solid's height.
 
 <a id="measure-elevation-pair-the-elevation-model"></a>
@@ -2436,7 +2516,7 @@ A Metashape elevation model (DEM or DSM) adds the third dimension to an orthomos
 ### Pair the elevation model
 
 1. Press **+ Import photos / videos** in the Photogrammetry tab or the Thermal Studio, or drop the file on the window. Both tabs share Metashape rasters.
-2. In the library its subtitle reads `Elevation model (DEM, GeoTIFF)`.
+2. In the library its subtitle reads `Elevation model (DEM, GeoTIFF)`. If it reads `Orthomosaic (GeoTIFF)` because the name says nothing, select it and tick **Elevation model** under its name in the Photogrammetry library; untick it to make the raster an orthomosaic again. The box shows only on a selected raster of one numeric band, and your choice then counts instead of the name.
 3. Select the orthomosaic and press **🧭 Scale**. The **Elevation:** line names the paired file, for example `site_DSM.tif (automatic)`, or `no DEM`.
 4. To choose another file, or none, use the **Elevation model** select: `Automatic (by name)`, one entry per matching file, or `None`.
 5. Type its accuracy in **DEM accuracy per sample (m)** if you know it (blank = 0.05 m; the note suggests `about 1–2 × the DEM pixel for a controlled survey; worse on vegetation and edges`).
@@ -2478,7 +2558,7 @@ The result is one volume with its ±; the detail line repeats the factor, the he
 
 To give other areas the same volume setting, click **⇉ others…** on the area's volume line, tick the areas (**All**, **None**) and click **Apply**. Each ticked area gets the whole setting: the method, the base, a typed base elevation, the solid and its height. The button is off while the area has no volume setting (`None`): there is nothing to copy. A line reads, for example, `Volume applied: changed A2 and A3.` There is no undo, so check the ticks first. A typed base elevation is copied as it is, so check that it suits each area.
 
-The picture total, under the picture and in both windows, sums the volumes after the areas. Solids are one group; elevation-model volumes add cut, fill and net, each on its own, so a pit does not cancel a pile in the cut. An area whose volume is still being read shows as `(1 still being read)`, one without a value as `(1 without a value)`. Areas that overlap are counted twice.
+The picture total, on the picture under the zoom buttons and in both windows, sums the volumes after the areas. Solids are one group; elevation-model volumes add cut, fill and net, each on its own, so a pit does not cancel a pile in the cut. An area whose volume is still being read shows as `(1 still being read)`, one without a value as `(1 without a value)`. Areas that overlap are counted twice.
 
 To hand a volume over, print it with **🧾 Volume ticket…** in the Photogrammetry library: a numbered PDF, Word or RTF ticket with cut, fill and net and their ±, the base, the sources, a figure of the outline and, with a material, the tonnage. See [Printing a volume ticket](#mapping-deliverables-printing-a-volume-ticket).
 
@@ -2575,7 +2655,7 @@ A take-off turns a measurement on a picture into an order: how many bundles of s
 6. For a volume material on an elevation-model volume, choose `The larger of cut and fill` (the default), `Cut (above the base)`, `Fill (below the base)` or `Net (cut minus fill)`.
 7. Type a **price** per order unit (per bundle, per ton). Blank means the preset's price; the shipped presets have none. The sentence then ends with the cost, such as `× $38.50 = $2,849.00`.
 8. Read the block's footer once a take-off is priced. It reads like `Projected cost: $4,120.50 for 3 materials (of which waste $269.50; 1 without a price)` (illustrative figures; the worked example below gives real ones). Once a take-off is priced, a line above the window's notes adds up every take-off of the picture, for example `Projected cost for this picture: $4,120.50 for 3 materials (of which waste $269.50; 1 without a price)`.
-9. Read the picture total, above that line: the sum of the picture's areas and volumes, for example `Picture total: 2 areas 1240 m² ± 12 m²` (illustrative figures). It shows also before anything is priced, and it is the same line as under the picture and in the 🧭 Scale window. Areas that overlap are counted twice. See [Measuring lengths, angles and areas](#measure-tools-the-scale-window-rows).
+9. Read the picture total at the top of the window: the sum of the picture's areas and volumes, for example `Picture total: 2 areas 1240 m² ± 12 m²` (illustrative figures). It shows also before anything is priced, and it is the same line as on the picture, under the zoom buttons, and in the 🧭 Scale window. Areas that overlap are counted twice. See [Measuring lengths, angles and areas](#measure-tools-the-scale-window-rows).
 10. To copy a take-off of an area to other areas, click **⇉ others…** on its line (it shows only on an area's line, when the picture has another area; **Cancel** closes the panel without copying). Tick the areas (**All**, **None**), tick the fields to copy (`waste`, `pitch` for roofing, `volume part` for a volume material on an elevation-model volume, `price`), and click **Apply** (the focus goes back to **⇉ others…**). An area without the material gets a new line with only the ticked fields: an unticked waste or price uses the material's own value, and an unticked pitch stays blank, so that roof reads at the default 6:12 with its note until you choose its pitch. On an area that has the material, every line of that material keeps its place and takes the ticked fields. A line reads, for example, `Crushed stone applied: added to A2 and A3; skipped A4: it has no volume.` When nothing changes, nothing is saved and the line says so. There is no undo, so check the ticks first.
 11. If **↻ use the catalogue's values** appears, the catalogue's preset has changed since you added the material. Click it to take the new values; the waste, pitch and price you typed stay.
 12. Remove a take-off with **✕** at the end of its line.
@@ -2952,7 +3032,7 @@ The add-on tools let the **Chat** tab and, if you turn it on, an external agent 
 - the saved reports, as a list and one at a time;
 - the AI usage of a month.
 
-Some things are never given to a tool: file paths, picture bytes, temperature matrices, your keys and licenses, your saved client contact details and the claim details of a report. A client name is given only while customer data encryption is off, or on and unlocked. Measured lengths, areas and volumes are not available: only the drawn shapes and the values you typed are. Thermal figures are computed at the moment you ask, from the file and from the boundary that is saved; temperatures you typed into the studio but did not save are not seen.
+Some things are never given to a tool: file paths, picture bytes, temperature matrices, your keys and licenses, your saved client contact details and the claim details of a report. A client name is given only while customer data encryption is off: while it is on, locked or unlocked, the saved client's name is withheld, so it does not reach Chat's saved history or an AI provider through a tool. A report's own name, project name and property address are still given: they are part of the report, which is not encrypted. Measured lengths, areas and volumes are not available: only the drawn shapes and the values you typed are. Thermal figures are computed at the moment you ask, from the file and from the boundary that is saved; temperatures you typed into the studio but did not save are not seen.
 
 **Changing** is off until you switch it on:
 
@@ -3189,9 +3269,11 @@ If the encryption record of the profile is damaged, the section says `The encryp
 
 ### Backups
 
-A backup made while encryption is on holds the data encrypted. A restored backup needs the password that was in force when it was made. Backups made before you switched it on stay unencrypted; restoring one brings its unencrypted client list back. If the data is unlocked, the program encrypts it again straight after the restore (if that fails, the restore message says `The restored saved clients could not be encrypted yet; unlock the customer data again to encrypt them`); if it is locked, at the next unlock.
+A backup made while encryption is on holds the data encrypted. A restored backup needs the password that was in force when it was made. Backups made before you switched it on stay unencrypted. Restoring one while the data is unlocked brings its client list back and encrypts it straight after the restore (if that fails, the restore message says `The restored saved clients could not be encrypted yet; unlock the customer data again to encrypt them`). While the data is locked, your saved clients are kept as they are, so no unencrypted list is stored, and the restore message ends with `Saved clients were kept as they were: the customer data was locked; unlock it, then restore this backup again to bring its saved clients`.
 
-A backup encrypted with another password than the current one leaves your saved clients as they are: they are not replaced by the backup's, so no list is lost, and the restore message ends with `Saved clients were kept as they were: the backup's were encrypted with another password`. To get the backup's list, turn encryption off and restore again (if a value that cannot be decrypted is listed, discard it first, or turning encryption off is refused); the backup's list then needs the backup's password.
+A backup encrypted with another password than the current one leaves your saved clients as they are: they are not replaced by the backup's, so no list is lost, and the restore message ends with `Saved clients were kept as they were: the backup's were encrypted with another password, or the backup was made before this version (then switch customer encryption off, restore, then unlock)`. To get the backup's list, turn encryption off and restore again (if a value that cannot be decrypted is listed, discard it first, or turning encryption off is refused); the backup's list then needs the backup's password.
+
+This version stores the encrypted data in a newer form, and changes older data to it the first time you unlock. An encrypted backup made before this version therefore counts as "encrypted with another password" even when the password is the same, and the same message shows. To bring its client list back: switch customer encryption off, restore the backup, then unlock with the backup's password.
 
 <a id="customer-encryption-ai-runs-made-while-locked"></a>
 
@@ -3206,7 +3288,8 @@ If the picked customer was encrypted with another password, the bar instead read
 ### Tips and common mistakes
 
 - Keep the password in a password manager or somewhere safe. The program never stores it.
-- An older version of the program reports an encrypted client list as unreadable. Do not click its **Replace the unreadable data** button: install the current version instead.
+- An older version of the program cannot read the encrypted list: it reports it as unreadable or the encryption record as damaged. Do not click its **Replace the unreadable data** or **Erase** buttons: install the current version instead.
+- The profile password controls who can use the profile in the program; it does not encrypt the database file. Only the values listed above are encrypted.
 - Changing the password means turning encryption off and on again.
 
 > **Under the hood**
@@ -3232,7 +3315,7 @@ If the picked customer was encrypted with another password, the bar instead read
 ## Buying, activating and renewing an add-on license, and updating add-ons
 
 
-The Thermal Analysis Studio, the Photogrammetry add-on and the 360 Panorama Studio each run on a license: a subscription per add-on, which you can cancel at any time. Each add-on costs $4.99 a month or $40 a year (in this version the Buy buttons still read $7.99 and $75; the purchase page shows the real price before you pay). The add-on itself is free to download and install; the license switches its functions on.
+The Thermal Analysis Studio, the Photogrammetry add-on and the 360 Panorama Studio each run on a license: a subscription per add-on, which you can cancel at any time. Each add-on costs $4.99 a month or $40 a year. The add-on itself is free to download and install; the license switches its functions on.
 
 <a id="addon-license-before-you-start"></a>
 
@@ -3246,10 +3329,10 @@ The Thermal Analysis Studio, the Photogrammetry add-on and the 360 Panorama Stud
 
 ### Buying a license
 
-1. On the lock panel, or in the add-on's row of the **🧩 Add-ons** window, click **Buy monthly ($7.99)** or **Buy yearly ($75)**. The purchase page opens in your browser.
+1. On the lock panel, or in the add-on's row of the **🧩 Add-ons** window, click **Buy monthly** or **Buy yearly**; the button shows the add-on's price, for example `Buy monthly ($4.99)`. The purchase page opens in your browser.
 2. If you already have a key for another add-on, paste it into the "Already a customer?" field. All your subscriptions then stay on one account and one customer portal. The field is optional.
 3. Click "Continue to payment" and pay by card.
-4. The thank-you page shows your license key with a "Copy" button, and a "Download license file" button. Copy the key, and bookmark the page: it is the way back to your key if you lose it.
+4. The thank-you page shows your license key with a "Copy" button, and a "Download license file" button. Copy the key and keep it somewhere safe: the page shows it for 30 days after payment, and after that you ask for it on the licensing site's Lost key page.
 
 <a id="addon-license-activating-a-key"></a>
 
@@ -3279,7 +3362,7 @@ A license file lasts at most 90 days, and never more than three days past the pa
 
 Some licenses are tied to the computer they were activated on. After you activate one, the lock panel and the add-on's row in the **🧩 Add-ons** window work as usual. If the same license is used on another computer, or the licensing service no longer lists this computer for it, the state line reads `Not active on this computer: …` followed by the reason, for example that the limit of computers is reached. The add-on stays locked until that is fixed.
 
-- A copied license file does not carry the license to a second computer. Copying the `.lic` file (and its key) to another PC works until that PC first refreshes the license, at the latest about 30 days later; then the licensing service refuses it there if the limit is already used.
+- A copied license file does not carry the license to a second computer. A license file you downloaded and import on another PC works there until that PC first refreshes the license, at the latest about 30 days later; then the licensing service refuses it if the limit is already used. The files the program keeps in its own data folder are protected for your Windows account: copied to another PC or account they cannot be read, and the key has to be entered again there.
 - A computer's place is freed in one of two ways: click **Deactivate this PC** on the old computer (see below), or ask the issuer of the license to free it in the licensing dashboard. This is also the way to move a license when a computer is lost.
 - Computers cloned from one disk image without preparing Windows for cloning (sysprep) look like one computer to the licensing service and share a single place.
 
@@ -3312,7 +3395,7 @@ A warning bar appears above the studio, and as a line in the add-on's row, only 
 | `Your <add-on> license expires in N days.` (or `today`) | The subscription was cancelled or a payment failed | **Manage subscription** to fix the payment or resume, or **Buy again** |
 | `This computer could not refresh the <add-on> license file; …` | The computer has not refreshed for more than a day and a half | Go online and click **Refresh**, or get a new file and click **Import license file…** |
 
-**Manage subscription** opens the customer portal page in the browser. Paste your key there to see your subscription, update the card, view invoices or cancel. A cancellation takes effect at the end of the paid period.
+**Manage subscription** opens the customer portal page in the browser. Sign in there with Stripe's e-mail login (Stripe sends a code to the e-mail address you paid with; no key is needed) to see your subscription, update the card, view invoices or cancel. The login opens your newest account with an active subscription; if you bought add-ons separately without pasting a key, e-mail support for the others. A cancellation takes effect at the end of the paid period.
 
 When a license has lapsed, the lock panel returns and reads `Expired on <date>`. Your pictures, annotations, measurements and reports stay in Open DroneLog and open again as soon as the license is valid; only the add-on's own functions (importing, analysing, saving reports) are locked. The rest of Open DroneLog keeps working.
 
@@ -3363,7 +3446,7 @@ A roofing inspector buys a yearly Thermal Analysis Studio license for $40 and co
 
 ### Tips and common mistakes
 
-- Keep the key. It is the only thing you need to activate again, download a license file or open the portal. A lost key can be recovered through the licensing site's recovery page with your payment receipt.
+- Keep the key. It is the only thing you need to activate again or download a license file. A lost key can be recovered through the licensing site's recovery page with your payment receipt.
 - `Clock problem: the computer's clock moved back; connect once to refresh` means the date was set back by more than a day. Correct the date, go online and click **Refresh**.
 - `License no longer valid (<code>)` means the licensing service no longer accepts the key (a suspended or withdrawn license). Contact support if you did not expect it.
 - A license is per add-on: a Thermal key does not open Photogrammetry.

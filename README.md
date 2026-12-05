@@ -12,7 +12,9 @@ The add-ons are made by Airwulf, LLC. They are not part of, or endorsed by, the 
 
 **Contents**
 
-- [What's new in 1.1.1](#whats-new-in-111)
+- [What's new in 1.1.3](#whats-new-in-113)
+- [What was new in 1.1.2](#what-was-new-in-112)
+- [What was new in 1.1.1](#what-was-new-in-111)
 - [What was new in 1.1.0](#what-was-new-in-110)
 - [What was new in 1.0.2](#what-was-new-in-102)
 - [What was new in 1.0.1](#what-was-new-in-101)
@@ -28,9 +30,70 @@ The add-ons are made by Airwulf, LLC. They are not part of, or endorsed by, the 
 
 ---
 
-## What's new in 1.1.1
+## What's new in 1.1.3
 
-This release brings **Thermal Analysis Studio 1.1.1**, **Photogrammetry 1.1.1** and **360 Panorama Studio 1.0.1**. All three are built for **Open DroneLog 3.4.0**. If you already have an earlier version, get the new one as described in [Update an add-on](#update-an-add-on). The update also brings your Open DroneLog program to build 5.
+This release brings **Thermal Analysis Studio 1.1.3**, **Photogrammetry 1.1.3** and **360 Panorama Studio 1.0.3**. All three are built for **Open DroneLog 3.4.0**. If you already have an earlier version, get the new one as described in [Update an add-on](#update-an-add-on). The update also brings your Open DroneLog program to build 7. It includes everything of 1.1.2, listed in the next section.
+
+**360 Panorama Studio**
+
+- **Better seams on a tripod.** When the lens sits a little off the point the head turns about, the stitch now allows for it, so the ground lines up across the seams. A pole or a person close to the camera can still show a seam. See [Stitching a 360](HELP.md#panorama-stitch).
+- **Better matching.** A photo that shares too little detail with its neighbours is now turned the same way as the matched photos next to it, so it fits better. See [Reading the result](HELP.md#panorama-stitch-reading-the-result).
+- **Photos with a camera file.** Photos without camera angles, for example from a camera rig, can get them from a `.sfm` camera file (the plain-text kind or Meshroom's). Pick or drop the photos and the file together. A camera file does not say where north is. See [Photos with a camera file](HELP.md#panorama-start-photos-with-a-camera-file).
+
+**Libraries (all three studios)**
+
+- **Folders in the library.** A folder you import keeps its structure: the folder is a 📁 row with its subfolders under it. Click a folder row to collapse or open it. The 🗑 at the end of a folder row deletes the folder's pictures from the library after the usual question; the files on your card or disk are not touched. See [Import folder](HELP.md#claim-package-import-folder).
+- **Folder imports go to the right studio.** **📂 Import folder…** reads each photo's time, position, heading and size first, then sends 360 capture sets and folders with a `.sfm` camera file to **360 Pano**, thermal pictures to **Thermal** and other photos to **Photogrammetry**, whichever studio you import from (videos go to Photogrammetry only from the 360 studio). The question tells you how many files go where before anything is imported. A studio whose add-on is not installed, switched on and licensed receives nothing. See [Import folder](HELP.md#claim-package-import-folder).
+- **Drop folders.** You can drop folders on a studio window: they are imported the same way.
+
+**The program**
+
+- **Build 7.** The bottom of the sidebar now reads **Open DroneLog Airwulf 3.4.0 (build 7)**.
+
+---
+
+## What was new in 1.1.2
+
+Version 1.1.2 of Thermal and Photogrammetry and 1.0.2 of 360 Panorama Studio brought the following, with the program's build 6. All of it is part of 1.1.3.
+
+**Prices**
+
+- **One price for every add-on: $4.99 a month or $40 a year.** The **Buy** buttons now show it. See [Activate your license](#activate-your-license).
+
+**Thermal, Photogrammetry and 360 Pano**
+
+- **Text size.** Choose **Text** `Small`, `Medium` or `Large` next to **┄ Dashed** to size every label and text on the picture: on screen, in exported pictures and in reports. The marks keep their size. See [Draw annotations](HELP.md#annotate-draw-annotations).
+- **File types.** Every imported file gets one type, such as `Thermal image`, `Geo photo`, `Orthomosaic`, `Elevation model`, `Point cloud` or `3D model`, shown under its name and as a filter chip. A radiometric picture imported in the Photogrammetry or 360 tab goes to the Thermal Studio when the Thermal add-on is installed, switched on and licensed. See [File types](HELP.md#photo-start-file-types).
+
+**Thermal**
+
+- **The area of an analysis boundary.** Tick **Calculate area** beside an outline to get its area without drawing it again. It counts in the picture total, takes materials and goes into reports. See [Calculate the area](HELP.md#thermal-boundary-calculate-the-area).
+
+**Measuring (Thermal and Photogrammetry)**
+
+- **The picture total moved.** It now shows on the picture under the zoom buttons, and as the first line of the **🧭 Scale** and **🧮 Material Takeoff** windows. See [The Scale window rows](HELP.md#measure-tools-the-scale-window-rows).
+
+**Photogrammetry**
+
+- **Elevation models by name or by choice.** Public elevation products (for example SRTM, NASADEM or a tile such as `n38w123`) are now recognised by name. Any other one-band height raster can be marked with the **Elevation model** box on its row. See [Pair the elevation model](HELP.md#measure-elevation-pair-the-elevation-model).
+
+**AI**
+
+- **The Chat key for the add-ons.** A key you type in the **Chat** tab under **Connection** is also filled in for the add-ons, under the provider its address belongs to (OpenAI, Claude or Gemini). A different key you set in Settings stays. See [AI provider keys](HELP.md#thermal-anomalies-ai-provider-keys).
+
+**Security and backups**
+
+- **Keys protected on this computer.** The license files and the add-ons' own AI keys are now stored protected for your Windows account. Copied to another PC or account they cannot be read: enter the key again there.
+- **Chat links.** A link written by the AI in the **Chat** tab now opens only after you confirm, and the question names its site.
+- **Manage subscription** now signs you in with a code that Stripe sends to the e-mail address you paid with; no key is needed. The thank-you page shows your key for 30 days after payment.
+- **Customer data encryption** stores its data in a newer form. An encrypted backup made before this version restores its client list only after you switch encryption off first. See [Backups](HELP.md#customer-encryption-backups).
+- Fixes in backup and restore, the library and the encrypted customer data.
+
+---
+
+## What was new in 1.1.1
+
+Version 1.1.1 of Thermal and Photogrammetry and 1.0.1 of 360 Panorama Studio brought the following. All of it is part of 1.1.3.
 
 **Measuring and take-offs (Thermal and Photogrammetry)**
 
@@ -54,7 +117,7 @@ This release brings **Thermal Analysis Studio 1.1.1**, **Photogrammetry 1.1.1** 
 
 ## What was new in 1.1.0
 
-Version 1.1.0 of Thermal and Photogrammetry brought the following, together with the first version (1.0.0) of a new add-on, the **360 Panorama Studio**. All of it is part of 1.1.1.
+Version 1.1.0 of Thermal and Photogrammetry brought the following, together with the first version (1.0.0) of a new add-on, the **360 Panorama Studio**. All of it is part of 1.1.3.
 
 **New add-on: 360 Panorama Studio**
 
@@ -91,7 +154,7 @@ Version 1.1.0 of Thermal and Photogrammetry brought the following, together with
 
 ## What was new in 1.0.2
 
-Version 1.0.2 of Thermal and Photogrammetry brought the following. All of it is part of 1.1.1.
+Version 1.0.2 of Thermal and Photogrammetry brought the following. All of it is part of 1.1.3.
 
 - **Add-ons moved into Settings.** Click **Settings** in the sidebar, then **Open Add-ons**. The button next to Settings is gone. (In 1.0.1 and earlier the **🧩 Add-ons** button is still next to Settings: use it to update.)
 - **AI usage.** With an AI provider key saved, a usage bar under the Thermal and Photogrammetry studios shows what your AI runs used and cost, for the customer and project you are working on and for the calendar month. A setting adds that cost to a report. See [AI usage](HELP.md#ai-usage).
@@ -101,7 +164,7 @@ Version 1.0.2 of Thermal and Photogrammetry brought the following. All of it is 
 
 ## What was new in 1.0.1
 
-Version 1.0.1 brought the following. All of it is part of 1.1.1.
+Version 1.0.1 brought the following. All of it is part of 1.1.3.
 
 **Thermal**
 
@@ -217,12 +280,10 @@ If you entered your key in the installer, Open DroneLog activates it the next ti
 **To buy a license:**
 
 1. Open the add-on's tab (or its row in the **🧩 Add-ons** window).
-2. Click **Buy monthly ($7.99)** or **Buy yearly ($75)**. The purchase page opens in your web browser.
+2. Click **Buy monthly** or **Buy yearly**. The button shows the price, for example **Buy monthly ($4.99)**. The purchase page opens in your web browser.
 3. If you already have a key for another add-on, paste it into the **"Already a customer?"** box so all your subscriptions share one account. Otherwise leave it empty.
 4. Click **Continue to payment** and pay by card.
-5. The thank-you page shows your license key. Click **Copy**, and **bookmark the page**: it is your way back to the key if you lose it.
-
-> **Prices:** every add-on's license costs $4.99 a month or $40 a year. In this version the **Buy** buttons still read $7.99 and $75; the purchase page shows the real price before you pay.
+5. The thank-you page shows your license key. Click **Copy** and keep the key somewhere safe: the page shows it for 30 days after payment. After that, ask for it on the licensing site's **Lost key** page.
 
 **To activate the key:**
 
@@ -264,7 +325,7 @@ Instead of the update button, the row may show one of these lines:
 
 **No internet on that computer?** Download the newest installer from the [Releases page](https://github.com/AirwulfLLC/open-dronelog-addons/releases) on another computer, copy it over (for example on a USB stick), and run it. You do not need to enter your key again.
 
-**The program's own version.** The bottom of the sidebar names the build you are running, for example **Open DroneLog Airwulf 3.4.0 (build 5)**. The badge beside it reads **Latest**, or **Update to Open DroneLog Airwulf \<version\> (build \<number\>)** when a newer build is published. (It reads **Checking…** while it looks, and **Check failed** when it could not look, for example without an internet connection.) Click the update badge to open the release page. With an add-on installed, update the add-on as above: the add-on update brings the newer program with it. Without an add-on, download `OpenDroneLog-Airwulf-Build_…_x64-setup.exe` from the release page and run it.
+**The program's own version.** The bottom of the sidebar names the build you are running, for example **Open DroneLog Airwulf 3.4.0 (build 7)**. The badge beside it reads **Latest**, or **Update to Open DroneLog Airwulf \<version\> (build \<number\>)** when a newer build is published. (It reads **Checking…** while it looks, and **Check failed** when it could not look, for example without an internet connection.) Click the update badge to open the release page. With an add-on installed, update the add-on as above: the add-on update brings the newer program with it. Without an add-on, download `OpenDroneLog-Airwulf-Build_…_x64-setup.exe` from the release page and run it.
 
 ---
 
