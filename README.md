@@ -1,10 +1,10 @@
 # Open DroneLog Add-ons
 
-Optional add-ons for **Open DroneLog**, the free desktop program that keeps and analyzes your drone flight logs. Each add-on gives Open DroneLog a new tab for a kind of drone work that the free program does not cover.
+Optional add-ons for **Open DroneLog**, the free desktop program that keeps and analyzes your drone flight logs. Each add-on gives Open DroneLog a new tab for a kind of drone work that is not part of the free program.
 
 | Add-on | What it adds | Installer file |
 |---|---|---|
-| **Thermal Analysis Studio** | A **Thermal** tab: a temperature for every pixel of a thermal (radiometric) drone photo, hot and cold spot detection, heat-flow modelling and inspection reports, an analysis boundary, side-by-side documents, temperature exports and claim packages | `OpenDroneLog-Thermal-Addon_<version>_x64-setup.exe` |
+| **Thermal Analysis Studio** | A **Thermal** tab: temperature isolation of a thermal (radiometric) drone photo, hot and cold spot detection, heat-flow modelling and inspection reports, an analysis boundary, side-by-side image documentation, temperature exports and claim packages | `OpenDroneLog-Thermal-Addon_<version>_x64-setup.exe` |
 | **Photogrammetry** | A **Photogrammetry** tab: one library for survey photos, videos and Agisoft Metashape outputs, with measuring tools and survey reports, orthomosaic and linework export, volume tickets and claim packages | `OpenDroneLog-Photogrammetry-Addon_<version>_x64-setup.exe` |
 | **360 Panorama Studio** | A **360 Pano** tab: the photos of one drone hover stitched into one 360-degree photo, with mark-ups drawn on the photos, a viewer to look around in, a starting view you choose, and exports as a 360 JPEG and as a web page that opens in any browser | `OpenDroneLog-Panorama-Addon_<version>_x64-setup.exe` |
 
@@ -36,14 +36,14 @@ This release brings **Thermal Analysis Studio 1.1.3**, **Photogrammetry 1.1.3** 
 
 **360 Panorama Studio**
 
-- **Better seams on a tripod.** When the lens sits a little off the point the head turns about, the stitch now allows for it, so the ground lines up across the seams. A pole or a person close to the camera can still show a seam. See [Stitching a 360](HELP.md#panorama-stitch).
-- **Better matching.** A photo that shares too little detail with its neighbours is now turned the same way as the matched photos next to it, so it fits better. See [Reading the result](HELP.md#panorama-stitch-reading-the-result).
-- **Photos with a camera file.** Photos without camera angles, for example from a camera rig, can get them from a `.sfm` camera file (the plain-text kind or Meshroom's). Pick or drop the photos and the file together. A camera file does not say where north is. See [Photos with a camera file](HELP.md#panorama-start-photos-with-a-camera-file).
+- **Better seams on a tripod.** When the lens sits a little off the point of rotation, the stitch now allows for it, so the ground lines up across the seams. *A pole or a person close to the camera may still show a seam depending on the orientation of the picture set. See [Stitching a 360](HELP.md#panorama-stitch).
+- **Better matching.** A photo that shares too little detail with its neighbours is now turned the same way as the matched photos next to it, so it helps to fit seamlessly in the 360 view. See [Reading the result](HELP.md#panorama-stitch-reading-the-result).
+- **Photos with a camera file.** Photos without camera angles, for example from a camera rig, can get them from a `.sfm` camera file (the plain-text kind or others). Pick or drop the photos and the file together. A camera file does not say where north is. See [Photos with a camera file](HELP.md#panorama-start-photos-with-a-camera-file).
 
 **Libraries (all three studios)**
 
-- **Folders in the library.** A folder you import keeps its structure: the folder is a 📁 row with its subfolders under it. Click a folder row to collapse or open it. The 🗑 at the end of a folder row deletes the folder's pictures from the library after the usual question; the files on your card or disk are not touched. See [Import folder](HELP.md#claim-package-import-folder).
-- **Folder imports go to the right studio.** **📂 Import folder…** reads each photo's time, position, heading and size first, then sends 360 capture sets and folders with a `.sfm` camera file to **360 Pano**, thermal pictures to **Thermal** and other photos to **Photogrammetry**, whichever studio you import from (videos go to Photogrammetry only from the 360 studio). The question tells you how many files go where before anything is imported. A studio whose add-on is not installed, switched on and licensed receives nothing. See [Import folder](HELP.md#claim-package-import-folder).
+- **Folders in the library.** A folder you import keeps its structure: the folder is a 📁 row with its subfolders under it. Click a folder row to collapse or open it. The 🗑 at the end of a folder row deletes the folder's pictures from the library after the usual verification; the files on your card or disk are not touched. See [Import folder](HELP.md#claim-package-import-folder).
+- **Folder imports go to the right studio.** **📂 Import folder…** reads each photo's time, position, heading and size first, then sends 360 capture sets and folders with a `.sfm` camera file to **360 Pano**, thermal pictures to **Thermal** and other photos to **Photogrammetry**, whichever studio you import from (videos go to Photogrammetry only from the 360 studio). The verification tells you how many files go where before anything is imported. A studio whose add-on is not installed, switched on and licensed receives nothing. See [Import folder](HELP.md#claim-package-import-folder).
 - **Drop folders.** You can drop folders on a studio window: they are imported the same way.
 
 **The program**
@@ -58,7 +58,7 @@ Version 1.1.2 of Thermal and Photogrammetry and 1.0.2 of 360 Panorama Studio bro
 
 **Prices**
 
-- **One price for every add-on: $4.99 a month or $40 a year.** The **Buy** buttons now show it. See [Activate your license](#activate-your-license).
+- **One price for every add-on: $4.99 a month or $40 a year.** See [Activate your license](#activate-your-license).
 
 **Thermal, Photogrammetry and 360 Pano**
 
@@ -75,7 +75,7 @@ Version 1.1.2 of Thermal and Photogrammetry and 1.0.2 of 360 Panorama Studio bro
 
 **Photogrammetry**
 
-- **Elevation models by name or by choice.** Public elevation products (for example SRTM, NASADEM or a tile such as `n38w123`) are now recognised by name. Any other one-band height raster can be marked with the **Elevation model** box on its row. See [Pair the elevation model](HELP.md#measure-elevation-pair-the-elevation-model).
+- **Elevation models by name or by choice.** Public elevation products (for example SRTM, NASADEM or abstract tile) are now recognised by name. Any other one-band height raster can be marked with the **Elevation model** box on its row. See [Pair the elevation model](HELP.md#measure-elevation-pair-the-elevation-model).
 
 **AI**
 
@@ -98,7 +98,7 @@ Version 1.1.1 of Thermal and Photogrammetry and 1.0.1 of 360 Panorama Studio bro
 **Measuring and take-offs (Thermal and Photogrammetry)**
 
 - **Scale and Material Takeoff open as windows.** **🧭 Scale** and **🧮 Material Takeoff** now open as windows over the picture, not as strips above it. Drag a window by its title bar and resize it at its bottom-right corner. Once you have moved or resized it, it opens at that place and size again. See [Giving a picture a scale](HELP.md#measure-scale-steps) and [Material take-offs](HELP.md#materials-takeoff-steps).
-- **A total for each picture.** One line adds up the picture's areas and volumes that have a value, for example `Picture total: 2 areas 1240 m² ± 12 m²`. It shows under the picture and in both windows. Areas that overlap are counted twice. See [The Scale window rows](HELP.md#measure-tools-the-scale-window-rows).
+- **A total for each picture.** One line adds up the picture's areas and volumes that have a value, for example `Picture total: 2 areas 1240 m² ± 12 m²`. It shows under the picture and in both windows. Note: Areas that overlap are counted twice. See [The Scale window rows](HELP.md#measure-tools-the-scale-window-rows).
 - **Copy a setting to other areas.** **⇉ others…** copies an area's height above the reference plane, its volume setting or its take-off to the areas you tick. See [The Scale window rows](HELP.md#measure-tools-the-scale-window-rows), [Volume inside an area](HELP.md#measure-elevation-volume-inside-an-area) and [Material take-offs](HELP.md#materials-takeoff-steps).
 - **A default roof pitch.** A roofing material with no pitch chosen is no longer skipped. It is worked out at 6:12, and a note says so. The default is a guess: choose the real pitch. See [Material take-offs](HELP.md#materials-takeoff-steps).
 - **Totals in reports.** Reports now add up areas. The measurements table gets a total area line, the materials table gets one for the rows that came from an area, and a Thermal report's measurements line adds the sum when a picture has two or more areas. Perimeters are listed only when you tick **Include perimeters**. See [In the report](HELP.md#measure-tools-in-the-report) and [Take-offs in the report](HELP.md#materials-takeoff-in-the-report).
