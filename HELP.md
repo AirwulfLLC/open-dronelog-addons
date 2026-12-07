@@ -4,7 +4,7 @@ This file collects every help guide built into the Open DroneLog add-ons (the **
 
 New to the add-ons? Install them first with the step-by-step guide in the [README](README.md), then start with [Thermal Studio: getting started](#thermal-start), [Photogrammetry: getting started](#photo-start) or [360 Panorama Studio: getting started](#panorama-start).
 
-> **Version:** written for add-ons 1.1.3 on Open DroneLog 3.4.0.
+> **Version:** written for add-ons 1.1.4 on Open DroneLog 3.4.0.
 
 > **About this text:** these guides are copied word for word from the in-app help of the Airwulf build of Open DroneLog. Only what a single file needs is changed: headings sit one level lower, links between guides point inside this file, and every section has an anchor. The Airwulf build is based on [Open DroneLog](https://github.com/arpanghosh8453/open-dronelog) by Arpan Ghosh, which is licensed under the [GNU Affero General Public License v3.0](https://github.com/arpanghosh8453/open-dronelog/blob/main/LICENSE) (AGPL-3.0), and this help text is distributed under the same license.
 
@@ -3315,7 +3315,7 @@ If the picked customer was encrypted with another password, the bar instead read
 ## Buying, activating and renewing an add-on license, and updating add-ons
 
 
-The Thermal Analysis Studio, the Photogrammetry add-on and the 360 Panorama Studio each run on a license: a subscription per add-on, which you can cancel at any time. Each add-on costs $4.99 a month or $40 a year. The add-on itself is free to download and install; the license switches its functions on.
+The Thermal Analysis Studio, the Photogrammetry add-on and the 360 Panorama Studio run on a license: a subscription you can cancel at any time. The Thermal Analysis Studio has its own license; Photogrammetry and the 360 Panorama Studio are sold together, one license that opens both. Each license costs $4.99 a month or $40 a year. The add-on itself is free to download and install; the license switches its functions on.
 
 <a id="addon-license-before-you-start"></a>
 
@@ -3329,7 +3329,7 @@ The Thermal Analysis Studio, the Photogrammetry add-on and the 360 Panorama Stud
 
 ### Buying a license
 
-1. On the lock panel, or in the add-on's row of the **🧩 Add-ons** window, click **Buy monthly** or **Buy yearly**; the button shows the add-on's price, for example `Buy monthly ($4.99)`. The purchase page opens in your browser.
+1. On the lock panel, or in the add-on's row of the **🧩 Add-ons** window, click **Buy monthly** or **Buy yearly**; the button shows the price, for example `Buy monthly ($4.99)`. The purchase page opens in your browser. The Buy buttons of Photogrammetry and of the 360 Panorama Studio both buy the one license for the two; the line under them says so.
 2. If you already have a key for another add-on, paste it into the "Already a customer?" field. All your subscriptions then stay on one account and one customer portal. The field is optional.
 3. Click "Continue to payment" and pay by card.
 4. The thank-you page shows your license key with a "Copy" button, and a "Download license file" button. Copy the key and keep it somewhere safe: the page shows it for 30 days after payment, and after that you ask for it on the licensing site's Lost key page.
@@ -3449,7 +3449,7 @@ A roofing inspector buys a yearly Thermal Analysis Studio license for $40 and co
 - Keep the key. It is the only thing you need to activate again or download a license file. A lost key can be recovered through the licensing site's recovery page with your payment receipt.
 - `Clock problem: the computer's clock moved back; connect once to refresh` means the date was set back by more than a day. Correct the date, go online and click **Refresh**.
 - `License no longer valid (<code>)` means the licensing service no longer accepts the key (a suspended or withdrawn license). Contact support if you did not expect it.
-- A license is per add-on: a Thermal key does not open Photogrammetry.
+- A Thermal key opens only the Thermal Analysis Studio. A Photogrammetry + 360 Panorama Studio key opens both of those add-ons: install both and enter the key once. A Photogrammetry or 360 license bought before the two were sold together keeps opening only its own add-on until it ends.
 - Disabling an add-on (untick **Enabled**) only hides its tab; it does not cancel the subscription. Cancel with **Manage subscription**.
 
 > **Under the hood**

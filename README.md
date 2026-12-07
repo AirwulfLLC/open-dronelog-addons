@@ -5,14 +5,15 @@ Optional add-ons for **Open DroneLog**, the free desktop program that keeps and 
 | Add-on | What it adds | Installer file |
 |---|---|---|
 | **Thermal Analysis Studio** | A **Thermal** tab: temperature isolation of a thermal (radiometric) drone photo, hot and cold spot detection, heat-flow modelling and inspection reports, an analysis boundary, side-by-side image documentation, temperature exports and claim packages | `OpenDroneLog-Thermal-Addon_<version>_x64-setup.exe` |
-| **Photogrammetry** | A **Photogrammetry** tab: one library for survey photos, videos and Agisoft Metashape outputs, with measuring tools and survey reports, orthomosaic and linework export, volume tickets and claim packages | `OpenDroneLog-Photogrammetry-Addon_<version>_x64-setup.exe` |
-| **360 Panorama Studio** | A **360 Pano** tab: the photos of one drone hover stitched into one 360-degree photo, with mark-ups drawn on the photos, a viewer to look around in, a starting view you choose, and exports as a 360 JPEG and as a web page that opens in any browser | `OpenDroneLog-Panorama-Addon_<version>_x64-setup.exe` |
+| **Photogrammetry** | Sold together with the 360 Panorama Studio, one license for both. A **Photogrammetry** tab: one library for survey photos, videos and Agisoft Metashape outputs, with measuring tools and survey reports, orthomosaic and linework export, volume tickets and claim packages | `OpenDroneLog-Photogrammetry-Addon_<version>_x64-setup.exe` |
+| **360 Panorama Studio** | Sold together with Photogrammetry, one license for both. A **360 Pano** tab: the photos of one drone hover stitched into one 360-degree photo, with mark-ups drawn on the photos, a viewer to look around in, a starting view you choose, and exports as a 360 JPEG and as a web page that opens in any browser | `OpenDroneLog-Panorama-Addon_<version>_x64-setup.exe` |
 
 The add-ons are made by Airwulf, LLC. They are not part of, or endorsed by, the original Open DroneLog project.
 
 **Contents**
 
-- [What's new in 1.1.3](#whats-new-in-113)
+- [What's new in 1.1.4](#whats-new-in-114)
+- [What was new in 1.1.3](#what-was-new-in-113)
 - [What was new in 1.1.2](#what-was-new-in-112)
 - [What was new in 1.1.1](#what-was-new-in-111)
 - [What was new in 1.1.0](#what-was-new-in-110)
@@ -30,9 +31,24 @@ The add-ons are made by Airwulf, LLC. They are not part of, or endorsed by, the 
 
 ---
 
-## What's new in 1.1.3
+## What's new in 1.1.4
 
-This release brings **Thermal Analysis Studio 1.1.3**, **Photogrammetry 1.1.3** and **360 Panorama Studio 1.0.3**. All three are built for **Open DroneLog 3.4.0**. If you already have an earlier version, get the new one as described in [Update an add-on](#update-an-add-on). The update also brings your Open DroneLog program to build 7. It includes everything of 1.1.2, listed in the next section.
+This release brings **Thermal Analysis Studio 1.1.4**, **Photogrammetry 1.1.4** and **360 Panorama Studio 1.0.4**. All three are built for **Open DroneLog 3.4.0**. If you already have an earlier version, get the new one as described in [Update an add-on](#update-an-add-on). The update also brings your Open DroneLog program to build 8. It includes everything of 1.1.3, listed in the next section.
+
+**Prices**
+
+- **Photogrammetry and 360 Panorama Studio: one license for both.** One subscription at **$4.99 a month or $40 a year** opens both add-ons. The **Buy** buttons of both add-ons buy it, and a line under them says so. Install both add-ons and enter the key once. The Thermal Analysis Studio keeps its own license at the same price. See [Activate your license](#activate-your-license).
+- **Already a subscriber?** A Photogrammetry or 360 Panorama Studio license you bought before keeps working for its own add-on, at its price, until you cancel it.
+
+**The program**
+
+- **Build 8.** The bottom of the sidebar now reads **Open DroneLog Airwulf 3.4.0 (build 8)**. A license that opens two add-ons shows its state (for example **License no longer valid**) on both of them, and a reminder about it can be closed for one add-on without hiding it for the other.
+
+---
+
+## What was new in 1.1.3
+
+Version 1.1.3 of Thermal and Photogrammetry and 1.0.3 of 360 Panorama Studio brought the following, with the program's build 7. All of it is part of 1.1.4.
 
 **360 Panorama Studio**
 
@@ -54,7 +70,7 @@ This release brings **Thermal Analysis Studio 1.1.3**, **Photogrammetry 1.1.3** 
 
 ## What was new in 1.1.2
 
-Version 1.1.2 of Thermal and Photogrammetry and 1.0.2 of 360 Panorama Studio brought the following, with the program's build 6. All of it is part of 1.1.3.
+Version 1.1.2 of Thermal and Photogrammetry and 1.0.2 of 360 Panorama Studio brought the following, with the program's build 6. All of it is part of 1.1.4.
 
 **Prices**
 
@@ -93,7 +109,7 @@ Version 1.1.2 of Thermal and Photogrammetry and 1.0.2 of 360 Panorama Studio bro
 
 ## What was new in 1.1.1
 
-Version 1.1.1 of Thermal and Photogrammetry and 1.0.1 of 360 Panorama Studio brought the following. All of it is part of 1.1.3.
+Version 1.1.1 of Thermal and Photogrammetry and 1.0.1 of 360 Panorama Studio brought the following. All of it is part of 1.1.4.
 
 **Measuring and take-offs (Thermal and Photogrammetry)**
 
@@ -117,7 +133,7 @@ Version 1.1.1 of Thermal and Photogrammetry and 1.0.1 of 360 Panorama Studio bro
 
 ## What was new in 1.1.0
 
-Version 1.1.0 of Thermal and Photogrammetry brought the following, together with the first version (1.0.0) of a new add-on, the **360 Panorama Studio**. All of it is part of 1.1.3.
+Version 1.1.0 of Thermal and Photogrammetry brought the following, together with the first version (1.0.0) of a new add-on, the **360 Panorama Studio**. All of it is part of 1.1.4.
 
 **New add-on: 360 Panorama Studio**
 
@@ -154,7 +170,7 @@ Version 1.1.0 of Thermal and Photogrammetry brought the following, together with
 
 ## What was new in 1.0.2
 
-Version 1.0.2 of Thermal and Photogrammetry brought the following. All of it is part of 1.1.3.
+Version 1.0.2 of Thermal and Photogrammetry brought the following. All of it is part of 1.1.4.
 
 - **Add-ons moved into Settings.** Click **Settings** in the sidebar, then **Open Add-ons**. The button next to Settings is gone. (In 1.0.1 and earlier the **🧩 Add-ons** button is still next to Settings: use it to update.)
 - **AI usage.** With an AI provider key saved, a usage bar under the Thermal and Photogrammetry studios shows what your AI runs used and cost, for the customer and project you are working on and for the calendar month. A setting adds that cost to a report. See [AI usage](HELP.md#ai-usage).
@@ -164,7 +180,7 @@ Version 1.0.2 of Thermal and Photogrammetry brought the following. All of it is 
 
 ## What was new in 1.0.1
 
-Version 1.0.1 brought the following. All of it is part of 1.1.3.
+Version 1.0.1 brought the following. All of it is part of 1.1.4.
 
 **Thermal**
 
@@ -199,7 +215,7 @@ Check these five things first. Each takes a minute, and together they prevent al
 2. **Open DroneLog installed with its "setup.exe" installer.** Open DroneLog offers two Windows installers: a *setup.exe* (installs for your Windows account only) and an *.msi* (installs for every account on the computer). The add-ons only work with the **setup.exe** install. Step 1 below shows how to get it.
 3. **The right Open DroneLog version.** Each add-on release is built for one Open DroneLog version, and its installer will not run on a newer one. The current add-ons are built for **Open DroneLog 3.4.0**. An older Open DroneLog is fine: the add-on installer brings it to 3.4.0. If you have a newer Open DroneLog, check the [Releases page](https://github.com/AirwulfLLC/open-dronelog-addons/releases) for a matching add-on release.
 4. **No administrator password needed.** The add-ons install into your own Windows account, the same way Open DroneLog does.
-5. **A license for each add-on you want to use.** Downloading and installing the add-ons is free. A license switches their features on: **$4.99 a month or $40 a year for each add-on**, cancel anytime. You can install first and buy the license later from inside the program. Activating a license needs an internet connection once; for a computer that is never online, see [Offline computers](HELP.md#addon-license-offline-computers) in the help file.
+5. **A license.** Downloading and installing the add-ons is free. A license switches their features on: **$4.99 a month or $40 a year**, cancel anytime. The Thermal Analysis Studio has its own license; **Photogrammetry and the 360 Panorama Studio share one license**, so one purchase opens both. You can install first and buy the license later from inside the program. Activating a license needs an internet connection once; for a computer that is never online, see [Offline computers](HELP.md#addon-license-offline-computers) in the help file.
 
 > **Words used in this guide**
 > - **Installer**: the `.exe` file you download and double-click to add a program to Windows.
@@ -280,7 +296,7 @@ If you entered your key in the installer, Open DroneLog activates it the next ti
 **To buy a license:**
 
 1. Open the add-on's tab (or its row in the **🧩 Add-ons** window).
-2. Click **Buy monthly** or **Buy yearly**. The button shows the price, for example **Buy monthly ($4.99)**. The purchase page opens in your web browser.
+2. Click **Buy monthly** or **Buy yearly**. The button shows the price, for example **Buy monthly ($4.99)**. The purchase page opens in your web browser. In Photogrammetry and in the 360 Panorama Studio, the button buys the one license for both add-ons.
 3. If you already have a key for another add-on, paste it into the **"Already a customer?"** box so all your subscriptions share one account. Otherwise leave it empty.
 4. Click **Continue to payment** and pay by card.
 5. The thank-you page shows your license key. Click **Copy** and keep the key somewhere safe: the page shows it for 30 days after payment. After that, ask for it on the licensing site's **Lost key** page.
@@ -291,7 +307,7 @@ If you entered your key in the installer, Open DroneLog activates it the next ti
 2. Click **Enter license key…**, paste the key and click **Activate**.
 3. The lock panel disappears and the studio opens. In the **🧩 Add-ons** window, the add-on's row now reads **Licensed until \<date\>**.
 
-Subscriptions renew by themselves. To change your card, see invoices or cancel, click **Manage subscription** in the add-on's row. Each license covers one add-on: a Thermal key does not unlock Photogrammetry.
+Subscriptions renew by themselves. To change your card, see invoices or cancel, click **Manage subscription** in the add-on's row. A Thermal key opens only the Thermal Analysis Studio. A Photogrammetry + 360 Panorama Studio key opens both of those add-ons: install both and enter the key once. A Photogrammetry or 360 license bought before the two were sold together opens only its own add-on.
 
 **No internet on this computer?** The thank-you page also has a **Download license file** button. Download the file on a computer with internet, carry it over (for example on a USB stick), and click **Import license file…** on the lock panel or in the **🧩 Add-ons** window. See [Offline computers](HELP.md#addon-license-offline-computers).
 
