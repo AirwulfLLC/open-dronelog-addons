@@ -5,14 +5,15 @@ Optional add-ons for **Open DroneLog**, the free desktop program that keeps and 
 | Add-on | What it adds | Installer file |
 |---|---|---|
 | **Thermal Analysis Studio** | A **Thermal** tab: temperature isolation of a thermal (radiometric) drone photo, hot and cold spot detection, heat-flow modelling and inspection reports, an analysis boundary, side-by-side image documentation, temperature exports and claim packages | `OpenDroneLog-Thermal-Addon_<version>_x64-setup.exe` |
-| **Photogrammetry** | Sold together with the 360 Panorama Studio, one license for both. A **Photogrammetry** tab: one library for survey photos, videos and Agisoft Metashape outputs, with measuring tools and survey reports, orthomosaic and linework export, volume tickets and claim packages | `OpenDroneLog-Photogrammetry-Addon_<version>_x64-setup.exe` |
+| **Photogrammetry** | Sold together with the 360 Panorama Studio, one license for both. A **Photogrammetry** tab: one library for survey photos, videos and Agisoft Metashape outputs, with measuring tools and survey reports, terrain tools on an elevation model (hillshade, contours, elevation profiles, change between two surveys), orthomosaic and linework export, volume tickets and claim packages | `OpenDroneLog-Photogrammetry-Addon_<version>_x64-setup.exe` |
 | **360 Panorama Studio** | Sold together with Photogrammetry, one license for both. A **360 Pano** tab: the photos of one drone hover stitched into one 360-degree photo, with mark-ups drawn on the photos, a viewer to look around in, a starting view you choose, and exports as a 360 JPEG and as a web page that opens in any browser | `OpenDroneLog-Panorama-Addon_<version>_x64-setup.exe` |
 
 The add-ons are made by Airwulf, LLC. They are not part of, or endorsed by, the original Open DroneLog project.
 
 **Contents**
 
-- [What's new in 1.1.4](#whats-new-in-114)
+- [What's new in 1.1.5](#whats-new-in-115)
+- [What was new in 1.1.4](#what-was-new-in-114)
 - [What was new in 1.1.3](#what-was-new-in-113)
 - [What was new in 1.1.2](#what-was-new-in-112)
 - [What was new in 1.1.1](#what-was-new-in-111)
@@ -31,9 +32,32 @@ The add-ons are made by Airwulf, LLC. They are not part of, or endorsed by, the 
 
 ---
 
-## What's new in 1.1.4
+## What's new in 1.1.5
 
-This release brings **Thermal Analysis Studio 1.1.4**, **Photogrammetry 1.1.4** and **360 Panorama Studio 1.0.4**. All three are built for **Open DroneLog 3.4.0**. If you already have an earlier version, get the new one as described in [Update an add-on](#update-an-add-on). The update also brings your Open DroneLog program to build 8. It includes everything of 1.1.3, listed in the next section.
+This release brings **Thermal Analysis Studio 1.1.5**, **Photogrammetry 1.1.5** and **360 Panorama Studio 1.0.5**. All three are built for **Open DroneLog 3.4.0**. If you already have an earlier version, get the new one as described in [Update an add-on](#update-an-add-on). The update also brings your Open DroneLog program to build 9. It includes everything of 1.1.4, listed in the next section.
+
+**Photogrammetry: terrain tools**
+
+A new **⛰ Terrain** button in the toolbar, after **🧮 Material Takeoff**, opens a window that works on the elevation model (DEM) paired with the selected picture: an orthomosaic whose DEM is in the library, or the elevation model itself. Everything is computed on your PC. Nothing is stored on the picture, and the window's drawings show only while it is open. See [Terrain tools](HELP.md#terrain).
+
+- **The ground as a picture.** **Hillshade** lights the ground from the north-west so slopes and ridges show; **Elevation colours** adds a colour ramp from low to high ground, with the low and high elevation in your altitude unit. **Save as picture** puts the view in the library as a PNG, from where it can go into a report. See [The ground as a picture](HELP.md#terrain-the-ground-as-a-picture).
+- **Contours.** Tick **Show** and set the **Interval**; every fifth line is drawn thicker. While the contours are shown, **📐 Export linework…** offers a **Contours** box: the lines go into the DXF file on the layer `CONTOUR` (as 3D lines at their elevations when the file is in a map or local frame; flat in a Pixels frame), and into the GeoJSON and ODL XML files with their elevation. See [Contours](HELP.md#terrain-contours).
+- **Elevation profile.** Pick any line you drew on the picture (a measurement, a slope, a line, an arrow, an angle, a curve or a freehand line) under **Profile along** and get a chart of distance against elevation, with a gap where the model has no data. **Export CSV…** writes the samples; **Save as picture** puts the chart in the library. See [Elevation profile](HELP.md#terrain-elevation-profile).
+- **Change between two surveys.** Choose an **Earlier model** of the same ground and the **Change** view shows later minus earlier: blue where the ground went down (cut), red where it came up (fill). Each **Area** on the picture gets a row with **Fill**, **Cut** and **Net** volume. The two models must be in one coordinate system; they are not aligned automatically, and the figures carry no plus-or-minus and are not part of the volume ticket or the reports, so use them as a check. See [Change between two models](HELP.md#terrain-change-between-two-models).
+
+**Licenses**
+
+- **Deactivate this PC for a license with a problem.** The button is now also offered for a license that is registered to this computer but no longer usable here, for example one that reads **License no longer valid**. If the licensing service no longer accepts the license, the confirmation says so, and **Deactivate** removes the license from this computer; when the service refuses the request, a message says that it may still list this computer. If the service cannot be reached, nothing is removed yet. See [Deactivating this computer](HELP.md#addon-license-deactivating-this-computer).
+
+**The program**
+
+- **Build 9.** The bottom of the sidebar now reads **Open DroneLog Airwulf 3.4.0 (build 9)**.
+
+---
+
+## What was new in 1.1.4
+
+Version 1.1.4 of Thermal and Photogrammetry and 1.0.4 of 360 Panorama Studio brought the following, with the program's build 8. All of it is part of 1.1.5.
 
 **Prices**
 
@@ -42,13 +66,13 @@ This release brings **Thermal Analysis Studio 1.1.4**, **Photogrammetry 1.1.4** 
 
 **The program**
 
-- **Build 8.** The bottom of the sidebar now reads **Open DroneLog Airwulf 3.4.0 (build 8)**. A license that opens two add-ons shows its state (for example **License no longer valid**) on both of them, and a reminder about it can be closed for one add-on without hiding it for the other.
+- **Build 8.** The bottom of the sidebar read **Open DroneLog Airwulf 3.4.0 (build 8)**. A license that opens two add-ons shows its state (for example **License no longer valid**) on both of them, and a reminder about it can be closed for one add-on without hiding it for the other.
 
 ---
 
 ## What was new in 1.1.3
 
-Version 1.1.3 of Thermal and Photogrammetry and 1.0.3 of 360 Panorama Studio brought the following, with the program's build 7. All of it is part of 1.1.4.
+Version 1.1.3 of Thermal and Photogrammetry and 1.0.3 of 360 Panorama Studio brought the following, with the program's build 7. All of it is part of 1.1.5.
 
 **360 Panorama Studio**
 
@@ -70,7 +94,7 @@ Version 1.1.3 of Thermal and Photogrammetry and 1.0.3 of 360 Panorama Studio bro
 
 ## What was new in 1.1.2
 
-Version 1.1.2 of Thermal and Photogrammetry and 1.0.2 of 360 Panorama Studio brought the following, with the program's build 6. All of it is part of 1.1.4.
+Version 1.1.2 of Thermal and Photogrammetry and 1.0.2 of 360 Panorama Studio brought the following, with the program's build 6. All of it is part of 1.1.5.
 
 **Prices**
 
@@ -109,7 +133,7 @@ Version 1.1.2 of Thermal and Photogrammetry and 1.0.2 of 360 Panorama Studio bro
 
 ## What was new in 1.1.1
 
-Version 1.1.1 of Thermal and Photogrammetry and 1.0.1 of 360 Panorama Studio brought the following. All of it is part of 1.1.4.
+Version 1.1.1 of Thermal and Photogrammetry and 1.0.1 of 360 Panorama Studio brought the following. All of it is part of 1.1.5.
 
 **Measuring and take-offs (Thermal and Photogrammetry)**
 
@@ -133,7 +157,7 @@ Version 1.1.1 of Thermal and Photogrammetry and 1.0.1 of 360 Panorama Studio bro
 
 ## What was new in 1.1.0
 
-Version 1.1.0 of Thermal and Photogrammetry brought the following, together with the first version (1.0.0) of a new add-on, the **360 Panorama Studio**. All of it is part of 1.1.4.
+Version 1.1.0 of Thermal and Photogrammetry brought the following, together with the first version (1.0.0) of a new add-on, the **360 Panorama Studio**. All of it is part of 1.1.5.
 
 **New add-on: 360 Panorama Studio**
 
@@ -170,7 +194,7 @@ Version 1.1.0 of Thermal and Photogrammetry brought the following, together with
 
 ## What was new in 1.0.2
 
-Version 1.0.2 of Thermal and Photogrammetry brought the following. All of it is part of 1.1.4.
+Version 1.0.2 of Thermal and Photogrammetry brought the following. All of it is part of 1.1.5.
 
 - **Add-ons moved into Settings.** Click **Settings** in the sidebar, then **Open Add-ons**. The button next to Settings is gone. (In 1.0.1 and earlier the **🧩 Add-ons** button is still next to Settings: use it to update.)
 - **AI usage.** With an AI provider key saved, a usage bar under the Thermal and Photogrammetry studios shows what your AI runs used and cost, for the customer and project you are working on and for the calendar month. A setting adds that cost to a report. See [AI usage](HELP.md#ai-usage).
@@ -180,7 +204,7 @@ Version 1.0.2 of Thermal and Photogrammetry brought the following. All of it is 
 
 ## What was new in 1.0.1
 
-Version 1.0.1 brought the following. All of it is part of 1.1.4.
+Version 1.0.1 brought the following. All of it is part of 1.1.5.
 
 **Thermal**
 

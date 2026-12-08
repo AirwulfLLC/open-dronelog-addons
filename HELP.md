@@ -4,7 +4,7 @@ This file collects every help guide built into the Open DroneLog add-ons (the **
 
 New to the add-ons? Install them first with the step-by-step guide in the [README](README.md), then start with [Thermal Studio: getting started](#thermal-start), [Photogrammetry: getting started](#photo-start) or [360 Panorama Studio: getting started](#panorama-start).
 
-> **Version:** written for add-ons 1.1.4 on Open DroneLog 3.4.0.
+> **Version:** written for add-ons 1.1.5 on Open DroneLog 3.4.0.
 
 > **About this text:** these guides are copied word for word from the in-app help of the Airwulf build of Open DroneLog. Only what a single file needs is changed: headings sit one level lower, links between guides point inside this file, and every section has an anchor. The Airwulf build is based on [Open DroneLog](https://github.com/arpanghosh8453/open-dronelog) by Arpan Ghosh, which is licensed under the [GNU Affero General Public License v3.0](https://github.com/arpanghosh8453/open-dronelog/blob/main/LICENSE) (AGPL-3.0), and this help text is distributed under the same license.
 
@@ -28,6 +28,7 @@ For the main Open DroneLog program (flight logs, maps, charts, batteries), see t
 **Photogrammetry**
 
 - [Photogrammetry: getting started, importing, the library and Metashape deliverables](#photo-start)
+- [Terrain tools: hillshade, contours, elevation profile and change between models](#terrain)
 - [Photogrammetry survey reports: the figure queue, sections, flights, deliverables, export](#photo-report)
 - [Delivering a claim package: originals, portal copies, custody sheet](#claim-package)
 - [Orthomosaic export, linework files and volume tickets](#mapping-deliverables)
@@ -1160,6 +1161,103 @@ You flew a warehouse roof and processed it in Metashape.
 - [Thermal Studio: getting started, importing, the library](#thermal-start)
 - [Delivering a claim package: originals, portal copies, custody sheet](#claim-package)
 - [Orthomosaic export, linework files and volume tickets](#mapping-deliverables)
+
+<sub>[Back to contents](#contents)</sub>
+
+<a id="terrain"></a>
+
+## Terrain tools: hillshade, contours, elevation profile and change between models
+
+
+The **⛰ Terrain** window turns an elevation model (DEM) into four things you can see and use: a shaded or colour-coded picture of the ground, contour lines, an elevation profile along a line you drew, and the change between two surveys of the same ground. Everything is computed on your PC from the elevation model already in your library. Nothing is stored on the picture, and the window's drawings are shown only while it is open.
+
+<a id="terrain-before-you-start"></a>
+
+### Before you start
+
+- You are in the **Photogrammetry** tab of the desktop app with the Photogrammetry add-on enabled.
+- The selected picture has an elevation model paired with it: either an orthomosaic whose DEM is in the library (see [Elevation models](#measure-elevation)), or the elevation model itself. On any other picture **⛰ Terrain** is greyed out; hover it to read `The terrain tools need an elevation model (DEM) paired with this picture`.
+- For a profile, draw a line on the picture first. For a change figure, draw an **Area** and have a second, earlier elevation model of the same ground in the library, in the same coordinate system.
+
+<a id="terrain-steps"></a>
+
+### Steps
+
+<a id="terrain-the-ground-as-a-picture"></a>
+
+#### The ground as a picture
+
+1. Select the picture and click **⛰ Terrain** in the toolbar, after **🧮 Material Takeoff**. The **⛰ Terrain** window opens over the picture and the **Hillshade** view is on.
+2. Choose the view under **View**: **Off**, **Hillshade** (the ground lit from the north-west, 315°, 45° high, so slopes and ridges show), **Elevation colours** (a colour ramp from low to high ground, shaded as well) or **Change** (see below).
+3. Read the line under the buttons. For hillshade it reads `Sun from the north-west (315°), 45° high`; for elevation colours it reads `Low … to high …` in the altitude unit of Settings.
+4. The picture is drawn over the orthomosaic so you can still see the ground through it; on the elevation model itself it is drawn solid. Ground with no data is left clear.
+5. Click **Save as picture** to put the view in the library as a PNG named after the picture, for example `site_ortho_hillshade.png` or `site_ortho_elevation.png`. The window says `Saved … to the library.` **Save as picture** is greyed out while the view is **Off**.
+
+<a id="terrain-contours"></a>
+
+#### Contours
+
+1. In the **Contours** section tick **Show**. Contour lines are drawn on the picture, and the number of lines appears beside the box, for example `12 lines`.
+2. Change **Interval** to space the lines further apart or closer together. It is in the altitude unit of Settings (m or ft). It starts at a round number that gives about twenty lines over the model's range.
+3. Every fifth line is drawn thicker, so you can count levels at a glance. The lines carry no labels.
+4. If the interval would give too many lines, the count is replaced by a message such as `This interval gives 10000 contour levels; the most is 500. Choose a larger interval.` Type a larger number.
+5. To send the lines to a CAD or GIS program, click **📐 Export linework…** while the contours are shown. The dialog has a box `Contours (N lines at X)`, ticked. Untick it to leave them out. With the contours hidden the box is not offered. In the DXF file the lines are on the layer `CONTOUR` with their elevations, in the GeoJSON file each line has an `elevationM` value, and the ODL XML file carries them as contour features.
+
+<a id="terrain-elevation-profile"></a>
+
+#### Elevation profile
+
+1. Draw a line on the picture with any of the line tools: a measurement, a slope, a line, an arrow, an angle, a curve or a freehand line.
+2. In the **Elevation profile** section pick it under **Profile along**. The lines are listed by kind and number, for example `measure 1`.
+3. A chart of distance against elevation appears. Where the elevation model has no data the line has a gap instead of a made-up value.
+4. Click **Export CSV…** to write the samples as a CSV file (distance, elevation, and the map x and y of each sample), or **Save as picture** to put the chart in the library as a PNG.
+5. If the line lies outside the model, the section says `The line does not cross the elevation model.` Pick **None** to remove the chart.
+
+<a id="terrain-change-between-two-models"></a>
+
+#### Change between two models
+
+1. In the **Change** section choose **Earlier model**. Only other elevation models of the library that overlap this picture are listed. If there are none, the section says `No other elevation model overlaps this picture.`
+2. The **Change** view button is now available. It shows later minus earlier: blue where the ground went down (cut), red where it came up (fill). The line under the buttons reads `Later minus earlier: blue is cut, red is fill, up to ± …`.
+3. With an **Area** on the picture, a table gives one row per area: **Fill**, **Cut**, **Net**, the cell size used, and the number of cells with no data.
+4. Choose **None** to go back. The view falls back to **Off** if **Change** was on.
+
+<a id="terrain-what-the-numbers-mean"></a>
+
+### What the numbers mean
+
+| What you see | What it means |
+|---|---|
+| Fill | volume where the later model is higher than the earlier one |
+| Cut | volume where the later model is lower |
+| Net | fill minus cut; negative when more was taken away than added |
+| Cell | the size of the grid cell the sums were made on |
+| No data | cells inside the area where one of the models has no value; a warning mark shows when more than 1 % are missing |
+| `too small to compare` | fewer than 100 cells inside the area |
+
+<a id="terrain-tips-and-common-mistakes"></a>
+
+### Tips and common mistakes
+
+> **Tip** The two models must share one coordinate system and overlap. If they do not, the window says `The two elevation models are in different coordinate systems (…); Change needs one.` Models in different vertical datums are compared anyway, and the window warns that the change includes the difference between them.
+
+> **Tip** Small differences, a few centimetres, can be noise: two surveys of the same unchanged ground never agree exactly. Compare a patch you know has not changed before you trust a small figure.
+
+- There is no automatic alignment of the two models. If one survey sits a little higher or shifted, so does the change.
+- The change has no plus-or-minus and is not in the volume ticket or in reports in this version. Use the figures as a check, and the **Volume** of an area (see [Elevation models](#measure-elevation)) for numbers you hand over.
+- A very large model is read on a coarser grid so the window stays fast; the change table shows the cell size it used.
+- The window shows only the first 64 areas in the change table and says so.
+- Closing the window drops its choices: the next time it opens with **Hillshade**, no contours, no profile and no earlier model.
+
+> **Under the hood** The ground is read from the elevation model onto a grid of at most 4,194,304 cells; a model that would need more than 400 megapixels at once is refused (`The elevation model is … px here, more than the terrain tools read at once (400 Mpx).`). Contours are limited to 500 levels and 1,000,000 points. A profile has one sample per model pixel along the line, at most 4096 samples. The hillshade is the standard 3 × 3 gradient method. For the change, each area's cells whose centre lies inside the outline are summed as height difference times cell area.
+
+<a id="terrain-see-also"></a>
+
+### See also
+
+- [Elevation models: pairing a DEM, slopes, cut and fill volumes, solids](#measure-elevation)
+- [Orthomosaic export, linework files and volume tickets](#mapping-deliverables)
+- [Measuring lengths, angles and areas](#measure-tools)
 
 <sub>[Back to contents](#contents)</sub>
 
@@ -3380,7 +3478,7 @@ Use this to move a license to another computer, or before you sell or wipe this 
 4. Click **Deactivate** to go ahead, or **Cancel** to leave everything as it is.
 5. The add-ons the license covers lock at once and this computer's place is freed. To use the license here again, click **Enter license key…** and paste the key, or **Import license file…**.
 
-If the licensing service cannot be reached, the message says so and nothing is removed yet. The add-ons the license covers stay locked and the state line reads `Deactivating this computer… Click Refresh when the computer is online to finish.`; when you are online again, click **Refresh** (or restart Open DroneLog) to finish the deactivation. If the key file was already missing from this computer, the license files are still removed, and the message says that the licensing service still lists this computer, so the issuer has to free it.
+If the licensing service cannot be reached, the message says so and nothing is removed yet. The add-ons the license covers stay locked and the state line reads `Deactivating this computer… Click Refresh when the computer is online to finish.`; when you are online again, click **Refresh** (or restart Open DroneLog) to finish the deactivation. If the key file was already missing from this computer, the license files are still removed, and the message says that the licensing service still lists this computer, so the issuer has to free it. A license that was revoked or suspended can be removed the same way: the confirmation says that the licensing service no longer accepts it, **Deactivate** removes it from this computer, and the message says that the service may still list this computer.
 
 <a id="addon-license-renewing"></a>
 
