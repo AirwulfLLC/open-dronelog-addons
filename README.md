@@ -47,7 +47,7 @@ A new **⛰ Terrain** button in the toolbar, after **🧮 Material Takeoff**, op
 
 **Licenses**
 
-- **Deactivate this PC for a license with a problem.** The button is now also offered for a license that is registered to this computer but no longer usable here, for example one that reads **License no longer valid**. If the licensing service no longer accepts the license, the confirmation says so, and **Deactivate** removes the license from this computer; when the service refuses the request, a message says that it may still list this computer. If the service cannot be reached, nothing is removed yet. See [Deactivating this computer](HELP.md#addon-license-deactivating-this-computer).
+- **Deactivate this PC** The button is now also offered for a license that is registered to this computer but no longer usable here, for example one that reads **License no longer valid**. If the licensing service no longer accepts the license, the confirmation says so, and **Deactivate** removes the license from this computer; when the service refuses the request, a message says that it may still list this computer. If the service cannot be reached, nothing is removed yet. See [Deactivating this computer](HELP.md#addon-license-deactivating-this-computer).
 
 **The program**
 
