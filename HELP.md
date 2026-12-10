@@ -4,7 +4,7 @@ This file collects every help guide built into the Open DroneLog add-ons (the **
 
 New to the add-ons? Install them first with the step-by-step guide in the [README](README.md), then start with [Thermal Studio: getting started](#thermal-start), [Photogrammetry: getting started](#photo-start) or [360 Panorama Studio: getting started](#panorama-start).
 
-> **Version:** written for add-ons 1.1.5 on Open DroneLog 3.4.0.
+> **Version:** written for add-ons 1.1.6 on Open DroneLog 3.4.0.
 
 > **About this text:** these guides are copied word for word from the in-app help of the Airwulf build of Open DroneLog. Only what a single file needs is changed: headings sit one level lower, links between guides point inside this file, and every section has an anchor. The Airwulf build is based on [Open DroneLog](https://github.com/arpanghosh8453/open-dronelog) by Arpan Ghosh, which is licensed under the [GNU Affero General Public License v3.0](https://github.com/arpanghosh8453/open-dronelog/blob/main/LICENSE) (AGPL-3.0), and this help text is distributed under the same license.
 
@@ -29,6 +29,7 @@ For the main Open DroneLog program (flight logs, maps, charts, batteries), see t
 
 - [Photogrammetry: getting started, importing, the library and Metashape deliverables](#photo-start)
 - [Terrain tools: hillshade, contours, elevation profile and change between models](#terrain)
+- [Full-resolution view, thumbnails and map exports](#full-resolution)
 - [Photogrammetry survey reports: the figure queue, sections, flights, deliverables, export](#photo-report)
 - [Delivering a claim package: originals, portal copies, custody sheet](#claim-package)
 - [Orthomosaic export, linework files and volume tickets](#mapping-deliverables)
@@ -42,6 +43,7 @@ For the main Open DroneLog program (flight logs, maps, charts, batteries), see t
 **Pictures: annotating and measuring**
 
 - [Viewing and annotating pictures: zoom, pan, shortcuts, tools, colours, notes, video frames](#annotate)
+- [Map: pictures, flight paths and the camera clock](#photo-map)
 - [Giving a picture a scale: references, altitude and pitch, the Scale window, units](#measure-scale)
 - [Measuring lengths, angles and areas](#measure-tools)
 - [Positions, ground control points and georeferenced orthomosaics](#measure-geo)
@@ -55,6 +57,7 @@ For the main Open DroneLog program (flight logs, maps, charts, batteries), see t
 - [AI usage: the usage bar, customers and projects, and the AI cost in reports](#ai-usage)
 - [AI tools: letting Chat and external agents read and change add-on data](#ai-tools)
 - [Saving clients and claim details for reuse](#clients)
+- [Quotes and invoices from a job](#quotes-invoices)
 - [Encrypting customer data with a password](#customer-encryption)
 
 **Add-ons**
@@ -1261,6 +1264,107 @@ The **⛰ Terrain** window turns an elevation model (DEM) into four things you c
 
 <sub>[Back to contents](#contents)</sub>
 
+<a id="full-resolution"></a>
+
+## Full-resolution view, thumbnails and map exports
+
+
+A large colour orthomosaic can be viewed down to its own pixels, the library shows a small picture of every photo, a TIFF larger than 2 GB can be imported, and an orthomosaic can be exported as a GeoTIFF, a KMZ for Google Earth or a map that opens in a browser. Everything is computed on your PC.
+
+<a id="full-resolution-before-you-start"></a>
+
+### Before you start
+
+- You are in the **Photogrammetry** tab of the desktop app with the Photogrammetry add-on enabled.
+- The full-resolution view works on a colour orthomosaic that is larger than its preview (more than 4096 pixels on its longer side). Elevation models, multispectral rasters and one-band rasters keep the preview, and a line at the bottom left of the picture says why.
+- The exports are in the dialog **🗺 Export orthomosaic**; see [Orthomosaic export](#mapping-deliverables-exporting-an-orthomosaic) for the title, the folder and the JPEG options.
+
+<a id="full-resolution-steps"></a>
+
+### Steps
+
+<a id="full-resolution-viewing-an-orthomosaic-at-full-resolution"></a>
+
+#### Viewing an orthomosaic at full resolution
+
+1. Select a large orthomosaic in the library. The first time, a line at the bottom left of the picture reads `Preparing full resolution… 42 %`. You can keep working meanwhile, and select other pictures: the preparation goes on.
+2. When the line is gone, zoom in with the mouse wheel or the zoom buttons. Sharp pieces of the picture are drawn over the preview, and you can zoom in until one screen pixel shows one pixel of the raster.
+3. Draw and measure as before. Markings keep their place and their numbers. Above 10 times zoom the labels and line widths stop growing, so they do not cover the picture.
+4. The next time you open the picture it is sharp at once: the pieces are kept on disk.
+
+<a id="full-resolution-thumbnails-in-the-library"></a>
+
+#### Thumbnails in the library
+
+1. Scroll the library of any of the three studios. A small picture replaces the icon of each photo, orthomosaic, elevation model and 360, made the first time its row comes into view.
+2. Videos, 3D files and documents keep their icon.
+
+<a id="full-resolution-importing-a-large-tiff"></a>
+
+#### Importing a large TIFF
+
+1. Import the file with **+ Import photos / videos** or drop it on the window, as any other file. A `.tif` or `.tiff` between 2 GB and 64 GB is copied and checked piece by piece, without being loaded into memory. There is no progress bar; several gigabytes take minutes.
+2. A multispectral raster of that size is refused with `A multispectral raster larger than 2 GB cannot be imported.`: its bands are read whole for the index tools.
+3. A file that is cut short is refused with `… is cut short: its strips or tiles run past the end of the file.` and nothing is stored.
+
+<a id="full-resolution-exporting-a-geotiff-a-kmz-or-an-html-map"></a>
+
+#### Exporting a GeoTIFF, a KMZ or an HTML map
+
+1. Select the orthomosaic and click **🗺 Export orthomosaic…**.
+2. Under **Format** choose one of the four formats in the table below. **JPEG + world file** is the export described in [Orthomosaic export](#mapping-deliverables-exporting-an-orthomosaic).
+3. For **KMZ (Google Earth)** and **HTML map**, leave **Include the drawn linework** ticked to put your markings in the file. The box is shown when the picture has markings.
+4. Click **Export…**. For a GeoTIFF you choose the folder and the file is named after the title; for a KMZ or an HTML map you choose the file in a save dialog.
+5. Read the result line: the file's name and size. For a GeoTIFF without a coordinate system, an amber line says why.
+
+| Format | What you get | Limits |
+|---|---|---|
+| **JPEG + world file** | a JPG that a GIS places with its world file, and the presentation copy | up to 120 megapixels |
+| **GeoTIFF** | the raster at full resolution with unchanged values, its coordinate system, and tiles and reduced copies inside so QGIS and ArcGIS open it fast | a JPEG-compressed orthomosaic becomes 5 to 10 times larger than its file |
+| **KMZ (Google Earth)** | the picture on the ground in Google Earth, transparent where the orthomosaic has no data, with your markings as placemarks | at most 6000 pixels on a side; WGS 84 geographic or UTM rasters; sites up to 10 km wide |
+| **HTML map** | one file that opens in any browser without a network connection: the picture with your markings, pan and zoom, coordinates under the pointer and a scale bar | at most 6000 pixels on a side; grid coordinates, latitude and longitude only for a geographic raster |
+
+<a id="full-resolution-exporting-a-vegetation-index"></a>
+
+#### Exporting a vegetation index
+
+1. In the **Thermal Studio**, select a computed index raster (see [Vegetation indices](#thermal-vegetation)).
+2. Click **Export GeoTIFF…** in the **Analysis** panel and choose the folder. The file holds the index values as decimals, with `nan` where there is no value.
+3. The index takes its coordinate system from the raster it was computed from. If that raster is no longer in the library, the file is written without a coordinate system and the panel says so.
+
+<a id="full-resolution-example-a-20-000-pixel-orthomosaic"></a>
+
+### Example: a 20,000 pixel orthomosaic
+
+An orthomosaic of 20,000 × 15,000 pixels has a preview of 4000 × 3000 pixels. On a viewer 1000 pixels wide the picture fits at 20 raster pixels for each screen pixel. Zooming in 20 times shows it pixel for pixel; without the full-resolution view, the preview would be five times too coarse there. A measurement label that is 12 pixels high at 10 times zoom is still 12 pixels high at 20 times.
+
+<a id="full-resolution-tips-and-common-mistakes"></a>
+
+### Tips and common mistakes
+
+> **Tip** The pieces for the full-resolution view take disk space of the same order as the orthomosaics themselves. The **Add-ons** window, opened from Settings, shows the total under Photogrammetry as `Full-resolution tiles: 3 files, 1.2 GB`; **Free disk space** deletes them, and they are made again the next time a picture is opened.
+
+- The empty edge of an orthomosaic is transparent in the preview and turns white once the full-resolution pieces are ready, as in the exported JPG.
+- Opening a second large orthomosaic while the first is still being prepared stops the first; it starts again when you come back to it.
+- A lossless GeoTIFF of a large orthomosaic can be tens of gigabytes, and the export needs about twice the file's size in free space on the target drive while it is written.
+- A KMZ is refused for a projected coordinate system other than WGS 84 UTM (a state plane system, for example) and for longitude and latitude on a datum other than WGS 84 (NAD27, for example); the reason is shown under the format. Use the GeoTIFF for those.
+- Deleting a picture deletes its pieces and its thumbnail. A backup or an inspection bundle never contains them; they are made again when needed.
+- The percentage counts the picture's rows as they are read. Near the end it can stand still for a while, as the finished pieces are put into one file.
+- If the full-resolution view cannot be prepared, the line reads `Full resolution is not available: …` with the reason, and the preview stays.
+
+> **Under the hood** The pieces are 512-pixel JPEG tiles (quality 85) in one tiled TIFF per picture, with reduced copies halved down to 512 pixels, stored outside the library under the picture's SHA-256, so a restored or re-imported picture can never show another picture's pieces. Rasters up to 4,000 megapixels are prepared. The GeoTIFF is written with 512-pixel Deflate tiles and the same reduced copies, the directories before the pixel data; its coordinate tags are copied from the source unchanged, so nothing is reprojected. Thumbnails are 192-pixel JPEGs.
+
+<a id="full-resolution-see-also"></a>
+
+### See also
+
+- [Orthomosaic export, linework files and volume tickets](#mapping-deliverables)
+- [Photogrammetry: getting started](#photo-start)
+- [Vegetation indices](#thermal-vegetation)
+- [Terrain tools](#terrain)
+
+<sub>[Back to contents](#contents)</sub>
+
 <a id="photo-report"></a>
 
 ## Photogrammetry survey reports: the figure queue, sections, flights, deliverables, export
@@ -1538,13 +1642,14 @@ Three buttons turn a measured survey into files other people can use. **🗺 Exp
 ### Exporting an orthomosaic
 
 1. Select the orthomosaic in the Photogrammetry library and click **🗺 Export orthomosaic…**. The dialog **🗺 Export orthomosaic** opens.
-2. Under **Resolution** choose **Full (the raster as stored, up to 120 megapixels)** or **Web (up to 24 megapixels)**. The line below gives the size of the JPG, for example `4000 × 3000 px · 0.04 m per pixel · about 4.5 MB`. A raster larger than the budget is reduced by a whole factor: each output pixel is the average of a square block of source pixels.
-3. Leave **Presentation copy (scale bar, north arrow, title and letterhead; web resolution)** ticked to get a second JPG for people, or untick it for the georeferenced files alone.
-4. Check the **Title**. It starts as the orthomosaic's name without its extension and names the files: spaces and punctuation become `_`, so `Smith quarry, May` gives `Smith_quarry_May.jpg`. An empty title gives `Orthomosaic`.
-5. Pick a **Client** for the presentation copy, or leave **None**. The box is greyed out while the presentation copy is unticked: the georeferenced JPG carries no text.
-6. Click **Export…** and choose the folder. The dialog reads `Writing <name>.jpg… (large orthomosaics take a minute)`, then `Composing the presentation copy…`.
-7. If files of this export already exist in the folder, the dialog says, for example, `3 files will be replaced, 1 removed`, and lists them; a file marked "(an earlier export's file, removed)" is a sidecar this export would not write again, such as a `.wld` written by another program, or the `.crs.txt` of a different orthomosaic exported under the same title. Click **Replace all** or **Cancel**. There is no "skip": a JPG and its world file are replaced together or not at all.
-8. Read the result: `Exported to <folder>`, then one line per file written with its size (and, when the raster was reduced, how many source pixels were averaged), a line for each sidecar, and any warning. A line naming a leftover part file or recovery copy from an earlier export points at a file the app did not remove; delete it yourself once the export is fine. Click **Done**.
+2. Under **Format** leave **JPEG + world file** for the files described here. The other formats, **GeoTIFF**, **KMZ (Google Earth)** and **HTML map**, are described in [Full-resolution view, thumbnails and map exports](#full-resolution-exporting-a-geotiff-a-kmz-or-an-html-map).
+3. Under **Resolution** choose **Full (the raster as stored, up to 120 megapixels)** or **Web (up to 24 megapixels)**. The line below gives the size of the JPG, for example `4000 × 3000 px · 0.04 m per pixel · about 4.5 MB`. A raster larger than the budget is reduced by a whole factor: each output pixel is the average of a square block of source pixels.
+4. Leave **Presentation copy (scale bar, north arrow, title and letterhead; web resolution)** ticked to get a second JPG for people, or untick it for the georeferenced files alone.
+5. Check the **Title**. It starts as the orthomosaic's name without its extension and names the files: spaces and punctuation become `_`, so `Smith quarry, May` gives `Smith_quarry_May.jpg`. An empty title gives `Orthomosaic`.
+6. Pick a **Client** for the presentation copy, or leave **None**. The box is greyed out while the presentation copy is unticked: the georeferenced JPG carries no text.
+7. Click **Export…** and choose the folder. The dialog reads `Writing <name>.jpg… (large orthomosaics take a minute)`, then `Composing the presentation copy…`.
+8. If files of this export already exist in the folder, the dialog says, for example, `3 files will be replaced, 1 removed`, and lists them; a file marked "(an earlier export's file, removed)" is a sidecar this export would not write again, such as a `.wld` written by another program, or the `.crs.txt` of a different orthomosaic exported under the same title. Click **Replace all** or **Cancel**. There is no "skip": a JPG and its world file are replaced together or not at all.
+9. Read the result: `Exported to <folder>`, then one line per file written with its size (and, when the raster was reduced, how many source pixels were averaged), a line for each sidecar, and any warning. A line naming a leftover part file or recovery copy from an earlier export points at a file the app did not remove; delete it yourself once the export is fine. Click **Done**.
 
 The folder then holds:
 
@@ -2256,6 +2361,130 @@ When you add the photo to the report, the figure shows the box, the arrow and th
 - [Photogrammetry: getting started, importing, the library and Metashape deliverables](#photo-start)
 - [Photogrammetry survey reports](#photo-report) and [Thermal inspection reports](#thermal-report)
 - [Side-by-side documents and temperature exports](#thermal-deliverables)
+
+<sub>[Back to contents](#contents)</sub>
+
+<a id="photo-map"></a>
+
+## Map: pictures, flight paths and the camera clock
+
+
+The **🗺 Map** window shows where the pictures in your library were taken, as dots on a map, next to the paths of the flights they belong to. If a picture has no position of its own, the program looks for the flight that was in the air at the moment the picture was taken and puts the dot where the drone was. It also lets you fix a camera whose clock is wrong, draw the ground each picture covers, and write copies of your pictures with their position added. Everything is worked out on your PC. The only thing the program stores is the camera clock correction.
+
+<a id="photo-map-before-you-start"></a>
+
+### Before you start
+
+- You are in the desktop app, in the **Thermal**, **Photogrammetry** or **360 Pano** tab. The map and the camera clock work with any one of the add-ons. **Export geotagged copies…** needs the Thermal or the Photogrammetry add-on to be licensed.
+- To see flight paths, the flight logs have to be imported in the **Flights** tab. Without any, the map still shows the pictures that carry their own position.
+- A map background that comes from the internet needs a connection. Without one the map switches to a plain background by itself.
+
+<a id="photo-map-steps"></a>
+
+### Steps
+
+<a id="photo-map-opening-the-map"></a>
+
+#### Opening the map
+
+1. In the library on the left, click **🗺 Map**, next to the list's name. In the 360 Pano tab it sits beside the **Photos** and **360s** tabs. The button stays lit while the window is open.
+2. The window opens over the middle of the studio. Drag its title bar to move it and its bottom-right corner to make it larger. Click **🗺 Map** again, or the ✕ in the title bar, to close it.
+3. The map shows the pictures that are listed in the library right now: the ones **Select all** would tick. Type in the filter box, switch to another kind tab, or fold a folder, and the dots follow. Only pictures count; videos and documents are not shown.
+4. Click a dot to select that picture in the library, as if you had clicked its row. The dot of the selected picture is larger and has a white edge. Selecting a picture does not move the map.
+5. In the 360 Pano tab the map shows one dot for each capture set, at its first photo, and **sets** is the word the status line uses. On the **360s** tab it shows the finished 360s.
+
+<a id="photo-map-reading-the-map"></a>
+
+#### Reading the map
+
+- A solid dot is a picture that has its own position.
+- A ring (an empty circle) is a picture that has no position of its own and was placed from the flight log.
+- A purple line is a flight path. At most 8 flights are drawn at once.
+- The line under the map counts how many of the listed pictures fit a flight, for example `8 of 9 listed pictures fit a flight`, and says how many are placed `by time only`, how many `disagree with the log` and how many are `ambiguous`. It also says how many have no position and so are not shown.
+- Pick another map under **Background**: **Default**, **Satellite**, **Topo**, **OSM** or **Plain**. Your choice is remembered. If the online map cannot be loaded, or takes more than 12 seconds, the window shows **Plain** and says so, and your choice stays as it was.
+
+<a id="photo-map-how-a-picture-finds-its-flight"></a>
+
+#### How a picture finds its flight
+
+1. The program takes the time the camera wrote into the picture and turns it into a universal time (UTC), using the camera clock correction if there is one (see below).
+2. A flight matches when that time lies between its start and its end, with 30 seconds of room on each side.
+3. If the picture has its own position, the program also looks at where the drone was at that moment. A position within 30 m of it is a match. If it is further away, the picture is marked `disagree with the log`.
+4. If the picture has no position, and exactly one flight matches, it is placed where the drone was at that moment. It is marked `by time only`, because nothing but the clock backs it up.
+5. If two flights match, the picture is `ambiguous` and gets no dot.
+
+<a id="photo-map-the-camera-clock"></a>
+
+#### The camera clock
+
+A camera writes the time it thinks it is, with no time zone. If the camera is set to local time, or its clock has drifted, the picture seems to be taken at the wrong moment and fits no flight.
+
+1. Click **Camera clock** under the map to open the panel. The first line says what is stored for the listed pictures, or `No correction stored`. With no correction, the time is read in this computer's time zone.
+2. If the listed pictures include some with a position, click **Find offset**. The program compares where the pictures were taken with where the drone was, tries every shift of the clock, and reports the best one, for example `Found: the camera clock is 2 h 7 min 0 s ahead of UTC`. It fills in the zone box (`UTC+02:00`) and the seconds box (`420`), so you can see what it found.
+3. Or choose the time zone yourself, and add seconds for a clock that has drifted. With no listed picture that has a position, the panel lists the zones that would put every listed picture inside a flight.
+4. Click the button that starts with `Apply to the` and ends with `listed pictures` (it shows the number; in the 360 Pano tab it says `listed sets`, and the correction goes to every photo of those sets). The correction is stored with each of those pictures, and the map is drawn again. The panel says `Stored.`
+5. **Clear** takes the correction away from the listed pictures again.
+
+**Find offset** only answers when it can be sure. It needs at least 3 pictures with a position, from one camera, with at least two of them 60 m or more apart. Otherwise it says why it cannot, for example that the pictures are too close together to fix the time. A path that was flown more than once (an orbit, a second lap along the same wall) can fit two clock settings equally well; then it says so and you choose the zone yourself. It also gives no answer while one of the flight logs it needs cannot be read.
+
+<a id="photo-map-footprints"></a>
+
+#### Footprints
+
+1. Tick **Footprints**. For every listed picture that has a position and the camera information below, a blue shape shows the ground the picture covers.
+2. Untick it to remove them.
+
+<a id="photo-map-exporting-geotagged-copies"></a>
+
+#### Exporting geotagged copies
+
+1. Click **Export geotagged copies…**. The dialog says how many copies will be written, and what is left out and why.
+2. Click **Choose folder…**, pick where the new folder goes, and change **Folder name** if you like. It starts as `Geotagged_` and the date.
+3. Click **Export**. The dialog counts the pictures as they are written and then says, for example, `written: 2, skipped: 0`. Any picture that was refused is listed with the reason.
+4. Open the folder. The copies are in a sub-folder named `Geotagged`, with the CSV file `geotag.csv` beside it.
+
+<a id="photo-map-example-a-camera-set-to-the-wrong-zone"></a>
+
+### Example: a camera set to the wrong zone
+
+| Picture | Camera wrote | Flight (UTC) | After the correction |
+|---|---|---|---|
+| Three that have a position | 14:07:20, 14:07:50, 14:08:20 | 12:00 to 12:05 | 12:00:20, 12:00:50, 12:01:20: each lies where the drone was |
+| Has none | 14:08:00 | 12:00 to 12:05 | 12:01:00, placed on the path, ring |
+| Has none | 14:10:20 | 12:00 to 12:05 | 12:03:20, placed on the path, ring |
+
+Before the correction none of the five fits a flight, and the status line says `0 of 5 listed pictures fit a flight`. After **Find offset** (it needs the three pictures that have a position) and **Apply** all five do, and two of them are `by time only`.
+
+<a id="photo-map-what-the-files-hold"></a>
+
+### What the files hold
+
+- Geotagged copies are JPEG files. The original in your library is never changed: the program reads it, checks it against the fingerprint it stored when the picture was imported, and writes a new file with a latitude and a longitude added. There is no altitude, no heading and no time stamp in the copies.
+- `geotag.csv` has one line for each JPEG in the list that had no position of its own, written or not. Its columns are file, copy, capture time, universal time, clock offset, whether the computer's zone was assumed, latitude, longitude, flight number, flight name, how it matched, a fingerprint of the original, whether that fingerprint was checked, a fingerprint of the copy, and the reason when a picture was skipped.
+- Pictures that are not written: those that already have a position of their own, files that are not JPEG, pictures with no capture time, pictures with no flight at their time, pictures that fit more than one flight, and any file the program refuses to change.
+
+<a id="photo-map-tips-and-common-mistakes"></a>
+
+### Tips and common mistakes
+
+> **Tip** If nothing fits a flight, the camera clock is the first thing to check. Open **Camera clock**, click **Find offset**, and apply what it finds to all the listed pictures at once.
+
+- A position "by time only" is only as good as the clock. A clock that is one second off moves the dot along the flight path by the speed of the drone, about 10 m at 10 m/s. Check the clock before you hand over geotagged copies.
+- Footprints are drawn on flat ground at the height the drone took off from. They need the picture's altitude above take-off, camera pitch, heading and focal length. They do not know about digital zoom, so a zoomed picture shows a footprint that is too large. Pictures without that information have no footprint.
+- The map shows at most 8 flight paths at once. If your pictures belong to more flights, the first ones with the most pictures are drawn. The export is not limited to those: it reads the log of every flight the listed pictures fit.
+- Orthomosaics and elevation models are not drawn on this map.
+- The map is part of the desktop app only.
+- The correction is kept with each picture. A picture imported later has none until you apply it again.
+
+> **Under the hood** The camera time is read as if it were UTC, then `UTC = camera time + 0.5 s - offset`; the half second makes up for camera times being cut to whole seconds. Find offset lets every flight sample within 30 m of a picture vote for the offset it would imply, takes the offset with the most pictures behind it and reports half the width of the plateau of equal votes as the plus-or-minus. A flight position is interpolated between the two samples around the time and refused if they are more than 2 seconds apart. A copy keeps every byte of the original's metadata and adds one GPS block, and the CSV protects against formulas by starting any field that begins with `=`, `+`, `-` or `@` with an apostrophe.
+
+<a id="photo-map-see-also"></a>
+
+### See also
+
+- [Viewing and annotating pictures](#annotate)
+- [Photogrammetry: getting started](#photo-start)
+- [Delivering a claim package](#claim-package)
 
 <sub>[Back to contents](#contents)</sub>
 
@@ -3229,6 +3458,21 @@ Enter a client once and pick it by its first letters in every later report, ther
 
 With no clients yet the list reads `No saved clients yet. Save one from a report's Client field, add one here, or import a CSV file.`
 
+<a id="clients-tagging-a-flight-with-a-client"></a>
+
+### Tagging a flight with a client
+
+This needs only the desktop app: no add-on has to be enabled and no studio open.
+
+1. Open the **Flights** tab and select a flight. In the row of tags under the flight's name, click **Client**, the last button of the row.
+2. A list of your saved clients opens, the most recently updated first, up to 8. Type in `Search clients…` to narrow it.
+3. Click a client, or type in the search box and press Enter to take the first client of the list. The flight gets the tag `client:<name>`, for example `client:Riverside Holdings LLC`.
+4. A flight has one client. Choosing another replaces the tag; **No client** removes it. The client the flight has now is marked `✓` in the list.
+5. To see one client's flights, open **Filters** in the flight list and pick the client's tag under **Tags**.
+6. **Manage…** opens the Clients screen. With no clients yet the list reads `No saved clients yet. Add one with Manage…`
+
+The tag is a copy of the name. Renaming or deleting a saved client leaves the tags of earlier flights as they are: choose the client again on a flight to give it the new name. Like every tag, a client tag is stored with the flight. It is in the flights' CSV export, Chat can read it, and it is not covered by [customer data encryption](#customer-encryption).
+
 <a id="clients-importing-and-exporting-a-csv-file"></a>
 
 ### Importing and exporting a CSV file
@@ -3243,8 +3487,8 @@ The first row of the file names the columns. Case, spaces, dashes and underscore
 | `Name` | The client: company or person. Required |
 | `Contact` | The person to reach |
 | `Phone`, `Email`, `Address` | As in the report |
-| `Billing address` | Kept in the record only |
-| `Tax ID` (or `Account number`) | Kept in the record only |
+| `Billing address` | Kept in the record; printed on quotes and invoices only |
+| `Tax ID` (or `Account number`) | Kept in the record; printed on quotes and invoices only |
 | `Notes` | Kept in the record only |
 
 Other columns are ignored. A row whose name matches a saved client updates it with its non-blank cells; other rows are added. A row without a name is skipped and counted. If the file has no `Name` column, names a column twice, has a broken quote, or a cell longer than 2,000 characters, nothing is imported and the notice reads `The file could not be read as a client list: <reason>.`
@@ -3269,13 +3513,14 @@ A value that starts with `=`, `+`, `-`, `@`, an apostrophe, a tab or a line brea
 - Typing over the name in the report detaches it from the saved client. **Save client** then saves it as the client of that name (a new one, unless that name is already saved) and leaves the old client as it was.
 - Names count as the same when only case, accents or spacing differ: `Riverside Holdings LLC` and `riverside  holdings llc` are one client. The form refuses a second one with `A client with this name already exists: <name>.`
 - In the preview you can edit the client's name, and the claim number, policy number and adjuster once they are filled in; the contact, address and date of loss rows are edited in the builder.
+- A tag typed by hand counts as the flight's client only when it starts with `client:` in lower case: **Client** leaves `Client:Riverside` and every other tag alone.
 - If the screen shows `Saved clients could not be read.`, click **Retry**. If the list stays unreadable, **Replace the unreadable data** starts an empty list; the app asks first, and keeps a copy of the old value.
 
 > **Under the hood**
 >
 > A report keeps its own copy of the client: name, contact person, phone, e-mail and address. Editing or deleting a saved client never changes an existing report, nor a saved report or an `.odlbundle` file. **Save client** updates the saved client with the non-blank fields of the report's copy: blank fields leave the saved values alone, and the billing address, tax / account number and notes are never touched. To empty a saved field, use the Clients screen.
 >
-> The billing address, tax / account number and notes stay in the saved record and never print in a report. The claim details belong to the report only. Neither the client nor the claim is filled from your branding or from your last report.
+> The billing address and tax / account number stay in the saved record and print only on quotes and invoices (see [Quotes and invoices from a job](#quotes-invoices)), never in a report; the notes never print. The claim details belong to the report only. Neither the client nor the claim is filled from your branding or from your last report.
 >
 > The list is stored with your profile in the app's settings, so it is part of your backups. Search ranks a client whose name equals what you typed first, then names that start with it, then names with a word that starts with it, then names that contain it, then clients whose contact, e-mail, phone or address contains it. With an empty search box the screen lists every saved client by name; a search shows the 50 best matches. Every field holds at most 2,000 characters and the boxes stop there; a longer name typed into the preview is refused by **Save client** with `Name is longer than 2000 characters.`
 
@@ -3289,12 +3534,146 @@ A value that starts with `=`, `+`, `-`, `@`, an apostrophe, a tab or a line brea
 
 <sub>[Back to contents](#contents)</sub>
 
+<a id="quotes-invoices"></a>
+
+## Quotes and invoices from a job
+
+
+Write a quote for a job, turn it into an invoice with one click, and export either as a PDF, Word or RTF file with your letterhead, the client's billing details, a tax line and, on an invoice, the balance due. Materials can be pulled in, priced, from a saved report. Everything is stored with your profile, next to the saved clients.
+
+<a id="quotes-invoices-before-you-start"></a>
+
+### Before you start
+
+- The desktop app with a license for at least one add-on (Thermal, Photogrammetry or 360 Pano), and the **Jobs** tab open with at least one job. Add a job there first; the client of the job is picked from your saved clients (see [Saving clients and claim details for reuse](#clients)).
+- Your business details saved in Settings, under **Branding** (see [Branding your reports: logo, company and Part 107 number](#settings-branding)). Without them a document prints with no letterhead, and the dialog warns you in amber before you export: an invoice without your name on it is of little use.
+- For material lines, a saved report whose material prices are set, in the currency of your material presets (see [Editing the material catalogue: presets, units, packages, waste, prices](#settings-material-presets)).
+
+<a id="quotes-invoices-steps"></a>
+
+### Steps
+
+1. In the **Jobs** tab, click **Quote / Invoice…** in the row of the job. The **Quotes and invoices** window opens, titled `Quotes and invoices: <job title>`. The button is greyed out while that job's form is open or the screen is busy.
+2. The window lists the job's documents, oldest first, with Number, Type, Date, Total and Balance due. With none yet it reads `No quote or invoice for this job yet.`
+3. Click **+ New quote** (or **+ New invoice**). The editor opens with today's date, a due date 30 days later, your remembered terms and tax settings, and the job and the client already filled in.
+4. Leave **Number** blank to get the next one, or type your own (see Numbers below). A new document shows the number it would get as a grey hint.
+5. Set the **Date**. The second date is **Valid until** on a quote and **Due date** on an invoice; clear it if you do not want one.
+6. Check **Job**, **Site** and the client block. They are copies, see "A document keeps its own copy" below.
+7. Add the lines. Click **+ Add line** and fill in the description, **Qty**, **Unit**, **Unit price** and the **Taxable** tick. The **Amount** of the line is worked out for you. Use the arrow buttons to move a line up or down and ✕ to remove it.
+8. To pull in materials, click **Add materials from a saved report…**, choose the report and click **Add its priced rows**. The panel says `Added 3 line(s) from <name>.`
+9. Set **Tax label** (for example `Sales tax`) and **Tax rate (%)**. Leave the rate at 0 to print no tax line.
+10. Add **Notes** and **Terms** if you want them. On an invoice, type the **Amount paid** once you have been paid something.
+11. Watch the totals under the lines: Subtotal, the tax, Total and, on an invoice, Amount paid and Balance due. `Prices in <currency>.` names the currency.
+12. Click **Save**. The editor says `Saved quote Q-0001.` and shows the number it took. A refused save shows the reason in red and changes nothing.
+13. After the first save of a new quote for a job that is still a lead, the window offers **Mark the job Quoted**. Click it, or ignore it. After saving an invoice that is paid in full, it offers **Mark the job Paid** in the same way.
+14. To preview, use **Preview**: the document appears under the form and follows what you type.
+15. To export, pick PDF, Word or RTF next to **Export…**, click it, choose a folder and a name (the suggestion is `Quote_Q-0001.pdf`). `Saved to <path>` confirms it.
+16. To turn a quote into an invoice, click **Make invoice** in the quote's row. An editor opens with the quote's lines, client, tax and notes, your invoice terms, a new due date and no number yet. Nothing is stored until you click **Save**; the quote itself is never changed.
+
+<a id="quotes-invoices-numbers"></a>
+
+### Numbers
+
+Quotes and invoices count separately: `Q-0001`, `Q-0002` for quotes, `INV-0001`, `INV-0002` for invoices. With **Number** blank, a save takes the next free one. You may type any number you like, `2026-A` or `INV-0100`; a number typed in the standard pattern moves the counter on, so after `INV-0100` the next invoice is `INV-0101`. A number that does not fit the pattern leaves the counter alone. Two documents of one kind cannot share a number: the save says `A quote with this number already exists: Q-0007.` Upper and lower case, spaces at either end and repeated spaces do not count: `q-0007` is `Q-0007`. `Q-1` and `Q-0001` are different numbers, though; type the same form each time.
+
+<a id="quotes-invoices-adding-materials-from-a-saved-report"></a>
+
+### Adding materials from a saved report
+
+The panel lists your saved reports, newest first, each with `(Thermal)` or `(Photogrammetry)`. **Add its priced rows** adds one line per material row that has both an order count and a unit price: the description is the material followed by its feature in brackets, the quantity is the order count, the unit is the order unit, and the line starts ticked as taxable. Rows without an order count or without a price are skipped, and the panel says `2 row(s) without an order count or a price were skipped.`
+
+The report's prices must be in the document's currency. If they are not, the panel says `The report's prices are in <A>, the document is in <B>.` and adds nothing. A report with no priced row says `This report has no priced material rows.` A document holds at most 200 lines; a report that would go over adds nothing (`A document holds at most 200 lines.`).
+
+> **Tip** A line's amount here can differ by one cent from the Cost column of the report it came from when the unit price has more than two decimals. The report rounds its own product; the invoice adds up what the customer can multiply from the printed quantity and price.
+
+<a id="quotes-invoices-what-the-document-prints"></a>
+
+### What the document prints
+
+- Your **letterhead**: logo, company name and contact details from the branding. There is no "Generated by" line, since on an invoice that line would read as the seller.
+- The title, for example `Quote Q-0001`, with the job, the client and the date under it.
+- **Prepared for** (quote) or **Bill to** (invoice): the client's name, contact, address and **Tax / account no.** The address is the client's billing address when the saved client has one, otherwise its ordinary address. These two details print on quotes and invoices and nowhere else.
+- **Details**: job, site, date, and **Valid until** or **Due date**.
+- **Items**: the table of lines. With a tax rate above 0 a **Taxable** column shows Yes or No; with rate 0 it is left out.
+- The totals, then **Notes** and **Terms**.
+- A quote ends with an **Accepted by** signature line for the client.
+- The footer names the document; with branding set it also carries the add-on credit line.
+
+<a id="quotes-invoices-example-the-riverside-holdings-roof-quote"></a>
+
+### Example: the Riverside Holdings roof quote
+
+1. Open the job `Roof survey, 12 Elm St`, which belongs to Riverside Holdings LLC, and click **+ New quote**. Leave **Number** blank, and set the **Valid until** date to 2027-01-07.
+2. Add `Roof inspection flight`: Qty 1, Unit `flight`, Unit price 250, **Taxable** unticked. Amount $250.00.
+3. Add `Orthomosaic processing`: Qty 2, Unit `hr`, Unit price 85, **Taxable** unticked. Amount $170.00.
+4. Click **Add materials from a saved report…** and add its priced rows. One row is `Architectural shingles (A1 roof)`: 74 bundles at $38.50, taxable. Amount $2,849.00.
+5. Type `Sales tax` and 8.25 as the tax rate. The totals read Subtotal $3,269.00, Taxable amount $2,849.00, `Sales tax (8.25 %)` $235.04 and Total $3,504.04. The tax is worked out on the taxable lines together, not line by line.
+6. Click **Save**: `Saved quote Q-0001.` Because the job was still a lead, **Mark the job Quoted** is offered. The job row now shows `Q-0001 · $3,504.04` in the **Quotes / invoices** column.
+7. The client accepts. Click **Make invoice**, then **Save**: the invoice is `INV-0001` with the same lines, due 2027-01-07 if you make it the same day.
+8. When $1,000.00 arrives, open the invoice, type 1000 in **Amount paid** and save. The document prints Amount paid $1,000.00 and Balance due $2,504.04, and the job row reads `INV-0001 · $3,504.04 · balance $2,504.04`.
+9. When the rest arrives, set **Amount paid** to 3504.04 and save. The balance prints `$0.00 (paid in full)`, the row reads `INV-0001 · $3,504.04 · paid`, and **Mark the job Paid** is offered.
+10. Pick PDF and click **Export…**. The export button is greyed out until the document is saved with no unsaved changes; its tooltip then says `Save the changes first.`
+
+<a id="quotes-invoices-deleting-a-document"></a>
+
+### Deleting a document
+
+Click **Delete** in a document's row. The app asks `Delete the quote Q-0001?` or `Delete the invoice INV-0001?`. A deleted document is gone for good; exported files you made earlier stay where you saved them. Its number is not reused unless you type it again. Deleting a quote does not touch an invoice made from it.
+
+<a id="quotes-invoices-what-is-remembered-and-what-a-document-keeps"></a>
+
+### What is remembered, and what a document keeps
+
+- For the next document: the **Terms** (separately for quotes and for invoices), the **Tax label** and the **Tax rate (%)** of the last new document you saved. Editing an old document changes none of it, so recording a payment on a tax-exempt invoice does not alter how your next quote starts.
+- A document keeps its own copy of the job's title and site and of the client's details. Editing the client in the Clients screen, renaming the job or deleting either never changes a saved document. To bring a document up to date, open it and click **Use the client's current details**; the button shows only while the saved client still exists and differs from the copy. Then save.
+- If you delete a job, its documents stay stored, but the job row they were opened from is gone, and no other screen lists them yet. The app says so before it deletes the job: `Its 2 quote(s) and invoice(s) stay stored, but can no longer be opened here.` Export what you need first.
+
+<a id="quotes-invoices-tips-and-common-mistakes"></a>
+
+### Tips and common mistakes
+
+- **Export…** does nothing for unsaved work: save first, then export.
+- An empty **Description** is refused (`Line 2: enter a description.`). Quantity can have at most three decimals and **Unit price** at most four, so the customer can multiply what is printed and get the printed amount.
+- `The amount paid is more than the total.` means exactly that. There is no overpayment and no refund.
+- With the window's **✕** or Esc, or **‹ Back to the list**, the app asks `Discard the unsaved quote?` when something changed.
+- If the window says `Saved quotes and invoices are encrypted and locked.`, unlock your customer data first.
+- If it says `Saved quotes and invoices could not be read.`, click **Retry**. **Replace the unreadable data** starts an empty list after keeping a copy of the old value. The counters start again at 1, so a new number may repeat one you already sent; type a number over it if that matters.
+
+<a id="quotes-invoices-what-it-does-not-do"></a>
+
+### What it does not do
+
+- No discounts, and no credit notes or negative lines. Put a reduction in the unit price, or add a note.
+- One currency per document: the currency of your material prices, set with the material presets. You cannot change it in the dialog.
+- One tax rate per document, with a **Taxable** tick on each line.
+- No online payment, no e-mailing from the app and no export to accounting software. Export the file and send it yourself.
+- No payment history: one **Amount paid** figure.
+- Many places require a legal notice or a registration number on an invoice. Whether yours does is for you to check; the **Terms** text is where it goes.
+
+> **Under the hood**
+>
+> All quotes and invoices are one JSON value in your profile's settings, next to the saved clients, so they are part of your backups. Every sum is a sum of whole cents. A line amount is the exact decimal product of quantity and unit price, rounded half a cent up; the tax is the rate applied to the taxable total, again rounded half a cent up. The tax rate takes up to three decimals. A document holds at most 200 lines and a number at most 40 characters.
+>
+> The saved quotes and invoices are covered by customer data encryption: with it on, they are locked until you enter the password, like the client list (see [Encrypting customer data with a password](#customer-encryption)). What you export is never encrypted.
+
+<a id="quotes-invoices-see-also"></a>
+
+### See also
+
+- [Saving clients and claim details for reuse](#clients)
+- [Branding your reports: logo, company and Part 107 number](#settings-branding)
+- [Editing the material catalogue: presets, units, packages, waste, prices](#settings-material-presets)
+- [Material take-offs: from a measurement to an order, waste, prices](#materials-takeoff)
+- [Encrypting customer data with a password](#customer-encryption)
+
+<sub>[Back to contents](#contents)</sub>
+
 <a id="customer-encryption"></a>
 
 ## Encrypting customer data with a password
 
 
-Lock the saved client list, and the customer you picked in the AI usage bar, behind a password. Once it is on, nobody who opens the program or copies the profile's database file can read them without the password. You enter it once each time the program starts.
+Lock the saved client list, the saved job list, the saved quotes and invoices and the customer you picked in the AI usage bar behind a password. Once it is on, nobody who opens the program or copies the profile's database file can read them without the password. You enter it once each time the program starts.
 
 <a id="customer-encryption-before-you-start"></a>
 
@@ -3309,11 +3688,13 @@ Lock the saved client list, and the customer you picked in the AI usage bar, beh
 
 | Encrypted | Not encrypted |
 |---|---|
-| The saved client list | Client details inside saved reports |
-| The customer picked in the AI usage bar | The AI usage log (it keeps the customer name of every AI run) |
-| Both, in this profile's database and in backups made from now on | Pictures, and everything you export: reports, claim packages, bundles and the clients CSV |
+| The saved client list | Client details inside saved reports, and the tag `client:<name>` of a flight you gave a client |
+| The saved job list | The AI usage log (it keeps the customer name of every AI run) |
+| The saved quotes and invoices | |
+| The customer picked in the AI usage bar | Pictures, and everything you export: reports, claim packages, bundles, the clients CSV, the jobs CSV and the quote and invoice files |
+| All four, in this profile's database and in backups made from now on | |
 
-Earlier backups and the database file may still hold older unencrypted copies of the client list.
+Earlier backups and the database file may still hold older unencrypted copies of the client list, the job list and the quotes and invoices.
 
 <a id="customer-encryption-switching-it-on"></a>
 
@@ -3347,13 +3728,13 @@ Earlier backups and the database file may still hold older unencrypted copies of
 There is no way back to the data. What you can do is start again:
 
 1. Open **Customer data encryption** while the data is locked. Under `Forgot the password?` click **Erase the encrypted customer data** and confirm.
-2. The encrypted client list and the encrypted picked customer are deleted for good, and the encryption is off. You can switch it on again with a new password.
+2. The encrypted client list, the encrypted job list, the encrypted quotes and invoices and the encrypted picked customer are deleted for good, and the encryption is off. You can switch it on again with a new password.
 
 <a id="customer-encryption-a-value-that-cannot-be-decrypted"></a>
 
 ### A value that cannot be decrypted
 
-If the list or the picked customer was encrypted with a password other than the current one (for example after you restored a backup), unlock the data first: the section then lists it, for example `The saved client list cannot be decrypted with the current password.` The Clients screen says the same and points here. Click **Discard** beside the line and confirm to remove that value. It cannot be undone, and it never removes data the current password opens.
+If the client list, the job list, the quotes and invoices or the picked customer was encrypted with a password other than the current one (for example after you restored a backup), unlock the data first: the section then lists it, for example `The saved client list cannot be decrypted with the current password.` The Clients screen says the same and points here. Click **Discard** beside the line and confirm to remove that value. It cannot be undone, and it never removes data the current password opens.
 
 While such a value is stored, **Turn off encryption** and **Encrypt customer data** are refused with a message that asks you to discard it first.
 
@@ -3361,13 +3742,13 @@ While such a value is stored, **Turn off encryption** and **Encrypt customer dat
 
 ### A damaged encryption record
 
-If the encryption record of the profile is damaged, the section says `The encryption record of this profile is damaged, so the encrypted customer data cannot be opened.` with **Retry** and **Erase the encrypted customer data**. Erasing works as in the forgotten-password case above: the encrypted client list and the picked customer are deleted for good.
+If the encryption record of the profile is damaged, the section says `The encryption record of this profile is damaged, so the encrypted customer data cannot be opened.` with **Retry** and **Erase the encrypted customer data**. Erasing works as in the forgotten-password case above: the encrypted client list, the encrypted job list, the encrypted quotes and invoices and the picked customer are deleted for good.
 
 <a id="customer-encryption-backups"></a>
 
 ### Backups
 
-A backup made while encryption is on holds the data encrypted. A restored backup needs the password that was in force when it was made. Backups made before you switched it on stay unencrypted. Restoring one while the data is unlocked brings its client list back and encrypts it straight after the restore (if that fails, the restore message says `The restored saved clients could not be encrypted yet; unlock the customer data again to encrypt them`). While the data is locked, your saved clients are kept as they are, so no unencrypted list is stored, and the restore message ends with `Saved clients were kept as they were: the customer data was locked; unlock it, then restore this backup again to bring its saved clients`.
+A backup made while encryption is on holds the data encrypted. A restored backup needs the password that was in force when it was made. Backups made before you switched it on stay unencrypted. Restoring one while the data is unlocked brings its client list back and encrypts it straight after the restore (if that fails, the restore message says `The restored saved clients could not be encrypted yet; unlock the customer data again to encrypt them`). While the data is locked, your saved clients are kept as they are, so no unencrypted list is stored, and the restore message ends with `Saved clients were kept as they were: the customer data was locked; unlock it, then restore this backup again to bring its saved clients`. The saved job list and the saved quotes and invoices follow the same rules as the client list in every case of this section; the messages name only the clients.
 
 A backup encrypted with another password than the current one leaves your saved clients as they are: they are not replaced by the backup's, so no list is lost, and the restore message ends with `Saved clients were kept as they were: the backup's were encrypted with another password, or the backup was made before this version (then switch customer encryption off, restore, then unlock)`. To get the backup's list, turn encryption off and restore again (if a value that cannot be decrypted is listed, discard it first, or turning encryption off is refused); the backup's list then needs the backup's password.
 

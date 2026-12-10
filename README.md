@@ -4,15 +4,16 @@ Optional add-ons for **Open DroneLog**, the free desktop program that keeps and 
 
 | Add-on | What it adds | Installer file |
 |---|---|---|
-| **Thermal Analysis Studio** | A **Thermal** tab: temperature isolation of a thermal (radiometric) drone photo, hot and cold spot detection, heat-flow modelling and inspection reports, an analysis boundary, side-by-side image documentation, temperature exports and claim packages | `OpenDroneLog-Thermal-Addon_<version>_x64-setup.exe` |
-| **Photogrammetry** | Sold together with the 360 Panorama Studio, one license for both. A **Photogrammetry** tab: one library for survey photos, videos and Agisoft Metashape outputs, with measuring tools and survey reports, terrain tools on an elevation model (hillshade, contours, elevation profiles, change between two surveys), orthomosaic and linework export, volume tickets and claim packages | `OpenDroneLog-Photogrammetry-Addon_<version>_x64-setup.exe` |
-| **360 Panorama Studio** | Sold together with Photogrammetry, one license for both. A **360 Pano** tab: the photos of one drone hover stitched into one 360-degree photo, with mark-ups drawn on the photos, a viewer to look around in, a starting view you choose, and exports as a 360 JPEG and as a web page that opens in any browser | `OpenDroneLog-Panorama-Addon_<version>_x64-setup.exe` |
+| **Thermal Analysis Studio** | A **Thermal** tab: temperature isolation of a thermal (radiometric) drone photo, hot and cold spot detection, heat-flow modelling and inspection reports, an analysis boundary, side-by-side image documentation, temperature exports and claim packages, and a map of where the pictures were taken | `OpenDroneLog-Thermal-Addon_<version>_x64-setup.exe` |
+| **Photogrammetry** | Sold together with the 360 Panorama Studio, one license for both. A **Photogrammetry** tab: one library for survey photos, videos and Agisoft Metashape outputs, with measuring tools and survey reports, terrain tools on an elevation model (hillshade, contours, elevation profiles, change between two surveys), large orthomosaics viewed down to their own pixels, orthomosaic export as JPEG, GeoTIFF, KMZ or HTML map, linework export, volume tickets and claim packages, and a map of where the pictures were taken | `OpenDroneLog-Photogrammetry-Addon_<version>_x64-setup.exe` |
+| **360 Panorama Studio** | Sold together with Photogrammetry, one license for both. A **360 Pano** tab: the photos of one drone hover stitched into one 360-degree photo, with mark-ups drawn on the photos, a viewer to look around in, a starting view you choose, exports as a 360 JPEG and as a web page that opens in any browser, and a map of where the capture sets were taken | `OpenDroneLog-Panorama-Addon_<version>_x64-setup.exe` |
 
 The add-ons are made by Airwulf, LLC. They are not part of, or endorsed by, the original Open DroneLog project.
 
 **Contents**
 
-- [What's new in 1.1.5](#whats-new-in-115)
+- [What's new in 1.1.6](#whats-new-in-116)
+- [What was new in 1.1.5](#what-was-new-in-115)
 - [What was new in 1.1.4](#what-was-new-in-114)
 - [What was new in 1.1.3](#what-was-new-in-113)
 - [What was new in 1.1.2](#what-was-new-in-112)
@@ -32,9 +33,43 @@ The add-ons are made by Airwulf, LLC. They are not part of, or endorsed by, the 
 
 ---
 
-## What's new in 1.1.5
+## What's new in 1.1.6
 
-This release brings **Thermal Analysis Studio 1.1.5**, **Photogrammetry 1.1.5** and **360 Panorama Studio 1.0.5**. All three are built for **Open DroneLog 3.4.0**. If you already have an earlier version, get the new one as described in [Update an add-on](#update-an-add-on). The update also brings your Open DroneLog program to build 9. It includes everything of 1.1.4, listed in the next section.
+This release brings **Thermal Analysis Studio 1.1.6**, **Photogrammetry 1.1.6** and **360 Panorama Studio 1.0.6**. All three are built for **Open DroneLog 3.4.0**. If you already have an earlier version, get the new one as described in [Update an add-on](#update-an-add-on). The update also brings your Open DroneLog program to build 10. It includes everything of 1.1.5, listed in the next section.
+
+**All three add-ons: a map of your pictures**
+
+A new **🗺 Map** button in the library opens a window that shows where the listed pictures were taken, as dots on a map, over the paths of the flights they belong to. Everything is worked out on your PC. See [Map: pictures, flight paths and the camera clock](HELP.md#photo-map).
+
+- **Pictures and flights together.** Each picture is matched to a flight by the time the camera wrote into it, and by its position when it has one. A click on a dot selects the picture in the library. A picture that has no position of its own is placed where the drone was at that moment and drawn as a ring. In the 360 Pano tab a dot is a capture set or a finished 360. The flight logs have to be imported in the **Flights** tab; at most 8 flight paths are drawn at once. See [How a picture finds its flight](HELP.md#photo-map-how-a-picture-finds-its-flight).
+- **Camera clock.** A camera set to local time, or one whose clock has drifted, fits no flight. **Find offset** works out the correction from pictures that have a position (at least 3, from one camera, two of them 60 m or more apart), or you choose the time zone and the seconds yourself; **Apply** stores it with the listed pictures. See [The camera clock](HELP.md#photo-map-the-camera-clock).
+- **Footprints.** A box draws the ground each drone photo covers, from its altitude above take-off, camera pitch, heading and focal length, on flat ground. See [Footprints](HELP.md#photo-map-footprints).
+- **Geotagged copies.** **Export geotagged copies…** writes a folder with copies of the JPEG pictures that had no position, the latitude and longitude from the flight log added, and a CSV file that lists every picture with its times, position, flight and checksums. The pictures in your library are never changed. The copies carry no altitude, heading or time stamp, and a position placed by time alone is only as good as the camera clock. This export needs the Thermal or the Photogrammetry add-on to be licensed. See [Exporting geotagged copies](HELP.md#photo-map-exporting-geotagged-copies).
+
+**Photogrammetry: large orthomosaics and new exports**
+
+- **Full-resolution view.** A colour orthomosaic larger than its preview can now be zoomed in until one screen pixel shows one pixel of the raster. The first time a picture is opened it is prepared in the background (a line at the bottom left shows the progress), after that it is sharp at once. Elevation models and multispectral rasters keep the preview. See [Viewing an orthomosaic at full resolution](HELP.md#full-resolution-viewing-an-orthomosaic-at-full-resolution).
+- **Large TIFF files.** A `.tif` or `.tiff` between 2 GB and 64 GB can be imported; it is copied and checked piece by piece. A multispectral raster of that size is refused. See [Importing a large TIFF](HELP.md#full-resolution-importing-a-large-tiff).
+- **GeoTIFF, KMZ and HTML map.** **🗺 Export orthomosaic…** has a **Format** choice: the JPEG with its world file as before, a **GeoTIFF** at full resolution with its coordinate system, a **KMZ** that lays the picture on the ground in Google Earth, or an **HTML map**, one file that opens in any browser without a network connection. KMZ and HTML map can carry your markings and are limited to 6000 pixels on a side. See [Exporting a GeoTIFF, a KMZ or an HTML map](HELP.md#full-resolution-exporting-a-geotiff-a-kmz-or-an-html-map).
+- **Free disk space.** The pieces for the full-resolution view take disk space of the same order as the orthomosaics. The **Add-ons** window shows the total, and **Free disk space** deletes them; they are made again when a picture is opened.
+
+**Thermal: index raster as a GeoTIFF**
+
+- A computed vegetation index can be exported with **Export GeoTIFF…** in the **Analysis** panel: the index values as decimals, with the coordinate system of the raster it was computed from. See [Exporting a vegetation index](HELP.md#full-resolution-exporting-a-vegetation-index).
+
+**All three add-ons: thumbnails**
+
+- The library shows a small picture of every photo, orthomosaic, elevation model and 360 instead of an icon. Videos, 3D files and documents keep their icon.
+
+**The program**
+
+- **Build 10.** The bottom of the sidebar now reads **Open DroneLog Airwulf 3.4.0 (build 10)**.
+
+---
+
+## What was new in 1.1.5
+
+Version 1.1.5 of Thermal and Photogrammetry and 1.0.5 of 360 Panorama Studio brought the following, with the program's build 9. All of it is part of 1.1.6.
 
 **Photogrammetry: terrain tools**
 
@@ -51,13 +86,13 @@ A new **⛰ Terrain** button in the toolbar, after **🧮 Material Takeoff**, op
 
 **The program**
 
-- **Build 9.** The bottom of the sidebar now reads **Open DroneLog Airwulf 3.4.0 (build 9)**.
+- **Build 9.** The bottom of the sidebar read **Open DroneLog Airwulf 3.4.0 (build 9)**.
 
 ---
 
 ## What was new in 1.1.4
 
-Version 1.1.4 of Thermal and Photogrammetry and 1.0.4 of 360 Panorama Studio brought the following, with the program's build 8. All of it is part of 1.1.5.
+Version 1.1.4 of Thermal and Photogrammetry and 1.0.4 of 360 Panorama Studio brought the following, with the program's build 8. All of it is part of 1.1.6.
 
 **Prices**
 
@@ -72,7 +107,7 @@ Version 1.1.4 of Thermal and Photogrammetry and 1.0.4 of 360 Panorama Studio bro
 
 ## What was new in 1.1.3
 
-Version 1.1.3 of Thermal and Photogrammetry and 1.0.3 of 360 Panorama Studio brought the following, with the program's build 7. All of it is part of 1.1.5.
+Version 1.1.3 of Thermal and Photogrammetry and 1.0.3 of 360 Panorama Studio brought the following, with the program's build 7. All of it is part of 1.1.6.
 
 **360 Panorama Studio**
 
@@ -94,7 +129,7 @@ Version 1.1.3 of Thermal and Photogrammetry and 1.0.3 of 360 Panorama Studio bro
 
 ## What was new in 1.1.2
 
-Version 1.1.2 of Thermal and Photogrammetry and 1.0.2 of 360 Panorama Studio brought the following, with the program's build 6. All of it is part of 1.1.5.
+Version 1.1.2 of Thermal and Photogrammetry and 1.0.2 of 360 Panorama Studio brought the following, with the program's build 6. All of it is part of 1.1.6.
 
 **Prices**
 
@@ -133,7 +168,7 @@ Version 1.1.2 of Thermal and Photogrammetry and 1.0.2 of 360 Panorama Studio bro
 
 ## What was new in 1.1.1
 
-Version 1.1.1 of Thermal and Photogrammetry and 1.0.1 of 360 Panorama Studio brought the following. All of it is part of 1.1.5.
+Version 1.1.1 of Thermal and Photogrammetry and 1.0.1 of 360 Panorama Studio brought the following. All of it is part of 1.1.6.
 
 **Measuring and take-offs (Thermal and Photogrammetry)**
 
@@ -157,7 +192,7 @@ Version 1.1.1 of Thermal and Photogrammetry and 1.0.1 of 360 Panorama Studio bro
 
 ## What was new in 1.1.0
 
-Version 1.1.0 of Thermal and Photogrammetry brought the following, together with the first version (1.0.0) of a new add-on, the **360 Panorama Studio**. All of it is part of 1.1.5.
+Version 1.1.0 of Thermal and Photogrammetry brought the following, together with the first version (1.0.0) of a new add-on, the **360 Panorama Studio**. All of it is part of 1.1.6.
 
 **New add-on: 360 Panorama Studio**
 
@@ -194,7 +229,7 @@ Version 1.1.0 of Thermal and Photogrammetry brought the following, together with
 
 ## What was new in 1.0.2
 
-Version 1.0.2 of Thermal and Photogrammetry brought the following. All of it is part of 1.1.5.
+Version 1.0.2 of Thermal and Photogrammetry brought the following. All of it is part of 1.1.6.
 
 - **Add-ons moved into Settings.** Click **Settings** in the sidebar, then **Open Add-ons**. The button next to Settings is gone. (In 1.0.1 and earlier the **🧩 Add-ons** button is still next to Settings: use it to update.)
 - **AI usage.** With an AI provider key saved, a usage bar under the Thermal and Photogrammetry studios shows what your AI runs used and cost, for the customer and project you are working on and for the calendar month. A setting adds that cost to a report. See [AI usage](HELP.md#ai-usage).
@@ -204,7 +239,7 @@ Version 1.0.2 of Thermal and Photogrammetry brought the following. All of it is 
 
 ## What was new in 1.0.1
 
-Version 1.0.1 brought the following. All of it is part of 1.1.5.
+Version 1.0.1 brought the following. All of it is part of 1.1.6.
 
 **Thermal**
 
