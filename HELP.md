@@ -4,7 +4,7 @@ This file collects every help guide built into the Open DroneLog add-ons (the **
 
 New to the add-ons? Install them first with the step-by-step guide in the [README](README.md), then start with [Thermal Studio: getting started](#thermal-start), [Photogrammetry: getting started](#photo-start) or [360 Panorama Studio: getting started](#panorama-start).
 
-> **Version:** written for add-ons 1.1.6 on Open DroneLog 3.4.0.
+> **Version:** written for add-ons 1.1.7 on Open DroneLog 3.4.0.
 
 > **About this text:** these guides are copied word for word from the in-app help of the Airwulf build of Open DroneLog. Only what a single file needs is changed: headings sit one level lower, links between guides point inside this file, and every section has an anchor. The Airwulf build is based on [Open DroneLog](https://github.com/arpanghosh8453/open-dronelog) by Arpan Ghosh, which is licensed under the [GNU Affero General Public License v3.0](https://github.com/arpanghosh8453/open-dronelog/blob/main/LICENSE) (AGPL-3.0), and this help text is distributed under the same license.
 
@@ -30,6 +30,8 @@ For the main Open DroneLog program (flight logs, maps, charts, batteries), see t
 - [Photogrammetry: getting started, importing, the library and Metashape deliverables](#photo-start)
 - [Terrain tools: hillshade, contours, elevation profile and change between models](#terrain)
 - [Full-resolution view, thumbnails and map exports](#full-resolution)
+- [3D view: point clouds and models](#model-viewer)
+- [Vector overlays](#overlays)
 - [Photogrammetry survey reports: the figure queue, sections, flights, deliverables, export](#photo-report)
 - [Delivering a claim package: originals, portal copies, custody sheet](#claim-package)
 - [Orthomosaic export, linework files and volume tickets](#mapping-deliverables)
@@ -44,6 +46,7 @@ For the main Open DroneLog program (flight logs, maps, charts, batteries), see t
 
 - [Viewing and annotating pictures: zoom, pan, shortcuts, tools, colours, notes, video frames](#annotate)
 - [Map: pictures, flight paths and the camera clock](#photo-map)
+- [Tags](#tags)
 - [Giving a picture a scale: references, altitude and pitch, the Scale window, units](#measure-scale)
 - [Measuring lengths, angles and areas](#measure-tools)
 - [Positions, ground control points and georeferenced orthomosaics](#measure-geo)
@@ -132,14 +135,14 @@ Each row names a feature, where you find it, and the walkthrough that explains i
 ### Importing
 
 1. Click **+ Import photos / videos** (or **Import photos / videos** in the empty viewer). The file dialog opens.
-2. Pick one or more files and confirm. While they are imported the button reads `Importing 3 of 10…`. Accepted: pictures `.jpg`, `.jpeg`, `.png`; videos `.mp4`, `.mov`, `.avi`; Metashape exports `.tif`, `.tiff`, `.pdf`, `.xml`, `.csv`, `.las`, `.laz`, `.ply`, `.obj`, `.kml`, `.kmz`.
+2. Pick one or more files and confirm. While they are imported the button reads `Importing 3 of 10…`. Accepted: pictures `.jpg`, `.jpeg`, `.png`; videos `.mp4`, `.mov`, `.avi`; Metashape exports `.tif`, `.tiff`, `.pdf`, `.xml`, `.csv`, `.las`, `.laz`, `.ply`, `.xyz`, `.pts`, `.e57`, `.splat`, `.obj`, `.stl`, `.glb`, `.gltf`, `.kml`, `.kmz`, `.geojson`, `.gpx`, `.dxf`. A `.zip` of such files can be picked or dropped too: it is unpacked, imported like a folder under the ZIP's name, and its temporary copy is removed again (see [Photogrammetry: getting started](#photo-start-steps)).
 3. Or drag files from your file manager onto the studio. The overlay reads "Drop thermal photos/videos or Metashape exports to import". Dropped `.csv` files are skipped, so flight logs dropped by mistake are not filed as pictures.
 4. Wait for the list. The first new file is selected and its temperatures load (**Processing…** shows in the top bar).
 5. Check the subtitle under the name. R-JPEGs are recognised from their content, whoever made them: the row reads, for example, `FLIR R-JPEG 640×480` or `DJI R-JPEG 640×512`. A plain photo reads `Photo` or `Geo photo`, a video `Video`; every type is listed in [File types](#photo-start-file-types).
 6. For an Autel 640T `.tif` or a temperature `.csv` exported from FLIR Thermal Studio or the Autel IR tool, click **🌡 Radiometric file…** instead. The dialog "Import radiometric data" accepts `.tif`, `.tiff`, `.csv`, `.txt`, `.jpg` and `.jpeg`, and files them as temperatures. Through the normal import a `.tif` or `.csv` is filed as temperatures only when it clearly is one (an ungeoreferenced single-band TIFF of at most 2048 px a side holding tenths of a kelvin or °C values, or a numeric matrix of at least 64×48 values in °C); anything else becomes a Metashape export.
 7. Read any red bar under the top bar. Each file that could not be imported has a line there, for example `This file was already imported as "…"`. Close it with **✕**.
 
-Metashape exports land in the same library: an orthomosaic or elevation model (DEM) shows as a picture you can annotate and measure, a multispectral orthomosaic can produce vegetation indices, and a PDF, XML, CSV, point cloud or KML/KMZ opens as a card with **Open in default application**.
+Metashape exports land in the same library: an orthomosaic or elevation model (DEM) shows as a picture you can annotate and measure, a multispectral orthomosaic can produce vegetation indices, and a PDF, XML, CSV, point cloud, 3D model or KML/KMZ opens as a card with **Open in default application** (the Photogrammetry tab shows point clouds and models in a [3D view](#model-viewer)). If your multispectral camera gave one TIFF per band, tick them in the library and click **Merge bands…** to stack them into one multispectral file: see [Merging band files](#thermal-vegetation-merging-band-files).
 
 A video plays in the viewer. To work on one moment, pause it and click **Capture frame** (top right of the picture). The frame is imported as a new PNG picture named `<video>_frame_<n>.png`. DJI thermal videos carry no radiometric data, so the frame has colours but no temperatures; measuring and annotating still work.
 
@@ -713,6 +716,7 @@ From a multispectral orthomosaic you compute a vegetation index such as NDVI, pi
 
 - You are in the **Thermal** tab of the desktop app with the Thermal add-on enabled.
 - You have a multispectral orthomosaic exported from Agisoft Metashape (or another tool) as a 16- or 32-bit GeoTIFF with 4 or more bands (8-bit files are never treated as multispectral), for example from a DJI Mavic 3M, a P4 Multispectral or a MicaSense RedEdge or Altum.
+- Or you have one single-band GeoTIFF per band: **Merge bands…** stacks them into one multiband file (see "Merging band files" below). A merged file may have as few as 2 bands.
 - The TIFF is pixel-interleaved (the Metashape default). A band-sequential (planar) file imports as an ordinary orthomosaic without the index section; re-export it with pixel interleave.
 - You know which band is which colour. The camera's or Metashape's band order tells you.
 
@@ -722,7 +726,7 @@ From a multispectral orthomosaic you compute a vegetation index such as NDVI, pi
 
 1. Import the GeoTIFF with **+ Import photos / videos** or by dragging it onto the studio. Its row shows 🗺️ and `Multispectral Orthomosaic`; the viewer shows an RGB composite.
 2. Select the row. The section **Vegetation Index (Multispectral)** appears at the top of the **Analysis** panel, with a line such as "5-band multispectral raster (16-bit)."
-3. Check the band rows. Each **Band** row has a select with `B (Blue)`, `G (Green)`, `R (Red)`, `RE (RedEdge)`, `NIR (NIR)`, `T (Thermal)` or `— unused —`. The defaults follow the band count:
+3. Check the band rows. Each **Band** row has a select with `B (Blue)`, `G (Green)`, `R (Red)`, `RE (Red edge)`, `NIR (NIR)`, `T (Thermal)` or `— unused —`. The defaults follow the band count:
   - 4 bands: G, R, RE, NIR (Mavic 3M),
   - 5 bands: B, G, R, RE, NIR (P4 Multispectral, RedEdge),
   - 6 bands: B, G, R, RE, NIR, T (Altum).
@@ -732,6 +736,28 @@ From a multispectral orthomosaic you compute a vegetation index such as NDVI, pi
 7. Click **Compute NDVI** (the button carries the name you gave; it reads **Computing…** while it runs).
 8. Look at the new row: named after the index (`NDVI.png`), subtitle `Vegetation Index`, selected automatically. The picture uses the red to yellow to green **Vegetation** palette, and the panel shows **Index Statistics** with values to 3 decimals and no unit.
 9. Work on it like a thermal picture: tick **Isolate a temperature range** to keep, say, values below 0.3, or click **Detect anomalies** to find patches that are clearly lower (`▼ Low`) or higher (`▲ High`) than the field around them.
+
+<a id="thermal-vegetation-merging-band-files"></a>
+
+#### Merging band files
+
+Some cameras and some Metashape exports give one GeoTIFF per band (`site_blue.tif`, `site_nir.tif`, …). **Merge bands…** stacks them into the one multiband file the steps above start from. It works in the **Thermal** and the **Photogrammetry** library.
+
+1. Import the band files. Tick their checkboxes in the library, 2 to 16 files, all TIFF. Under the list **Merge bands…** is greyed out with the line `Tick 2 to 16 TIFF files to merge their bands.` until that is so.
+2. Click **Merge bands…**. The dialog **Merge N files into one multiband file** lists the files, each with a choice of band: **Blue**, **Green**, **Red**, **Red edge**, **NIR**, **Thermal** or **Other**.
+3. Check the guesses. The program reads the last word of the file name: `blue`, `green`, `red`, `rededge` or `red_edge`, `nir`, `thermal`, the short forms `b`, `g`, `r`, `re`, `reg`, `lwir` and `tir`, DJI's `MS_G`, `MS_R`, `MS_RE`, `MS_NIR` and `MS_B`, and the MicaSense numbers `_1` to `_6` (blue, green, red, NIR, red edge, thermal). A name it cannot read is set to **Other**. Correct any choice that is wrong. Two files cannot have the same band, except **Other**; the dialog says so and **Merge** stays greyed out.
+4. Look at the order. The bands are written in the order Blue, Green, Red, Red edge, NIR, Thermal, then the **Other** files by name, whatever order you ticked them in.
+5. Change **Name of the new file** if you like. It starts as the start the file names have in common with `_bands.tif` added.
+6. Click **Merge**. The line under the library reads `Merged 5 files into site_bands.tif. Open it in the Thermal tab for NDVI and the other indices.` The new file is in the library as a multispectral orthomosaic. Select it in the Thermal tab: the **Band** rows of the **Vegetation Index (Multispectral)** section already carry the bands you chose, so you only pick a preset.
+
+Limits:
+
+- The files are stacked as they are. The program does not line the pictures up. Raw frames of a multi-lens camera are taken from slightly different places and show colour fringes. Use files that your photogrammetry program has exported aligned.
+- Every file must have exactly one band and the same width and height as the first. A file that does not fit is named in the message.
+- If the files are georeferenced, they must cover the same ground at the same position: `… does not cover the same ground as …` otherwise.
+- The merged file holds 16-bit whole numbers when every file does, and 32-bit decimals otherwise. A cell with no data in one file stays without data in that band.
+- The original files are not changed or removed.
+- The merged file has the limits of the index tools: a raster of more than about 268 megapixels, or one that would be larger than 2 GB, is refused.
 
 <a id="thermal-vegetation-example-ndvi-of-a-crop-strip"></a>
 
@@ -1021,6 +1047,7 @@ Each row names a feature, where you find it, and the walkthrough that explains i
 | The library: kind tabs, search, filters, select all, delete, rename | The left column, headed `Library (N)` | [The library](#photo-start-the-library) |
 | The figure queue | **+ Add to report** in the top bar or **+** on a library row; the right column, headed `Report images (N)` | [The figure queue](#photo-report-the-figure-queue) |
 | Metashape deliverables (orthomosaics, elevation models, reports, point clouds) | Imported like photos and listed under the **Metashape** tab; a document opens as a card with **Open in default application** | [What is recognised](#photo-start-steps), [In the report](#photo-report-deliverables) |
+| Point clouds and 3D models in a 3D view | Select the file in the library; it opens in the middle of the studio | [3D view](#model-viewer) |
 | Scale and measurements | **🧭 Scale** and the tools of the toolbar's **Measure** group | [Giving a picture a scale](#measure-scale-steps), [Measuring](#measure-tools-measure) |
 | Positions and ground control points | **GCP** (🎯) and **Position** (⌖) in the **Measure** group | [GCP](#measure-geo-gcp), [Position](#measure-geo-position) |
 | Elevation models, slopes and volumes | An elevation-model GeoTIFF that pairs with the orthomosaic; **Slope** (⟋) and the areas in the **🧭 Scale** window | [Pair the elevation model](#measure-elevation-pair-the-elevation-model), [Volume inside an area](#measure-elevation-volume-inside-an-area) |
@@ -1051,7 +1078,7 @@ Each row names a feature, where you find it, and the walkthrough that explains i
 5. Annotate it, add a **📝 Note** for the report, or open **🧭 Scale** to measure. See [Viewing and annotating pictures](#annotate) and [Giving a picture a scale](#measure-scale).
 6. Queue it for the report with **+ Add to report** (see "The report queue" below).
 
-The import accepts JPG, JPEG, PNG, MP4, MOV, AVI, TIF, TIFF, PDF, XML, LAS, LAZ, PLY, OBJ, KML and KMZ. The file dialog also takes a CSV (a Metashape camera reference); a dropped CSV is left for the flight importer. Metashape files are recognised and labelled like this:
+The import accepts JPG, JPEG, PNG, MP4, MOV, AVI, TIF, TIFF, PDF, XML, LAS, LAZ, PLY, XYZ, PTS, E57, SPLAT, OBJ, STL, GLB, glTF, KML, KMZ, GeoJSON, GPX and DXF. The file dialog also takes a CSV (a Metashape camera reference); a dropped CSV is left for the flight importer. A ZIP of such files can be picked or dropped too: it is unpacked into a temporary folder, imported like a folder under the ZIP's name (the program asks `Import N files? …` once per ZIP; at most 5,000 files, three folder levels deep), and the temporary copy is removed again. Files of other types inside are skipped and counted; a password-protected ZIP is refused. Metashape files are recognised and labelled like this:
 
 | File | Listed as | Shown as |
 |---|---|---|
@@ -1061,9 +1088,9 @@ The import accepts JPG, JPEG, PNG, MP4, MOV, AVI, TIF, TIFF, PDF, XML, LAS, LAZ,
 | Processing report PDF | `Processing Report (PDF)` | A document card |
 | Camera file XML | `Camera Calibration (XML)` | A document card |
 | Camera reference CSV | `Camera Reference (CSV)` | A document card |
-| LAS, LAZ, PLY without faces | `Point Cloud` | A document card |
-| OBJ, PLY with faces | `3D Model (OBJ/PLY)` | A document card |
-| KML, KMZ | `Map Overlay (KML/KMZ)` | A document card |
+| LAS, LAZ, PLY without faces, XYZ, PTS, E57, SPLAT | `Point Cloud` | The [3D view](#model-viewer) |
+| OBJ, PLY with faces, STL, GLB, glTF | `3D Model` | The [3D view](#model-viewer) |
+| KML, KMZ, GeoJSON, GPX, DXF | `Map Overlay (KML/KMZ/GeoJSON/GPX/DXF)` | A document card; tick it in **🗂 Overlays** to draw it on a picture ([Vector overlays](#overlays)) |
 
 <a id="photo-start-the-library"></a>
 
@@ -1084,10 +1111,11 @@ The library lists everything you imported, with its count in the header (`Librar
 7. To queue the ticked items, click **+ Add to report** in the top bar. It adds only the ticked rows that can be figures (photos, videos, orthomosaics) and skips ticked documents; its count, for example `+ Add to report (4)`, is the number of ticked rows that can be figures; one already in the queue is not added again. Then the ticks are cleared and a notice such as `Added 4 to the report (9 total).` says what happened, plus `1 document(s) skipped — only photos, videos and orthomosaics can be figures.` when a document was ticked.
 8. To delete the ticked items, click **Delete selected…** under **Select all** (greyed out while nothing is ticked). One question names the count, how many are queued in the report (they leave the queue) and how many are Metashape files shared with the Thermal Studio (they go there too), for example `Delete 357 pictures from the library? Their files, annotations and measurements are removed. 12 are queued in the report and leave the queue. 2 are Metashape files shared with the Thermal Studio.` Cancelling it deletes nothing.
 9. Wait while the line under the button reads `Deleting 120 of 357…`. Meanwhile **Select all**, **Delete selected…**, the import buttons, the note, renaming and the 🗑 buttons are greyed out, and dropped files are not taken. When it is done the ticks are cleared, the list reloads and the line reads `Deleted 357 of 357`. If some could not be deleted it reads `Deleted 355 of 357; 2 failed: <first error>`: the others are gone, the failed ones stay in the list. The row checkboxes stay live, but the delete takes the ticks you confirmed; ticks you change meanwhile are cleared when it ends. When some files of the deleted pictures could not be removed, the line ends `; 2 files were left in the app's data folder` (`; 1 file was left …` for one). A bulk delete that is refused because an import is still running reads `Nothing was deleted: another delete or an import is running.`
-10. Hover a row for its buttons: **+** adds it to the report, **✏️** renames it, **🗑** deletes it.
-11. To rename, double-click the name or click **✏️**, type, and press Enter (Esc cancels). The name is printed in the report; the stored file keeps its name. If the kind tab or a filter hides the item, renaming it from the info strip's **✏️** clears the kind tab and the filter first.
-12. To delete one item, click **🗑** and confirm. The file, its annotations and its measurements are removed, and it leaves the report queue. For a Metashape file the question warns that it is shared with the Thermal Studio, so it goes there too.
-13. Click a document (a processing report, a camera file, a point cloud) to see its card: size, cameras, markers, coordinate system and format when known, and **Open in default application**. A document is not a figure, but it travels in the report's bundle when you tick it as a deliverable in the report builder.
+10. To stack single-band TIFF files (one per colour band) into one multiband file, tick 2 to 16 of them and click **Merge bands…** under the list. See [Merging band files](#thermal-vegetation-merging-band-files).
+11. Hover a row for its buttons: **+** adds it to the report, **✏️** renames it, **🗑** deletes it.
+12. To rename, double-click the name or click **✏️**, type, and press Enter (Esc cancels). The name is printed in the report; the stored file keeps its name. If the kind tab or a filter hides the item, renaming it from the info strip's **✏️** clears the kind tab and the filter first.
+13. To delete one item, click **🗑** and confirm. The file, its annotations and its measurements are removed, and it leaves the report queue. For a Metashape file the question warns that it is shared with the Thermal Studio, so it goes there too.
+14. Click a document (a processing report, a camera file, a map overlay) to see its card: size, cameras, markers, coordinate system and format when known, and **Open in default application**. A document is not a figure, but it travels in the report's bundle when you tick it as a deliverable in the report builder.
 
 The Metashape files are shared with the Thermal Studio: an orthomosaic imported here can be analysed and annotated there, and the other way round. Photos and videos you import here stay in the Photogrammetry library.
 
@@ -1112,9 +1140,9 @@ Every file gets one type when it is imported, from its content and its data, not
 | `Elevation model` | A one-band GeoTIFF of heights (DEM or DSM). |
 | `Multispectral` | A GeoTIFF with four or more bands, for vegetation indices. |
 | `Vegetation index` | An index picture computed from a multispectral orthomosaic. |
-| `Point cloud` | LAS, LAZ, or a PLY without faces. |
-| `3D model` | OBJ, or a PLY with faces. |
-| `Map overlay` | KML or KMZ. |
+| `Point cloud` | LAS, LAZ, a PLY without faces, XYZ, PTS, E57, or a Gaussian splat scene (SPLAT, or a PLY of splats). |
+| `3D model` | OBJ, a PLY with faces, STL, GLB or glTF. |
+| `Map overlay` | KML, KMZ, GeoJSON, GPX or DXF. |
 | `Processing report` | A Metashape PDF report. |
 | `Camera calibration` | A Metashape cameras XML file. |
 | `Camera reference` | A Metashape camera reference CSV. |
@@ -1172,7 +1200,7 @@ You flew a warehouse roof and processed it in Metashape.
 ## Terrain tools: hillshade, contours, elevation profile and change between models
 
 
-The **⛰ Terrain** window turns an elevation model (DEM) into four things you can see and use: a shaded or colour-coded picture of the ground, contour lines, an elevation profile along a line you drew, and the change between two surveys of the same ground. Everything is computed on your PC from the elevation model already in your library. Nothing is stored on the picture, and the window's drawings are shown only while it is open.
+The **⛰ Terrain** window turns an elevation model (DEM) into things you can see and use: a shaded or colour-coded picture of the ground, contour lines, an elevation profile along a line you drew, figures for each area you drew, outlines of the stockpiles it finds, and the change between two surveys of the same ground. Everything is computed on your PC from the elevation model already in your library. Nothing is stored on the picture, and the window's drawings are shown only while it is open.
 
 <a id="terrain-before-you-start"></a>
 
@@ -1180,7 +1208,7 @@ The **⛰ Terrain** window turns an elevation model (DEM) into four things you c
 
 - You are in the **Photogrammetry** tab of the desktop app with the Photogrammetry add-on enabled.
 - The selected picture has an elevation model paired with it: either an orthomosaic whose DEM is in the library (see [Elevation models](#measure-elevation)), or the elevation model itself. On any other picture **⛰ Terrain** is greyed out; hover it to read `The terrain tools need an elevation model (DEM) paired with this picture`.
-- For a profile, draw a line on the picture first. For a change figure, draw an **Area** and have a second, earlier elevation model of the same ground in the library, in the same coordinate system.
+- For a profile, draw a line on the picture first. For area figures or a change figure, draw an **Area**. For a change figure also have a second, earlier elevation model of the same ground in the library, in the same coordinate system.
 
 <a id="terrain-steps"></a>
 
@@ -1216,6 +1244,38 @@ The **⛰ Terrain** window turns an elevation model (DEM) into four things you c
 4. Click **Export CSV…** to write the samples as a CSV file (distance, elevation, and the map x and y of each sample), or **Save as picture** to put the chart in the library as a PNG.
 5. If the line lies outside the model, the section says `The line does not cross the elevation model.` Pick **None** to remove the chart.
 
+<a id="terrain-areas"></a>
+
+#### Areas
+
+1. Draw an **Area** on the picture. The **Areas** section appears in the window, after the elevation profile, with one row for each area on the picture. It is not shown while the picture has no area.
+2. Read the table. **Plan area** is the area of the outline as seen from above. **Lowest** and **Highest** are the lowest and highest ground inside the outline, and **Mean** is the average height. **Mean slope** is the average steepness of the ground, in degrees. **No data** is the share of the cells inside the outline that have no height, for example `2.3 %`.
+3. A dash means there is nothing to show, for example no cell with data.
+4. Click **Export CSV…** to write the table as a CSV file named after the picture, for example `site_ortho_areas.csv`. The file always holds metres, whatever unit you chose in Settings, and square metres for the plan area.
+
+The figures are read at the elevation model's own pixel size, not at the size the picture on screen is drawn. **Mean slope** counts only the cells whose eight neighbours all have data, so it can be missing for a small area on the edge of the model. The window shows the first 64 areas and says so when there are more.
+
+<a id="terrain-stockpiles"></a>
+
+#### Stockpiles
+
+1. In the **Stockpiles** section type the width of the widest pile you expect under **Largest pile width**, and under **Lowest pile height** the least a mound must stand above the ground around it to count. They start at 30 m and 0.5 m (100 ft and 2 ft), in the units of Settings.
+2. Click **Find stockpiles**. The outlines are drawn dashed over the picture, and a line says what was found, for example `Found 7 piles. 2 touch the picture's edge or a gap and were left out.`
+3. Look at every outline. The program outlines everything that stands above the ground by the height you gave, so a building, a parked truck or a hedge is outlined too. Check each outline against the picture and delete what is no pile.
+4. Click **Add as areas** to turn the outlines into **Area** markings named `Pile 1`, `Pile 2` and so on, the largest first. Each has a volume from the elevation model, so its volume, its ± and the volume ticket work as for any area you drew yourself. The line then reads, for example, `7 areas added`.
+5. Drag the points of an outline to correct it where it follows the ground badly. The outline is an estimate to check and correct, and so is its volume.
+6. Click **Take back** to remove the areas that **Add as areas** made, if they are still on the picture. The dashed outlines that were not added go away when you change the two fields, choose another picture or close the window.
+
+What is found and what is not:
+
+- A mound is found when it stands above the lowest ground within the width you gave. A pile wider than **Largest pile width** is not found, because the program takes it for the ground. Type a larger width and click **Find stockpiles** again.
+- A pile that touches the edge of the picture or a gap with no data is left out, because its outline would not close. The result line counts them.
+- Piles that cover fewer than 25 cells are left out as too small, and the line counts those too.
+- At most 50 piles are kept, the largest first. The line says how many more were left out.
+- Pits and hollows are not found.
+- **Add as areas** is refused, with the reason beside it, while the markings of the picture are not loaded, and when the picture would then have more than 64 areas with a volume.
+- The volume of an added area is measured above the plane along its outline, like any area. It is not measured above the ground the program estimated to find the pile.
+
 <a id="terrain-change-between-two-models"></a>
 
 #### Change between two models
@@ -1223,7 +1283,27 @@ The **⛰ Terrain** window turns an elevation model (DEM) into four things you c
 1. In the **Change** section choose **Earlier model**. Only other elevation models of the library that overlap this picture are listed. If there are none, the section says `No other elevation model overlaps this picture.`
 2. The **Change** view button is now available. It shows later minus earlier: blue where the ground went down (cut), red where it came up (fill). The line under the buttons reads `Later minus earlier: blue is cut, red is fill, up to ± …`.
 3. With an **Area** on the picture, a table gives one row per area: **Fill**, **Cut**, **Net**, the cell size used, and the number of cells with no data.
-4. Choose **None** to go back. The view falls back to **Off** if **Change** was on.
+4. If the two surveys do not sit exactly on top of each other, tick **Align**. See "Aligning the two models" below.
+5. Choose **None** to go back. The view falls back to **Off** if **Change** was on.
+
+<a id="terrain-aligning-the-two-models"></a>
+
+#### Aligning the two models
+
+Two surveys of the same ground rarely agree exactly: one may sit a few centimetres higher or a little to the side. Left alone, that shows up as change everywhere. **Align** estimates the offset and removes it.
+
+1. Choose an **Earlier model** first. **Align** appears beside it, and is greyed out until the earlier model has been read.
+2. Tick **Align**. The line `Estimating the shift…` appears, then a result such as `Earlier model moved 0.42 m east, 0.18 m south, 0.07 m up. Remaining difference on unchanged ground: ±0.03 m (was ±0.11 m).` The change picture and the table now use the moved model.
+3. Read the second sentence. **Remaining difference on unchanged ground** is how far the two models still differ where nothing was built or removed. The figure in brackets is the same before the move. If the new figure is not clearly smaller, the move did not help: untick **Align**.
+4. If the ground is too flat or too changed to find a sideways move, the line says `Height only: …` and moves the earlier model up or down alone. A flat site has no slopes to tell east from north.
+5. Click **Save aligned model…** to keep the result. It writes the earlier model with the move applied as a new GeoTIFF in the library, named after it with `_aligned.tif` added, for example `site_2024_dsm_aligned.tif`, and lists it as an elevation model. The window says `Saved … to the library.` The original is not changed.
+
+How it works, and what it does not do:
+
+- The program compares the two models on ground outside your **Areas** (a stockpile or a pit you outlined is where you expect change) and looks for the east, north and height offset that makes them agree best. It needs enough unchanged ground with a slope. Without it the window says `The two elevation models share too little unchanged ground to align.`
+- It moves the earlier model by a shift and a height, nothing else. There is no rotation, no tilt and no change of scale. A model that is tilted or stretched against the other stays so.
+- On screen, the sideways move is applied to the nearest pixel of the earlier model when both models have the same pixel size, so the picture and the table can differ a little from the saved file, which has the exact shift.
+- The change still has no plus-or-minus.
 
 <a id="terrain-what-the-numbers-mean"></a>
 
@@ -1244,15 +1324,15 @@ The **⛰ Terrain** window turns an elevation model (DEM) into four things you c
 
 > **Tip** The two models must share one coordinate system and overlap. If they do not, the window says `The two elevation models are in different coordinate systems (…); Change needs one.` Models in different vertical datums are compared anyway, and the window warns that the change includes the difference between them.
 
-> **Tip** Small differences, a few centimetres, can be noise: two surveys of the same unchanged ground never agree exactly. Compare a patch you know has not changed before you trust a small figure.
+> **Tip** Small differences, a few centimetres, can be noise: two surveys of the same unchanged ground never agree exactly. Compare a patch you know has not changed before you trust a small figure, or read **Remaining difference on unchanged ground** after **Align**.
 
-- There is no automatic alignment of the two models. If one survey sits a little higher or shifted, so does the change.
+- If one survey sits a little higher or shifted, so does the change. Tick **Align** to estimate and remove a shift and a height difference. Align cannot remove a tilt or a difference of scale.
 - The change has no plus-or-minus and is not in the volume ticket or in reports in this version. Use the figures as a check, and the **Volume** of an area (see [Elevation models](#measure-elevation)) for numbers you hand over.
 - A very large model is read on a coarser grid so the window stays fast; the change table shows the cell size it used.
-- The window shows only the first 64 areas in the change table and says so.
+- The window shows only the first 64 areas in the area and change tables and says so.
 - Closing the window drops its choices: the next time it opens with **Hillshade**, no contours, no profile and no earlier model.
 
-> **Under the hood** The ground is read from the elevation model onto a grid of at most 4,194,304 cells; a model that would need more than 400 megapixels at once is refused (`The elevation model is … px here, more than the terrain tools read at once (400 Mpx).`). Contours are limited to 500 levels and 1,000,000 points. A profile has one sample per model pixel along the line, at most 4096 samples. The hillshade is the standard 3 × 3 gradient method. For the change, each area's cells whose centre lies inside the outline are summed as height difference times cell area.
+> **Under the hood** The ground is read from the elevation model onto a grid of at most 4,194,304 cells; a model that would need more than 400 megapixels at once is refused (`The elevation model is … px here, more than the terrain tools read at once (400 Mpx).`). Contours are limited to 500 levels and 1,000,000 points. A profile has one sample per model pixel along the line, at most 4096 samples. The hillshade and the mean slope use the standard 3 × 3 gradient method. Stockpiles are found by taking the lowest height in a window as wide as **Largest pile width**, rebuilding a ground surface from it, and outlining where the model stands above that surface by **Lowest pile height**. Align is the slope-and-aspect method of Nuth and Kääb (2011): the height difference between the models is fitted against the direction of the slope on sloping unchanged ground, over at most six rounds. For the change, each area's cells whose centre lies inside the outline are summed as height difference times cell area.
 
 <a id="terrain-see-also"></a>
 
@@ -1324,6 +1404,23 @@ A large colour orthomosaic can be viewed down to its own pixels, the library sho
 | **KMZ (Google Earth)** | the picture on the ground in Google Earth, transparent where the orthomosaic has no data, with your markings as placemarks | at most 6000 pixels on a side; WGS 84 geographic or UTM rasters; sites up to 10 km wide |
 | **HTML map** | one file that opens in any browser without a network connection: the picture with your markings, pan and zoom, coordinates under the pointer and a scale bar | at most 6000 pixels on a side; grid coordinates, latitude and longitude only for a geographic raster |
 
+<a id="full-resolution-making-the-border-transparent"></a>
+
+#### Making the border transparent
+
+A Metashape orthomosaic is a rotated patch of ground inside a rectangle, and the corners are often filled with solid black or white. The box **Make the border transparent** in the export dialog turns that fill into see-through pixels, so a GIS, Google Earth or a web page shows the map under it.
+
+1. In the **🗺 Export orthomosaic** dialog choose **GeoTIFF**, **KMZ (Google Earth)** or **HTML map**, and tick **Make the border transparent**. For **JPEG + world file** the box is greyed out with the reason `A JPEG cannot be transparent`.
+2. Export as usual. For a KMZ or an HTML map the dialog adds `The file gets larger: the picture is stored as PNG.` because a JPEG cannot hold transparency.
+3. Read the line under the result. If the program found no border to remove it says `No black or white border was found.` and the file is written as it would be without the box. If the orthomosaic already marks its empty border, with a transparency band or a no-data value, the line says `The orthomosaic already marks its empty border.` and nothing more is done.
+
+What counts as border:
+
+- Only a black or a white border. The program looks at the four corners of the picture. If at least three of them are black, or at least three are white, that colour is the border colour. If not, no border is found.
+- Only the fill that reaches the picture's edge, as seen at the preview size. Pure black or pure white inside the survey stays, for example a white roof or a black pond.
+- A pixel is made transparent only if it has the border colour itself and lies at the border or next to it. Shades within a few steps of pure black or white count too, so a very dark shadow at the very edge can be taken as well.
+- The box does not change the **JPEG + world file** export, the full-resolution view in the studio, or the map window.
+
 <a id="full-resolution-exporting-a-vegetation-index"></a>
 
 #### Exporting a vegetation index
@@ -1362,6 +1459,229 @@ An orthomosaic of 20,000 × 15,000 pixels has a preview of 4000 × 3000 pixels. 
 - [Photogrammetry: getting started](#photo-start)
 - [Vegetation indices](#thermal-vegetation)
 - [Terrain tools](#terrain)
+
+<sub>[Back to contents](#contents)</sub>
+
+<a id="model-viewer"></a>
+
+## 3D view: point clouds and models
+
+
+A point cloud or a 3D model in the Photogrammetry library opens in a 3D view: you can turn it, move it, zoom, colour it by height, and save the view as a picture for a report. The file is read on your PC each time you select it. Nothing is stored on the file, and no view is remembered.
+
+<a id="model-viewer-before-you-start"></a>
+
+### Before you start
+
+- You are in the **Photogrammetry** tab of the desktop app with the Photogrammetry add-on enabled. In the Thermal Studio these files keep their card with **Open in default application**.
+- The file is in the library. Point clouds: LAS, LAZ, a PLY without faces, XYZ, PTS or E57. Gaussian splat scenes: SPLAT, or a PLY of splats; the library lists them as point clouds. Models: OBJ, a PLY with faces, STL, GLB or glTF. They are imported like photos (see [Getting started](#photo-start-steps)).
+- A text point file (`.xyz`, `.pts`) holds one point per line: `x y z`, which an intensity, colours `r g b` from 0 to 255, or normals may follow. The values are separated by spaces, tabs, commas or semicolons. Intensity and normals are read past, not shown. Decimals need a point: a file that writes `1,5` for 1.5 is refused.
+- An E57 file can hold several scans. They are shown together, each placed as the file records it, with their colours, or their intensity as grey when there are none. The panorama pictures inside an E57 are not read.
+- A glTF must carry its data inside the file. One that refers to a separate `.bin` file is refused: export or save it as a single `.glb` and import that.
+
+<a id="model-viewer-steps"></a>
+
+### Steps
+
+<a id="model-viewer-opening-and-moving"></a>
+
+#### Opening and moving
+
+1. Select the point cloud or model in the library. The middle of the studio reads `Reading the file. A large point cloud can take a minute or more.` and then shows the file, fitted to the window.
+2. Drag to turn it. Drag with the right mouse button, or hold Shift and drag, to move it. Turn the mouse wheel to zoom.
+3. Double-click the view, or click **Reset view**, to fit the whole file again.
+4. If the model lies on its side, click **Up: Z** so it reads **Up: Y** (or the other way round). Most survey files have Z up; glTF files and many models from design programs have Y up, and the view starts with the axis the format names. A splat scene starts as **Up: Y down**, the frame of the programs that train such scenes; its button goes through Y down, Y and Z.
+5. Once a file has been opened and all of it is drawn (a model's pictures, a splat scene's blobs), its row in the library shows a small picture of that view. The picture is made once and stays until the file is deleted.
+
+<a id="model-viewer-colours-and-point-size"></a>
+
+#### Colours and point size
+
+1. Choose the colouring: **Texture** (offered when a GLB or glTF model carries JPEG or PNG pictures inside the file, and chosen first then; at most 32 pictures are drawn), **File colours** (offered when the file carries colours), **Height** (a colour ramp from the lowest to the highest part along the up axis) or **Plain**.
+2. For a point cloud, move **Point size** to make the points larger or smaller. A sparse cloud reads better with larger points.
+3. A Gaussian splat scene (`.splat`, or a PLY of splats) starts as **Splats**, drawn as soft overlapping patches; click **Points** to see only their centres, with the colouring and point size above.
+4. Models are drawn with light and shadow so their shape shows. Of a material only its base colour picture is drawn, and a see-through part as a cut-out. Shine, bump and glow maps and a material's colour tint are not drawn, and OBJ, PLY and STL models are drawn without pictures.
+
+<a id="model-viewer-reading-the-counts"></a>
+
+#### Reading the counts
+
+1. The line under the controls gives the number of points, or of triangles and vertices, and the size of the file's bounding box, for example `940,393 points · size 412.3 × 388 × 41.2 (file units)`.
+2. The size is in the file's own units. A 3D file does not say whether it is in metres or feet, so the view does not claim either.
+3. A point cloud above 2,000,000 points is thinned evenly, and a line says so, for example `Showing 2,000,000 of 41,300,000 points.` A splat scene above 3,000,000 splats is thinned the same way. The file in the library is not changed.
+4. Further lines name what was left out, for example `215,329 points without a measured position were left out.` for an E57 scan whose laser got no return in some directions.
+
+<a id="model-viewer-measuring"></a>
+
+#### Measuring
+
+1. Click **Measure**. The line under the controls reads `Click a point on the model.`
+2. Click a point on the model, then a second one. Turning, moving and zooming still work while you measure: only a click without a drag sets a point. On a point cloud or splat scene the nearest point to the cursor is taken; on a model, the surface under it. A click beside the model sets nothing.
+3. A line joins the two points, and the result reads the distance, the horizontal distance and the height difference, for example `Distance 1.80 m · horizontal 1.00 m · height difference 1.50 m down`. Height is along the up axis of **Up: Z** / **Up: Y**; changing that axis works the numbers out again.
+4. Set **File unit** to the unit the file was made in: unknown, m, ft, US survey ft, mm, cm or in. With a unit the numbers are shown in your display units (Settings → Units); with **unknown** they are the file's own numbers, followed by `(file units)`. GLB and glTF start as m, because that format is defined in metres; every other file starts as unknown. The choice is not remembered.
+5. A third click starts a new measurement. Press Escape, click **Measure** again, or select another file to clear it. One measurement is shown at a time, and nothing is stored.
+
+<a id="model-viewer-saving-a-view"></a>
+
+#### Saving a view
+
+1. Set the view you want, then click **Save as picture**. A measurement on screen is saved with it: the line, its two points and the result text.
+2. The view goes into the library as a PNG named after the file, for example `bunny view.png`. From there you can annotate it and add it to a report like any picture.
+3. To open the file itself in another program, click **Open in default application**.
+
+<a id="model-viewer-example-a-small-model-that-lies-on-its-side"></a>
+
+### Example: a small model that lies on its side
+
+1. Import `bunny.ply`, a scanned figure with faces. The library lists it as `3D Model`.
+2. Select it. The view shows the model in plain grey, and the line reads `16,301 triangles · 8,171 vertices · size 0.1555 × 0.1533 × 0.1206 (file units)`.
+3. The figure lies on its back, because this file has Y up. Click **Up: Z**; the button reads **Up: Y** and the figure stands.
+4. Click **Height**. The figure is coloured from its base to its ears.
+5. Click **Save as picture**. `bunny view.png` appears in the library.
+
+<a id="model-viewer-tips-and-common-mistakes"></a>
+
+### Tips and common mistakes
+
+- **A model is refused as too large.** A model above 2,000,000 triangles is not drawn; the message names its size. Reduce it in the program that made it (in Metashape: decimate the mesh before exporting), or open it with **Open in default application**.
+- **A glTF is refused by name.** The message names what the file needs, for example a separate file or a compression such as Draco. Export it again without that, as a single `.glb`.
+- **A cloud looks flat or stretched.** A cloud stored in latitude and longitude has degrees sideways and metres upwards, so it cannot be drawn in proportion. Export it in a projected coordinate system (for example UTM).
+- **Selecting another point cloud or model while one is being read** stops the first reading; you do not have to wait for it.
+- **A distance looks a thousand times too large or too small.** The File unit does not match the file: a part made in millimetres needs **mm**. For areas and volumes, measure on the orthomosaic and the elevation model (see [Elevation models](#measure-elevation)).
+- **A splat scene turns slowly.** Blending millions of splats needs a capable graphics chip. Click **Points** to work with the centres only.
+- **A splat scene is upside down or on its side.** Click the **Up** button until it stands; training programs do not agree on the frame.
+- **A text point file is refused.** The message names the line's fault, for example a different number of columns than the first line. Export it again with the same columns on every line.
+- **`The graphics device was reset.`** Windows restarted the graphics driver. Click **Reload**.
+- **`This computer's graphics do not support the 3D view.`** The card with **Open in default application** is shown instead.
+
+> **Under the hood** The file is read by the program itself: LAS and PLY, XYZ and PTS, OBJ, STL, glTF and `.splat` by its own readers, compressed LAZ with the open-source `laz` library and E57 with the open-source `e57` library. Coordinates are sent to the view relative to the first point, so survey coordinates of several hundred thousand metres keep their centimetres. Thinning keeps a fixed, evenly spread share of the points, the same at every opening. From LAS files only positions and colours are read, not intensity or classification. A splat is drawn with its base colour; the colour that changes with the viewing direction is not read.
+
+<a id="model-viewer-see-also"></a>
+
+### See also
+
+- [Photogrammetry: getting started](#photo-start)
+- [Elevation models](#measure-elevation)
+- [Terrain tools](#terrain)
+- [Survey reports](#photo-report)
+
+<sub>[Back to contents](#contents)</sub>
+
+<a id="overlays"></a>
+
+## Vector overlays
+
+
+The **🗂 Overlays** window draws the points, lines and outlines of a map file (a parcel boundary, a site plan, a planned route) over an orthomosaic or an elevation model in the Photogrammetry studio. You can then turn the outlines and lines into markings of the picture. The file is read on your PC. Nothing is kept when you close the window.
+
+<a id="overlays-before-you-start"></a>
+
+### Before you start
+
+- You are in the **Photogrammetry** tab of the desktop app with the Photogrammetry add-on enabled.
+- The file is a GeoJSON, KML, KMZ, GPX or DXF file. Import it like any other file, with **+ Import photos / videos** or by dropping it on the library. It is listed with the type **Map overlay**.
+- The picture has a georeference, that is, it knows where it lies on the Earth (see [Positions, ground control points and georeferenced orthomosaics](#measure-geo)). A plain photo has none.
+  - For a KML, KMZ, GPX or GeoJSON file the picture must be in WGS 84 / UTM or in WGS 84 longitude / latitude. These files hold longitude and latitude.
+  - A DXF file has no coordinate system. It is taken to be in the picture's own map coordinates, which is what this program's linework export writes. See [Orthomosaic export, linework files and volume tickets](#mapping-deliverables).
+- The library holds at least one map overlay file and a still picture is selected. Otherwise **🗂 Overlays** is greyed out; hover it to read why.
+
+<a id="overlays-steps"></a>
+
+### Steps
+
+1. Select the orthomosaic or elevation model in the library.
+2. Click **🗂 Overlays** in the toolbar, after **⛰ Terrain**. The **🗂 Overlays** window opens over the picture and lists every map overlay file of the library, with its folder.
+3. Tick a file. The window reads it and draws it on the picture in a colour of its own. A coloured square beside the name shows which colour.
+4. Read the status line under the name. It says how many shapes are drawn, how many lie outside this picture, and what was left out of the file (see below).
+5. To keep the shapes, click **Add as markings** on that file's row. The line then reads, for example, `4 markings added`, with **Take back** beside it. The markings are now part of the picture, saved with it like any you drew yourself. Clicking **Add as markings** again adds them a second time.
+6. Untick a file to take it off the picture. Close the window with its ✕ or by clicking **🗂 Overlays** again.
+
+> **Tip** If you add the markings by mistake, click **Take back** beside `4 markings added`. It removes exactly the markings added from that file. **↩ Undo** in the toolbar removes only one marking per click.
+
+<a id="overlays-what-add-as-markings-makes"></a>
+
+### What **Add as markings** makes
+
+| In the file | On the picture |
+|---|---|
+| An outline (a polygon) | An **Area**. It measures its area and perimeter like an area you clicked yourself, and takes its name from the file, cut to 60 characters. |
+| A line | A freehand stroke. It is drawn, exported and printed, but it has no length: it is not a measurement. |
+| A point | Not added. It is drawn while the file is ticked, and nothing more. |
+
+The new markings use the colour and line width currently set in the toolbar. At most 200 outlines and lines are added at once, and each may have at most 2,000 points. Above that the button is greyed out and its tooltip says so, for example `This file has 250 outlines and lines; at most 200 can be added at once.` A file with only points reads `This file has no outlines or lines to add.`
+
+<a id="overlays-what-is-left-out"></a>
+
+### What is left out
+
+The status line counts everything the program does not draw, so you know when the picture is not the whole file:
+
+- `Left out: rings inside polygons` is the number of holes in outlines. Only the outer edge of an outline is used.
+- `Left out: the curves of arcs, drawn as straight lines` is the number of DXF shapes that had curved segments. The shapes are drawn, with straight segments between their corners.
+- `Left out: other entities` is every kind of DXF object that is not a point, line or polyline: circles, arcs, text, blocks and the like.
+- `Left out: meshes` is the number of DXF surfaces (meshes), which are not read.
+- `Left out: other geometry` is the number of GeoJSON or KML shapes of a kind the program does not read.
+- `Left out: ground overlays` is the number of KML pictures laid on the map. They are pictures, not vectors.
+- `Left out: shapes with unusable coordinates` is the number of shapes with a coordinate that is not a number, a latitude beyond 90 degrees or a longitude beyond 180 degrees, or too few points. A shape is never repaired: it is left out whole.
+
+A shape that lies wholly off the picture is not drawn and is counted as `outside this picture`. A shape that crosses the edge is kept whole. Heights in the file are ignored.
+
+<a id="overlays-example-a-parcel-boundary-on-an-orthomosaic"></a>
+
+### Example: a parcel boundary on an orthomosaic
+
+A GeoJSON file holds one parcel with a hole (a pond), one access road and a survey point. All of it is in WGS 84, and the orthomosaic is in WGS 84 / UTM. After you tick it:
+
+| Status line | Meaning |
+|---|---|
+| `3 shapes drawn` | the parcel, the road and the point |
+| `Left out: rings inside polygons (1).` | the pond is not part of the outline |
+
+**Add as markings** adds two markings, an Area named after the parcel in the file and a freehand stroke for the road, and the line reads `2 markings added`. The point is not added.
+
+<a id="overlays-limits"></a>
+
+### Limits
+
+- A file may be at most 32 MB, hold at most 200,000 points in all and 20,000 shapes. A larger file is refused with a message.
+- At most 8 files are drawn at once. The ninth tick box is greyed out; its tooltip reads `At most 8 files can be drawn at once`.
+- The colours come from a fixed list of eight. The colours and line styles of the file are not used.
+- Names are not drawn on the picture. They are used only when you add the outlines as markings.
+- Nothing is remembered. Closing the window, or selecting another picture, unticks every file. The markings you added stay, because they are saved with the picture.
+- On the **Thermal** tab a map overlay file is shown as a card only. The overlays are drawn in the Photogrammetry studio.
+- Overlays are not shown on the photo map (see [Map: pictures, flight paths and the camera clock](#photo-map)).
+
+<a id="overlays-tips-and-common-mistakes"></a>
+
+### Tips and common mistakes
+
+> **Tip** The best test of a file is to tick it and look. If the shapes fall in the wrong place, the file and the picture do not use the same coordinate system or units. Untick it and take a file made in the picture's own system.
+
+What a message means, and what to do:
+
+- `This picture has no georeference.` The picture does not know where it is, so nothing can be placed on it. Select an orthomosaic or elevation model with a georeference.
+- `Nothing in this file lies on this picture.` Every shape is off the picture. The file is of another place, or of another coordinate system than the picture's. Check the file in a map program.
+- `This file is in longitude / latitude (WGS 84), and this picture is in …; it can be drawn only on a WGS 84 UTM or WGS 84 longitude / latitude picture.` The message names the picture's own coordinate system. Save the file in that system, or use a picture in WGS 84 / UTM.
+- `This file is in map coordinates, which cannot be placed on a picture in longitude / latitude.` A DXF cannot be drawn on a picture whose coordinates are degrees. Use a projected picture, such as UTM.
+- `this DXF was written in the picture's local or pixel frame, not in map coordinates.` The DXF was made with this program's linework export in the Local or Pixel frame. Export it again in the Map frame.
+- `this is not a text DXF.` The file is not a DXF the program can read. Save it again as a plain DXF.
+- `a binary DXF is not read; save it as a text (ASCII) DXF.` Save the drawing again as an ASCII (text) DXF in your CAD program.
+- `the KMZ holds no KML file.` A KMZ is a ZIP with a KML file inside. This one has none. Open it in a map program and save it again.
+- `the file is UTF-16 text; only UTF-8 is read.` The file is saved in an encoding the program does not read. Save it again as UTF-8.
+- `this GeoJSON names another coordinate system than WGS 84.` The file says it is not in longitude and latitude. Save it as WGS 84.
+- `the file is damaged: it ends in the middle.` The file is cut off: copy it again.
+
+> **Under the hood** A longitude and latitude is taken to the map coordinates of the picture's own georeference and from there to the picture's pixels, so a shape lands on the pixel the program's own marking exports would have written. A KML name is the Placemark's name, a GPX name the waypoint's, route's or track's, a GeoJSON name the first of `name`, `Name` or `title`, a DXF name the layer. A KMZ is read from its `doc.kml`, or else the first KML in the archive. An XML file that declares a document type is refused.
+
+<a id="overlays-see-also"></a>
+
+### See also
+
+- [Positions, ground control points and georeferenced orthomosaics](#measure-geo)
+- [Orthomosaic export, linework files and volume tickets](#mapping-deliverables)
+- [Measuring lengths, angles and areas](#measure-tools)
+- [Terrain tools: hillshade, contours, elevation profile and change between models](#terrain)
+- [Tags](#tags)
 
 <sub>[Back to contents](#contents)</sub>
 
@@ -1672,7 +1992,9 @@ If the presentation copy's name belongs to a georeferenced JPG already in the fo
 
 A Metashape orthomosaic is a rotated patch of ground inside a rectangle; the corners outside the survey have no data. JPG has no transparency, so the export paints them white (255, 255, 255). An output pixel at the edge of the patch is the average of the source pixels that have data, so the edge is not darkened.
 
-To hide the collar in QGIS, open the layer's *Properties*, go to *Transparency*, and under *Custom transparency options* add a row to the transparent pixel list with red 255, green 255 and blue 255 at 100 % transparency. JPEG compression leaves a few near-white pixels along the edge; they show as a thin fringe. In ArcGIS Pro, set the layer's background value to 255, 255, 255 in its symbology.
+The GeoTIFF, KMZ and HTML map formats can make a black or white border transparent instead: see [Making the border transparent](#full-resolution-making-the-border-transparent).
+
+To hide the collar in a JPG in QGIS, open the layer's *Properties*, go to *Transparency*, and under *Custom transparency options* add a row to the transparent pixel list with red 255, green 255 and blue 255 at 100 % transparency. JPEG compression leaves a few near-white pixels along the edge; they show as a thin fringe. In ArcGIS Pro, set the layer's background value to 255, 255, 255 in its symbology.
 
 <a id="mapping-deliverables-the-presentation-copy"></a>
 
@@ -2369,7 +2691,7 @@ When you add the photo to the report, the figure shows the box, the arrow and th
 ## Map: pictures, flight paths and the camera clock
 
 
-The **🗺 Map** window shows where the pictures in your library were taken, as dots on a map, next to the paths of the flights they belong to. If a picture has no position of its own, the program looks for the flight that was in the air at the moment the picture was taken and puts the dot where the drone was. It also lets you fix a camera whose clock is wrong, draw the ground each picture covers, and write copies of your pictures with their position added. Everything is worked out on your PC. The only thing the program stores is the camera clock correction.
+The **🗺 Map** window shows where the pictures in your library were taken, as dots on a map, next to the paths of the flights they belong to. If a picture has no position of its own, the program looks for the flight that was in the air at the moment the picture was taken and puts the dot where the drone was. It also lets you fix a camera whose clock is wrong, draw the ground each picture covers, write copies of your pictures with their position added, and turn a straight-down photo into a picture placed on the ground. Everything is worked out on your PC. The only thing the program stores is the camera clock correction.
 
 <a id="photo-map-before-you-start"></a>
 
@@ -2434,6 +2756,17 @@ A camera writes the time it thinks it is, with no time zone. If the camera is se
 1. Tick **Footprints**. For every listed picture that has a position and the camera information below, a blue shape shows the ground the picture covers.
 2. Untick it to remove them.
 
+<a id="photo-map-orthomosaics"></a>
+
+#### Orthomosaics
+
+In the Photogrammetry tab the window has a box **Orthomosaics** while the list holds an orthomosaic.
+
+1. Tick **Orthomosaics**. The listed georeferenced orthomosaics are drawn under the dots and footprints, at most four, each as a reduced picture. The line under the box reads, for example, `1 orthomosaic shown`.
+2. An orthomosaic that cannot be drawn is named in that line with its reason: it has no georeference, or its coordinate system is one the Google Earth export refuses too (see [Full-resolution view, thumbnails and map exports](#full-resolution)).
+3. When no listed picture has a position, the map moves to the orthomosaics.
+4. Untick the box to remove them.
+
 <a id="photo-map-exporting-geotagged-copies"></a>
 
 #### Exporting geotagged copies
@@ -2442,6 +2775,26 @@ A camera writes the time it thinks it is, with no time zone. If the camera is se
 2. Click **Choose folder…**, pick where the new folder goes, and change **Folder name** if you like. It starts as `Geotagged_` and the date.
 3. Click **Export**. The dialog counts the pictures as they are written and then says, for example, `written: 2, skipped: 0`. Any picture that was refused is listed with the reason.
 4. Open the folder. The copies are in a sub-folder named `Geotagged`, with the CSV file `geotag.csv` beside it.
+
+<a id="photo-map-exporting-a-ground-picture"></a>
+
+#### Exporting a ground picture
+
+A photo taken looking straight down can be turned into a map: the program stretches it onto the ground where it was taken and writes it as a georeferenced picture. This is in the **Thermal** and **Photogrammetry** tabs. The 360 Pano tab does not have it.
+
+1. Select one photo, on the map or in the list. **Export ground picture…** is greyed out until you do, and a line beside it says why: `Select one photo on the map or in the list.` or `A ground picture needs a JPEG or PNG photo.`
+2. Click **Export ground picture…**. The dialog reads the photo's capture data. The photo must have a position, a height and a compass heading, and must have been taken within 15° of straight down. Otherwise the dialog says why, for example `This photo was taken at 32° from straight down; a ground picture needs 15° or less.` A photo that is stored turned is refused with `This photo is stored turned; a ground picture needs an upright photo.`
+3. Check **Height above ground**. It starts as the height the camera wrote, but that is the height above the point where the drone took off, not above the ground under the photo. If the ground under the photo is higher or lower than the take-off point, type the true height of the camera above the ground. This number sets the size of the picture on the ground, so a height that is 10 % too large makes the picture 10 % too large.
+4. Choose **Format**. **GeoTIFF** writes one file; the corners outside the photo are transparent. **JPEG + world file** writes a JPEG with `.jgw`, `.prj` and `.aux.xml` beside it; the corners outside the photo are white.
+5. Read the line under the choices. It says how much ground the picture covers, its size in pixels, the size of one pixel and the coordinate system, for example `Covers 62.1 m × 41.4 m on the ground, 5,472 × 3,648 px at 1.1 cm per pixel, WGS 84 / UTM zone 32N.` A very large picture is made with larger pixels so that it stays within the limits.
+6. Click **Export…** and choose the folder. The file is named after the photo with `_ground` added. If it already exists the dialog asks whether to replace it. The dialog then says `Wrote …` with the path.
+
+How good the placement is: the program places the picture from the photo's GPS position, compass heading and height, on flat ground. It does not correct the lens, so straight lines near the edge stay a little curved. Expect the picture to be off by several metres in position and a few degrees in direction, as good as the GPS, the compass and the height are. Do not use it for a measurement you hand over without checking it against known points. Tilt up to 15° is corrected in the stretch, roll is ignored, and only one photo is written at a time.
+
+What to do with it:
+
+- **GeoTIFF**: import it into the library (for instance in the Photogrammetry tab) to measure on it, to show it on this map with **Orthomosaics**, or to lay overlays on it.
+- **JPEG + world file**: open it in a GIS program; the world file places it.
 
 <a id="photo-map-example-a-camera-set-to-the-wrong-zone"></a>
 
@@ -2472,7 +2825,7 @@ Before the correction none of the five fits a flight, and the status line says `
 - A position "by time only" is only as good as the clock. A clock that is one second off moves the dot along the flight path by the speed of the drone, about 10 m at 10 m/s. Check the clock before you hand over geotagged copies.
 - Footprints are drawn on flat ground at the height the drone took off from. They need the picture's altitude above take-off, camera pitch, heading and focal length. They do not know about digital zoom, so a zoomed picture shows a footprint that is too large. Pictures without that information have no footprint.
 - The map shows at most 8 flight paths at once. If your pictures belong to more flights, the first ones with the most pictures are drawn. The export is not limited to those: it reads the log of every flight the listed pictures fit.
-- Orthomosaics and elevation models are not drawn on this map.
+- Elevation models are not drawn on this map, and orthomosaics are drawn only in the Photogrammetry tab.
 - The map is part of the desktop app only.
 - The correction is kept with each picture. A picture imported later has none until you apply it again.
 
@@ -2485,6 +2838,106 @@ Before the correction none of the five fits a flight, and the status line says `
 - [Viewing and annotating pictures](#annotate)
 - [Photogrammetry: getting started](#photo-start)
 - [Delivering a claim package](#claim-package)
+
+<sub>[Back to contents](#contents)</sub>
+
+<a id="tags"></a>
+
+## Tags
+
+
+Tags are your own words on pictures, such as `roof`, `north side` or `re-shoot`. Put them on a picture, or on many at once, and use the library filter later to list only the pictures that carry them. Tags are stored with the picture on your PC.
+
+<a id="tags-before-you-start"></a>
+
+### Before you start
+
+- You are in the desktop app, in the **Thermal**, **Photogrammetry** or **360 Pano** tab, with that add-on enabled.
+- You need a licence for at least one of the add-ons. A tag is a change to the library, like a note.
+- Tags go on library pictures. In the **360 Pano** tab they go on the photos of a set. The finished 360s cannot be tagged.
+
+<a id="tags-steps"></a>
+
+### Steps
+
+<a id="tags-tag-one-picture"></a>
+
+#### Tag one picture
+
+1. Select the picture in the library. Under its note you see the **Tags** line.
+2. Click in the box that says `Add a tag…`, type the tag and press Enter. The tag appears as a chip.
+3. Type the next one. To take a tag away, click the ✕ on its chip.
+4. If the typed tag is not accepted, the reason is shown under the box in red.
+
+When you start typing, the box suggests tags already used in the library, so you can reuse the same spelling.
+
+<a id="tags-tag-many-pictures"></a>
+
+#### Tag many pictures
+
+1. Tick the pictures in the library, or click **Select all** for the pictures the list shows now.
+2. Click **Tag…**. The dialog is titled `Tag 12 pictures` (with your number).
+3. Type a tag in the box, then click **Add to all** or **Remove from all**. The dialog confirms, for example `Added "roof" to 12 pictures.`
+4. Under the buttons are the tags the ticked pictures already carry, each with how many of them, for example `roof 7 of 12`. Click one to put it in the box, then **Remove from all** to take it off every picture.
+5. Click **Close** when you are done.
+
+In the 360 Pano tab the **Tag…** button works the same way on the photos you ticked on the **Photos** tab.
+
+<a id="tags-find-pictures-by-tag"></a>
+
+#### Find pictures by tag
+
+1. Open the filter bar of the library (Thermal or Photogrammetry). When the listed pictures carry tags, a row of buttons shows each tag with its number, for example `roof (7)`.
+2. Click a tag to list only the pictures that carry it. Click it again to turn it off.
+3. If you choose several tags, a picture is listed when it carries any one of them, not all of them.
+4. The tags row appears only while at least one listed picture has a tag. Turn off the other filters if you cannot find a tag you know exists.
+
+<a id="tags-rules"></a>
+
+### Rules
+
+| Rule | What it means |
+|---|---|
+| At most 20 tags | on one picture |
+| 1 to 40 characters | per tag; spaces inside count, and a run of spaces is made one |
+| Capitals do not matter | `Roof` and `roof` are the same tag; the first spelling you used is kept |
+| No hidden characters | a tab, a line break or an invisible character is refused |
+
+<a id="tags-example-marking-the-pictures-to-shoot-again"></a>
+
+### Example: marking the pictures to shoot again
+
+You have 40 pictures of a roof and 6 of them are blurred. Tick those 6, click **Tag…**, type `re-shoot` and click **Add to all**. The dialog says `Added "re-shoot" to 6 pictures.` In the filter bar `re-shoot (6)` now appears. Click it and the library lists just those 6. After the re-flight, tick them again, type `re-shoot` and click **Remove from all**.
+
+<a id="tags-tips-and-common-mistakes"></a>
+
+### Tips and common mistakes
+
+> **Tip** Use one short word for one idea and let the suggestions fill in the spelling. `north side` and `North side` are the same tag, but `north` and `north side` are two.
+
+What a message means, and what to do:
+
+- `A tag is 1 to 40 characters, without hidden or control characters.` The box was empty after trimming, too long, or held a tab, a line break or an invisible character. Type the tag again by hand.
+- `"<file name>" would have more than 20 tags.` One of the ticked pictures already has 20, or would have more than 20 after your change. The whole change is refused and nothing is tagged, so take a tag off that picture first, or leave it out of the ticked pictures.
+- `At most 5000 pictures can be tagged at once.` Tick fewer pictures and do it in two steps.
+
+Where tags go:
+
+- They are stored with the picture. A library bundle and a backup carry them, so they come back when you restore.
+- They are not in reports, claim packages or exports.
+- There is no tag filter in the 360 Pano tab, and finished 360s cannot be tagged.
+- There is no list to rename or tidy tags. To rename one, add the new tag and remove the old one from the same pictures.
+
+> **Under the hood** Tags are saved in the picture's details, sorted by their lower-case form. A tag that is not clean as stored (padded, double-spaced, too long) is not read at all, never repaired, and a picture's list is read only up to 20. A change to many pictures is one transaction: it either writes every picture or none.
+
+<a id="tags-see-also"></a>
+
+### See also
+
+- [Viewing and annotating pictures: zoom, pan, shortcuts, tools, colours, notes, video frames](#annotate)
+- [Photogrammetry: getting started](#photo-start)
+- [Thermal Studio: getting started](#thermal-start)
+- [Vector overlays](#overlays)
 
 <sub>[Back to contents](#contents)</sub>
 

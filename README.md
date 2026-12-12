@@ -5,14 +5,15 @@ Optional add-ons for **Open DroneLog**, the free desktop program that keeps and 
 | Add-on | What it adds | Installer file |
 |---|---|---|
 | **Thermal Analysis Studio** | A **Thermal** tab: temperature isolation of a thermal (radiometric) drone photo, hot and cold spot detection, heat-flow modelling and inspection reports, an analysis boundary, side-by-side image documentation, temperature exports and claim packages, and a map of where the pictures were taken | `OpenDroneLog-Thermal-Addon_<version>_x64-setup.exe` |
-| **Photogrammetry** | Sold together with the 360 Panorama Studio, one license for both. A **Photogrammetry** tab: one library for survey photos, videos and Agisoft Metashape outputs, with measuring tools and survey reports, terrain tools on an elevation model (hillshade, contours, elevation profiles, change between two surveys), large orthomosaics viewed down to their own pixels, orthomosaic export as JPEG, GeoTIFF, KMZ or HTML map, linework export, volume tickets and claim packages, and a map of where the pictures were taken | `OpenDroneLog-Photogrammetry-Addon_<version>_x64-setup.exe` |
+| **Photogrammetry** | Sold together with the 360 Panorama Studio, one license for both. A **Photogrammetry** tab: one library for survey photos, videos and Agisoft Metashape outputs, with measuring tools and survey reports, terrain tools on an elevation model (hillshade, contours, elevation profiles, stockpiles, change between two surveys), large orthomosaics viewed down to their own pixels, a 3D view of point clouds, 3D models, laser scans and Gaussian splat scenes, map files drawn over an orthomosaic, orthomosaic export as JPEG, GeoTIFF, KMZ or HTML map, linework export, volume tickets and claim packages, and a map of where the pictures were taken | `OpenDroneLog-Photogrammetry-Addon_<version>_x64-setup.exe` |
 | **360 Panorama Studio** | Sold together with Photogrammetry, one license for both. A **360 Pano** tab: the photos of one drone hover stitched into one 360-degree photo, with mark-ups drawn on the photos, a viewer to look around in, a starting view you choose, exports as a 360 JPEG and as a web page that opens in any browser, and a map of where the capture sets were taken | `OpenDroneLog-Panorama-Addon_<version>_x64-setup.exe` |
 
 The add-ons are made by Airwulf, LLC. They are not part of, or endorsed by, the original Open DroneLog project.
 
 **Contents**
 
-- [What's new in 1.1.6](#whats-new-in-116)
+- [What's new in 1.1.7](#whats-new-in-117)
+- [What was new in 1.1.6](#what-was-new-in-116)
 - [What was new in 1.1.5](#what-was-new-in-115)
 - [What was new in 1.1.4](#what-was-new-in-114)
 - [What was new in 1.1.3](#what-was-new-in-113)
@@ -33,9 +34,51 @@ The add-ons are made by Airwulf, LLC. They are not part of, or endorsed by, the 
 
 ---
 
-## What's new in 1.1.6
+## What's new in 1.1.7
 
-This release brings **Thermal Analysis Studio 1.1.6**, **Photogrammetry 1.1.6** and **360 Panorama Studio 1.0.6**. All three are built for **Open DroneLog 3.4.0**. If you already have an earlier version, get the new one as described in [Update an add-on](#update-an-add-on). The update also brings your Open DroneLog program to build 10. It includes everything of 1.1.5, listed in the next section.
+This release brings **Thermal Analysis Studio 1.1.7**, **Photogrammetry 1.1.7** and **360 Panorama Studio 1.0.7**. All three are built for **Open DroneLog 3.4.0**. If you already have an earlier version, get the new one as described in [Update an add-on](#update-an-add-on). The update also brings your Open DroneLog program to build 11. It includes everything of 1.1.6, listed in the next section.
+
+**Photogrammetry: a 3D view**
+
+A point cloud or a 3D model in the Photogrammetry library now opens in a 3D view instead of a card; the Thermal tab keeps the card. The file is read on your PC each time you select it, and nothing is stored. See [3D view: point clouds and models](HELP.md#model-viewer).
+
+- **Turn, move, zoom.** Drag to turn the file, drag with the right mouse button (or hold Shift) to move it, turn the wheel to zoom. Colour it by its own colours, by **Height** or **Plain**, set the **Point size**, switch the up axis, and click **Save as picture** to put the view into the library for a report. A point cloud above 2,000,000 points is thinned evenly, and a line says so. See [Opening and moving](HELP.md#model-viewer-opening-and-moving).
+- **More file types.** New are `.stl`, `.glb` and `.gltf` models, `.xyz` and `.pts` text point files, `.e57` laser scans and Gaussian splat scenes (`.splat`, or a PLY of splats). LAS, LAZ, PLY and OBJ files open in the 3D view as well. An E57 file is shown with all its scans together, each placed as the file records it; the panorama pictures inside an E57 are not read. A splat scene is drawn as **Splats** or as **Points**, and above 3,000,000 splats it is thinned. A glTF must carry its data inside the file. See [Before you start](HELP.md#model-viewer-before-you-start).
+- **Textures.** A GLB or glTF model that carries JPEG or PNG pictures inside the file is drawn with them (**Texture**). Only the base colour picture of a material is drawn, and OBJ, PLY and STL models are drawn without pictures. See [Colours and point size](HELP.md#model-viewer-colours-and-point-size).
+- **Measuring.** Click **Measure** and then two points: the result gives the distance, the horizontal distance and the height difference. A 3D file does not say whether it is in metres or feet, so you choose the **File unit**; without one the numbers are the file's own. One measurement is shown at a time and it is not stored, but **Save as picture** saves it with the view. See [Measuring](HELP.md#model-viewer-measuring).
+- **Thumbnails.** Once a 3D file has been opened in the 3D view and all of it is drawn, its row in the library shows a small picture of that view.
+
+**Photogrammetry: map files over an orthomosaic**
+
+- **Overlays.** A GeoJSON, KML, KMZ, GPX or DXF file can be imported, and the new **🗂 Overlays** window draws its points, lines and outlines over an orthomosaic or an elevation model that has a georeference, up to 8 files at once. **Add as markings** turns the outlines into **Areas**, which measure their area and perimeter, and the lines into strokes without a length; points are not added, and at most 200 outlines and lines are added at once. **Take back** removes them again. For a KML, KMZ, GPX or GeoJSON file the picture must be in WGS 84 / UTM or in WGS 84 longitude / latitude; a DXF file is taken to be in the picture's own map coordinates. See [Vector overlays](HELP.md#overlays).
+- **Orthomosaics on the map.** In the **🗺 Map** window a box **Orthomosaics** draws the listed georeferenced orthomosaics under the dots, at most four. See [Orthomosaics](HELP.md#photo-map-orthomosaics).
+- **Transparent border.** The GeoTIFF, KMZ and HTML map exports have a box **Make the border transparent**. It turns the black or white fill around a Metashape orthomosaic into see-through pixels, so a GIS, Google Earth or a web page shows the map under it. See [Making the border transparent](HELP.md#full-resolution-making-the-border-transparent).
+
+**Photogrammetry: more terrain tools**
+
+- **Areas.** The **⛰ Terrain** window lists every **Area** of the picture with its plan area, its lowest, highest and mean height, its mean slope and the share of it that has no data, and writes the table as a CSV file. See [Areas](HELP.md#terrain-areas).
+- **Stockpiles.** **Find stockpiles** outlines the mounds that stand above the ground around them, and **Add as areas** turns the outlines into Areas with a volume. The program outlines everything that stands up, a building or a parked truck too, so check every outline. Pits are not found. See [Stockpiles](HELP.md#terrain-stockpiles).
+- **Align.** Two surveys of the same ground rarely sit exactly on top of each other. **Align** in the **Change** section estimates the shift to the east, to the north and in height from the ground that did not change, and removes it. **Save aligned model…** writes the moved model as a new GeoTIFF into the library. It is a shift and a height, nothing else: no rotation, tilt or change of scale. See [Aligning the two models](HELP.md#terrain-aligning-the-two-models).
+
+**Thermal and Photogrammetry: band files, ground pictures and ZIP import**
+
+- **Merge bands.** **Merge bands…** stacks 2 to 16 TIFF files of one band each, as some cameras and Metashape exports give them, into the one multiband file the vegetation indices start from. The program does not line the pictures up: use files that your photogrammetry program has exported aligned. See [Merging band files](HELP.md#thermal-vegetation-merging-band-files).
+- **Ground picture.** **Export ground picture…** in the **🗺 Map** window stretches one photo, taken within 15° of straight down, onto flat ground and writes it as a GeoTIFF or as a JPEG with a world file. The photo needs a position, a height and a compass heading. Expect the picture to be off by several metres and a few degrees: do not use it for a measurement you hand over without checking it against known points. See [Exporting a ground picture](HELP.md#photo-map-exporting-a-ground-picture).
+- **ZIP import.** A `.zip` of importable files can be picked or dropped. In the 360 Pano tab it can only be dropped. It is unpacked and imported like a folder under the ZIP's name, after the program asks once, with at most 5,000 files three folders deep; its temporary copy is removed again. A password-protected ZIP is refused. See [Photogrammetry: getting started](HELP.md#photo-start-steps).
+
+**All three add-ons: tags**
+
+- **Tags.** Put your own words on pictures, such as `roof` or `re-shoot`: on one picture in its **Tags** line, or on many at once with **Tag…**. In the Thermal and Photogrammetry tabs the library filter shows a button for each tag, and a click lists only the pictures that carry it. A picture takes at most 20 tags. In the 360 Pano tab only **Tag…** is offered, for the photos ticked on the **Photos** tab; finished 360s cannot be tagged. See [Tags](HELP.md#tags).
+
+**The program**
+
+- **Build 11.** The bottom of the sidebar now reads **Open DroneLog Airwulf 3.4.0 (build 11)**.
+
+---
+
+## What was new in 1.1.6
+
+Version 1.1.6 of Thermal and Photogrammetry and 1.0.6 of 360 Panorama Studio brought the following, with the program's build 10. All of it is part of 1.1.7.
 
 **All three add-ons: a map of your pictures**
 
@@ -63,13 +106,13 @@ A new **🗺 Map** button in the library opens a window that shows where the lis
 
 **The program**
 
-- **Build 10.** The bottom of the sidebar now reads **Open DroneLog Airwulf 3.4.0 (build 10)**.
+- **Build 10.** The bottom of the sidebar read **Open DroneLog Airwulf 3.4.0 (build 10)**.
 
 ---
 
 ## What was new in 1.1.5
 
-Version 1.1.5 of Thermal and Photogrammetry and 1.0.5 of 360 Panorama Studio brought the following, with the program's build 9. All of it is part of 1.1.6.
+Version 1.1.5 of Thermal and Photogrammetry and 1.0.5 of 360 Panorama Studio brought the following, with the program's build 9. All of it is part of 1.1.7.
 
 **Photogrammetry: terrain tools**
 
@@ -92,7 +135,7 @@ A new **⛰ Terrain** button in the toolbar, after **🧮 Material Takeoff**, op
 
 ## What was new in 1.1.4
 
-Version 1.1.4 of Thermal and Photogrammetry and 1.0.4 of 360 Panorama Studio brought the following, with the program's build 8. All of it is part of 1.1.6.
+Version 1.1.4 of Thermal and Photogrammetry and 1.0.4 of 360 Panorama Studio brought the following, with the program's build 8. All of it is part of 1.1.7.
 
 **Prices**
 
@@ -107,7 +150,7 @@ Version 1.1.4 of Thermal and Photogrammetry and 1.0.4 of 360 Panorama Studio bro
 
 ## What was new in 1.1.3
 
-Version 1.1.3 of Thermal and Photogrammetry and 1.0.3 of 360 Panorama Studio brought the following, with the program's build 7. All of it is part of 1.1.6.
+Version 1.1.3 of Thermal and Photogrammetry and 1.0.3 of 360 Panorama Studio brought the following, with the program's build 7. All of it is part of 1.1.7.
 
 **360 Panorama Studio**
 
@@ -129,7 +172,7 @@ Version 1.1.3 of Thermal and Photogrammetry and 1.0.3 of 360 Panorama Studio bro
 
 ## What was new in 1.1.2
 
-Version 1.1.2 of Thermal and Photogrammetry and 1.0.2 of 360 Panorama Studio brought the following, with the program's build 6. All of it is part of 1.1.6.
+Version 1.1.2 of Thermal and Photogrammetry and 1.0.2 of 360 Panorama Studio brought the following, with the program's build 6. All of it is part of 1.1.7.
 
 **Prices**
 
@@ -168,7 +211,7 @@ Version 1.1.2 of Thermal and Photogrammetry and 1.0.2 of 360 Panorama Studio bro
 
 ## What was new in 1.1.1
 
-Version 1.1.1 of Thermal and Photogrammetry and 1.0.1 of 360 Panorama Studio brought the following. All of it is part of 1.1.6.
+Version 1.1.1 of Thermal and Photogrammetry and 1.0.1 of 360 Panorama Studio brought the following. All of it is part of 1.1.7.
 
 **Measuring and take-offs (Thermal and Photogrammetry)**
 
@@ -192,7 +235,7 @@ Version 1.1.1 of Thermal and Photogrammetry and 1.0.1 of 360 Panorama Studio bro
 
 ## What was new in 1.1.0
 
-Version 1.1.0 of Thermal and Photogrammetry brought the following, together with the first version (1.0.0) of a new add-on, the **360 Panorama Studio**. All of it is part of 1.1.6.
+Version 1.1.0 of Thermal and Photogrammetry brought the following, together with the first version (1.0.0) of a new add-on, the **360 Panorama Studio**. All of it is part of 1.1.7.
 
 **New add-on: 360 Panorama Studio**
 
@@ -229,7 +272,7 @@ Version 1.1.0 of Thermal and Photogrammetry brought the following, together with
 
 ## What was new in 1.0.2
 
-Version 1.0.2 of Thermal and Photogrammetry brought the following. All of it is part of 1.1.6.
+Version 1.0.2 of Thermal and Photogrammetry brought the following. All of it is part of 1.1.7.
 
 - **Add-ons moved into Settings.** Click **Settings** in the sidebar, then **Open Add-ons**. The button next to Settings is gone. (In 1.0.1 and earlier the **🧩 Add-ons** button is still next to Settings: use it to update.)
 - **AI usage.** With an AI provider key saved, a usage bar under the Thermal and Photogrammetry studios shows what your AI runs used and cost, for the customer and project you are working on and for the calendar month. A setting adds that cost to a report. See [AI usage](HELP.md#ai-usage).
@@ -239,7 +282,7 @@ Version 1.0.2 of Thermal and Photogrammetry brought the following. All of it is 
 
 ## What was new in 1.0.1
 
-Version 1.0.1 brought the following. All of it is part of 1.1.6.
+Version 1.0.1 brought the following. All of it is part of 1.1.7.
 
 **Thermal**
 
